@@ -23,6 +23,14 @@
 
 ## 界面预览
 
+<div align="center">
+  <img src="docs/preview-desktop-widget.png" width="340" alt="Windows 桌面悬浮挂件实拍效果" />
+  <br />
+  <sub><strong>✨ Windows 原生透明悬浮桌宠实拍</strong>：2.5D 灵动表情 + 蓝紫星空毛玻璃双行额度胶囊（5 小时滑动窗口 & 每周总配额 + 实时倒计时）</sub>
+</div>
+
+<br />
+
 <table>
   <tr>
     <td width="50%" align="center">

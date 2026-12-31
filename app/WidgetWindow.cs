@@ -333,15 +333,8 @@ namespace GeminiChanWidget
             };
             bubbleShadowPath = new System.Windows.Shapes.Path
             {
-                Fill = ThemeAndVisuals.BrushFromHex("#FF0A102E"),
-                IsHitTestVisible = false,
-                Effect = new DropShadowEffect
-                {
-                    BlurRadius = 18,
-                    ShadowDepth = 4,
-                    Opacity = 0.56,
-                    Color = ThemeAndVisuals.ColorFromHex("#FF05081A")
-                }
+                Visibility = Visibility.Collapsed,
+                IsHitTestVisible = false
             };
             cloudLayer.Children.Add(bubbleShadowPath);
 
@@ -488,14 +481,6 @@ namespace GeminiChanWidget
             {
                 double dx = dotSpecs[i, 0], dy = dotSpecs[i, 1], dw = dotSpecs[i, 2], dh = dotSpecs[i, 3];
                 var dotWrap = new Grid { Width = dw, Height = dh };
-                dotWrap.Children.Add(new Ellipse
-                {
-                    Width = dw + 1.6,
-                    Height = dh + 1.6,
-                    Fill = ThemeAndVisuals.BrushFromHex("#4805081A"),
-                    Margin = new Thickness(0, 1.6, 0, 0),
-                    IsHitTestVisible = false
-                });
                 var dotCircle = new Ellipse
                 {
                     Width = dw,
@@ -590,8 +575,7 @@ namespace GeminiChanWidget
             {
                 CornerRadius = new CornerRadius(18),
                 Background = starryBrush,
-                IsHitTestVisible = false,
-                Effect = new DropShadowEffect { BlurRadius = 20, ShadowDepth = 5, Opacity = 0.62, Color = ThemeAndVisuals.ColorFromHex("#FF05081A") }
+                IsHitTestVisible = false
             };
             capsuleHost.Children.Add(capsuleShadowBorder);
 

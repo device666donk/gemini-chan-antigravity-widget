@@ -1,0 +1,18 @@
+# Build / test scratch artifacts
+tests/rig-previews/
+tests/rig-motion.gif
+tests/rig-sheet.png
+tests/rig-comparison.png
+tests/sidebar.png
+
+# Logs, temp files & OS clutter
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local runtime state & Node modules (if installed)
+node_modules/
+.env
+.env.*

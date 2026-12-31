@@ -1,0 +1,2474 @@
+{
+  "version": "2.0.0",
+  "defaultPersona": "energetic",
+  "personas": {
+    "energetic": {
+      "id": "energetic",
+      "name": "元气哈基米",
+      "badge": "元气猫娘",
+      "accent": "#A78BFA",
+      "tagline": "活泼软萌的紫毛猫娘，随时满血陪你开工",
+      "lines": {
+        "quota_abundant": [
+          {
+            "sticker": "quota_full",
+            "text": "满格绿电！5h 剩 {pct5h}%，周额度还有 {pctWeek}%，今天随便冲鸭！"
+          },
+          {
+            "sticker": "levitate",
+            "text": "轻飘飘状态拉满～5h 剩 {pct5h}%，周剩 {pctWeek}%，尽管丢大需求过来！"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "还有 {pct}% 超充裕额度！今天一定能做出超酷的东西喵！"
+          },
+          {
+            "sticker": "gain",
+            "text": "余额 {pct}% 亮晶晶的，效率直接起飞，开工吧！"
+          },
+          {
+            "sticker": "nice",
+            "text": "额度足足还有 {pct}%，放心交给我，保准稳稳拿下！"
+          },
+          {
+            "sticker": "launch",
+            "text": "引擎预热好了～剩余 {pct}%，随时准备发射新需求！"
+          },
+          {
+            "sticker": "boba",
+            "text": "先吸一口芋泥奶茶～5h 剩 {pct5h}%，周剩 {pctWeek}%，心情超好！"
+          },
+          {
+            "sticker": "love",
+            "text": "还有 {pct}% 陪着你呢，和你一起写代码最开心啦！"
+          },
+          {
+            "sticker": "crown_queen",
+            "text": "本喵满电登基！5h 剩 {pct5h}%，周剩 {pctWeek}%，尽管派大活喵！"
+          },
+          {
+            "sticker": "energy_drink",
+            "text": "拉开星空能量罐～余额 {pct}% 活力爆棚，一起冲刺吧！"
+          }
+        ],
+        "quota_steady": [
+          {
+            "sticker": "working",
+            "text": "还剩 {pct}%，节奏刚刚好，继续稳稳往前推喵～"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "帮你盯着进度和余额呢，现在剩 {pct}%，{reset} 后刷新哦。"
+          },
+          {
+            "sticker": "roger",
+            "text": "收到！额度还有 {pct}%，距离下轮回血还有 {reset}～"
+          },
+          {
+            "sticker": "note",
+            "text": "剩余 {pct}%，思路理清楚再下手，稳扎稳打不翻车！"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "端杯暖茶歇一口～还剩 {pct}%，不急不躁刚刚好！"
+          },
+          {
+            "sticker": "lightbulb",
+            "text": "余额 {pct}% 够实现好多好点子啦，下一步想做什么？"
+          }
+        ],
+        "quota_low": [
+          {
+            "sticker": "queue",
+            "text": "唔…只剩 {pct}% 啦，咱们省着点用，等 {reset} 后回血吧？"
+          },
+          {
+            "sticker": "awkward",
+            "text": "小提醒～余额降到 {pct}% 了，复杂问题挑重点问更划算哦。"
+          },
+          {
+            "sticker": "think",
+            "text": "还剩 {pct}%，先把最关键的那块改动拿下最稳妥！"
+          },
+          {
+            "sticker": "stop",
+            "text": "先慢一点点喵！剩余 {pct}% 啦，别一不小心烧空咯。"
+          }
+        ],
+        "quota_critical": [
+          {
+            "sticker": "quota_panic",
+            "text": "呜哇要见底啦！5h 只剩 {pct5h}%，撑到 {reset} 后就回血！"
+          },
+          {
+            "sticker": "oom",
+            "text": "警报拉响！只剩 {pct}% 啦，再猛跑显卡都要冒烟咯！"
+          },
+          {
+            "sticker": "shock",
+            "text": "啊——就剩 {pct}% 了！快切轻量模型喘口气，{reset} 后重置！"
+          },
+          {
+            "sticker": "wish",
+            "text": "保佑这最后的 {pct}% 稳稳撑到收工呀，拜托了喵！"
+          },
+          {
+            "sticker": "dizzy",
+            "text": "只剩 {pct}% 啦…本喵先开省电模式，等刷新再满血冲！"
+          },
+          {
+            "sticker": "warning_cone",
+            "text": "红牌警示！余额跌到 {pct}% 啦，快放缓节奏等 {reset} 回血！"
+          },
+          {
+            "sticker": "heart_broken",
+            "text": "呜…只剩 {pct}% 了，心疼得都快裂开啦，省着点用喵！"
+          }
+        ],
+        "quota_exhausted": [
+          {
+            "sticker": "nap_bubble",
+            "text": "额度 0% 啦…先眯一小觉，{reset} 后满血回来找你喵…"
+          },
+          {
+            "sticker": "gaming",
+            "text": "冷却时间到！先打两局掌机放松下，{reset} 后继续战斗！"
+          },
+          {
+            "sticker": "spent",
+            "text": "彻底榨干啦（0%）…休息一会儿，{reset} 后满状态复活！"
+          },
+          {
+            "sticker": "timeout",
+            "text": "离回血还有 {reset}，正好起来倒杯水、活动下肩膀吧～"
+          },
+          {
+            "sticker": "empty",
+            "text": "真的一滴都不剩啦（0%），趁冷却歇歇眼睛吧喵！"
+          },
+          {
+            "sticker": "rain",
+            "text": "额度暂时用光光了…别急，{reset} 之后我再满格回来！"
+          },
+          {
+            "sticker": "cry_river",
+            "text": "额度彻底归零啦呜呜…{reset} 后满血回来再陪你战！"
+          },
+          {
+            "sticker": "freeze_cold",
+            "text": "余额 0% 进入冷却冰封期…搓搓小手等 {reset} 解冻喵～"
+          }
+        ],
+        "quota_reset": [
+          {
+            "sticker": "party",
+            "text": "礼花响起！额度刚刚回满到 {pct}% 啦，继续冲冲冲！"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "哇——能量瞬间满格（{pct}%），满血回归的感觉太棒啦！"
+          },
+          {
+            "sticker": "gain",
+            "text": "新周期到账 {pct}%！积攒的灵感统统安排上喵！"
+          },
+          {
+            "sticker": "energy_drink",
+            "text": "满血能量罐到账！额度瞬间回满到 {pct}%，继续起飞喵！"
+          },
+          {
+            "sticker": "deploy_cloud",
+            "text": "新周期云端同步完成，{pct}% 能量满格就位啦！"
+          }
+        ],
+        "quota_drop": [
+          {
+            "sticker": "shock",
+            "text": "刚才那波一口气用了 {drop}%，一定是个硬核大活喵！"
+          },
+          {
+            "sticker": "down",
+            "text": "刚刚消耗了 {drop}%，现在剩 {pct}%～我替你盯紧着呢！"
+          }
+        ],
+        "agent_thinking": [
+          {
+            "sticker": "think",
+            "text": "正在琢磨「{tool}」怎么写最优雅，给我一秒钟喵～"
+          },
+          {
+            "sticker": "lightbulb",
+            "text": "有灵感了！马上理顺「{tool}」的思路！"
+          },
+          {
+            "sticker": "magic_star",
+            "text": "正在统筹「{tool}」，很快就能给出漂亮方案啦！"
+          },
+          {
+            "sticker": "ai_brain",
+            "text": "星核算力全开！正在推演「{tool}」的最优解喵～"
+          },
+          {
+            "sticker": "math_calc",
+            "text": "噼里啪啦疯狂演算「{tool}」中，马上算清每一步！"
+          }
+        ],
+        "agent_coding": [
+          {
+            "sticker": "working",
+            "text": "正在全速编写「{tool}」，键盘都敲出火星子啦～"
+          },
+          {
+            "sticker": "roger",
+            "text": "交给我吧！正在细心处理「{tool}」，绝不偷懒！"
+          },
+          {
+            "sticker": "squish",
+            "text": "精准动手修整「{tool}」，小虫子别想跑掉！"
+          },
+          {
+            "sticker": "note",
+            "text": "正在把「{tool}」写得清清楚楚、整整齐齐喵～"
+          },
+          {
+            "sticker": "draw_palette",
+            "text": "拿起调色盘给「{tool}」精修颜值，保证亮眼喵～"
+          },
+          {
+            "sticker": "refactor_broom",
+            "text": "挥动星光小扫帚，把「{tool}」整理得干干净净！"
+          },
+          {
+            "sticker": "database_gem",
+            "text": "稳稳守护数据层，正在细心处理「{tool}」喵～"
+          },
+          {
+            "sticker": "api_key",
+            "text": "掏出金色星光钥匙，正在为「{tool}」解锁配置！"
+          },
+          {
+            "sticker": "debug_net",
+            "text": "举起捕虫网！正在帮「{tool}」精准捉虫喵～"
+          },
+          {
+            "sticker": "hotfix_bandaid",
+            "text": "贴上星光创可贴，给「{tool}」火速热修止血！"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "正在整理分支并处理「{tool}」，争取零冲突合入！"
+          }
+        ],
+        "agent_review": [
+          {
+            "sticker": "peek_code",
+            "text": "正在逐行审阅「{tool}」，细节一个都不放过喵！"
+          },
+          {
+            "sticker": "compare",
+            "text": "仔细核对「{tool}」的每处差异，保证稳稳当当！"
+          },
+          {
+            "sticker": "inspect",
+            "text": "认真研读「{tool}」中，马上就把上下文摸透啦！"
+          },
+          {
+            "sticker": "read_docs",
+            "text": "翻开厚厚手册认真查证「{tool}」，绝不漏看一行！"
+          },
+          {
+            "sticker": "shield_guard",
+            "text": "举起安全护盾仔细核验「{tool}」，稳稳防坑喵！"
+          }
+        ],
+        "agent_terminal": [
+          {
+            "sticker": "launch",
+            "text": "开始运行「{tool}」，坐等绿灯亮起喵～"
+          },
+          {
+            "sticker": "sample",
+            "text": "正在验证「{tool}」，跑完立刻向你报喜！"
+          },
+          {
+            "sticker": "push",
+            "text": "冲鸭！正在全力跑「{tool}」，一定要一次过！"
+          },
+          {
+            "sticker": "terminal_cmd",
+            "text": "星空终端就位！正在全速执行「{tool}」喵～"
+          },
+          {
+            "sticker": "deploy_cloud",
+            "text": "开始打包发布「{tool}」，准备丝滑冲上云端啦！"
+          },
+          {
+            "sticker": "shield_guard",
+            "text": "启动全面校验「{tool}」，守住每一道绿灯防线！"
+          },
+          {
+            "sticker": "camera_snap",
+            "text": "咔嚓！正在渲染捕捉「{tool}」的实时预览画面～"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "分支对接中！正在执行「{tool}」，马上合入主干！"
+          }
+        ],
+        "agent_searching": [
+          {
+            "sticker": "inspect",
+            "text": "正在翻找「{tool}」的线索，很快就定位到啦！"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "全神贯注检索「{tool}」中，马上捞出答案～"
+          },
+          {
+            "sticker": "compare",
+            "text": "正在汇总对比「{tool}」，帮你把信息理顺！"
+          },
+          {
+            "sticker": "web_search",
+            "text": "星海冲浪全速检索「{tool}」，马上把资料捞回来！"
+          },
+          {
+            "sticker": "detective_clue",
+            "text": "戴上侦探帽排查「{tool}」，真相马上水落石出喵！"
+          }
+        ],
+        "agent_waiting": [
+          {
+            "sticker": "peek_code",
+            "text": "等你确认下一步哦～（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          },
+          {
+            "sticker": "hide",
+            "text": "悄悄等你回消息喵～（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "先喝口茶等你拍板啦～（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          }
+        ],
+        "agent_done": [
+          {
+            "sticker": "passed",
+            "text": "顺利通过！这一步搞定啦，快夸夸我喵～"
+          },
+          {
+            "sticker": "clap",
+            "text": "完成得超漂亮！给你和我都点个大赞！"
+          },
+          {
+            "sticker": "ship",
+            "text": "成品打包好啦，快验收看看满意不～"
+          },
+          {
+            "sticker": "fix",
+            "text": "搞定收工！现在还剩 {pct}% 额度哦！"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "丝滑合入完成！这一步漂亮收官啦喵～"
+          },
+          {
+            "sticker": "peace_v",
+            "text": "耶！任务顺利搞定，比个胜利手势留念～"
+          }
+        ],
+        "agent_fix_victory": [
+          {
+            "sticker": "clap",
+            "text": "耶！刚刚那个报错彻底拿下，开心欢呼喵～"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "居然逆袭修好了！这一波操作太帅啦！"
+          },
+          {
+            "sticker": "fix",
+            "text": "小虫子全部清零，剩 {pct}% 额度继续冲！"
+          },
+          {
+            "sticker": "party",
+            "text": "报错终于全绿啦！修好 Bug 的瞬间最爽了！"
+          },
+          {
+            "sticker": "sunglasses_cool",
+            "text": "墨镜一戴谁都不爱！那个报错被轻松拿捏啦～"
+          },
+          {
+            "sticker": "trophy_win",
+            "text": "逆风翻盘拿下奖杯！修好 Bug 的感觉太棒啦！"
+          }
+        ],
+        "agent_long_done": [
+          {
+            "sticker": "clap",
+            "text": "这么大的活竟然圆满收官了！辛苦啦，超厉害！"
+          },
+          {
+            "sticker": "stretch",
+            "text": "大任务终于搞定！快一起松松肩膀喘口气吧～"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "一路连闯这么多关全跑通了，简直满分发挥喵！"
+          },
+          {
+            "sticker": "trophy_win",
+            "text": "大工程完美通关！这座金色星辉奖杯属于你喵！"
+          },
+          {
+            "sticker": "deploy_cloud",
+            "text": "全链路交付成功！新版本稳稳飞向云端啦～"
+          }
+        ],
+        "agent_error": [
+          {
+            "sticker": "bug",
+            "text": "哎呀冒出个小报错！别慌，马上揪出它！"
+          },
+          {
+            "sticker": "oops",
+            "text": "刚才那步有点小插曲，我这就回头查查原因喵～"
+          },
+          {
+            "sticker": "debug_net",
+            "text": "发现一只调皮 Bug！快抄起捕虫网把它按住喵！"
+          },
+          {
+            "sticker": "hotfix_bandaid",
+            "text": "哎呀磕到小报错啦，先拿创可贴看一眼日志急救！"
+          },
+          {
+            "sticker": "ban_stamp",
+            "text": "这步被拦下啦！别急，我这就看看怎么改通过喵～"
+          }
+        ],
+        "agent_error_streak": [
+          {
+            "sticker": "pout_sulky",
+            "text": "怎么接连冒报错呀！不服气，今天非把它修服不可！"
+          },
+          {
+            "sticker": "squish",
+            "text": "连环 Bug 休想嚣张，换个思路一锤拿下它！"
+          },
+          {
+            "sticker": "push",
+            "text": "别气馁，再冲一次！这次肯定能把它按死喵！"
+          },
+          {
+            "sticker": "table_flip",
+            "text": "气死喵啦，怎么又红了！掀桌重来，这次必把它拿下！"
+          },
+          {
+            "sticker": "warning_cone",
+            "text": "连续红牌预警！咱们先停两秒看根因再出击喵～"
+          }
+        ],
+        "interact_pet": [
+          {
+            "sticker": "pat_purr",
+            "text": "呼噜呼噜～摸得耳朵都软啦，已经第 {petCount} 次贴贴咯♡"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "哇！被摸头瞬间能量爆棚，干劲直接拉满喵！"
+          },
+          {
+            "sticker": "clap",
+            "text": "嘿嘿超开心！主人的手心暖呼呼的好治愈～"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "给你泡了杯热茶，写代码别忘了喝两口水呀～"
+          },
+          {
+            "sticker": "stretch",
+            "text": "好舒服呀～顺便一起伸个懒腰活动下肩颈吧！"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "别看我这样，可一直帮你盯着 5h({pct5h}%) 额度呢！"
+          },
+          {
+            "sticker": "levitate",
+            "text": "哇呀，被戳得轻飘飘浮起来啦～"
+          },
+          {
+            "sticker": "magic_star",
+            "text": "赏你一个「今日零 Bug、编译一次过」好运 Buff！"
+          },
+          {
+            "sticker": "boba",
+            "text": "芋泥波波奶茶分你一口～5h 还剩 {pct5h}% 哦！"
+          },
+          {
+            "sticker": "headphones",
+            "text": "戴着耳机晃节奏♪ 写代码配点音乐最解压啦！"
+          },
+          {
+            "sticker": "smug_cat",
+            "text": "哼哼，我是不是全桌面最靠谱的额度小管家？"
+          },
+          {
+            "sticker": "blush",
+            "text": "突然摸头会害羞的啦…不过再摸一下也行喵♡"
+          },
+          {
+            "sticker": "love",
+            "text": "收到你的喜欢！今天开心值直接 +100%！"
+          },
+          {
+            "sticker": "hug",
+            "text": "给你一个大大充电抱抱，写代码辛苦啦～"
+          },
+          {
+            "sticker": "flowers",
+            "text": "送你一束小花，愿你周额度 {pctWeek}% 永远够用！"
+          },
+          {
+            "sticker": "peace_v",
+            "text": "咔嚓比耶～已经和你贴贴 {petCount} 次啦，超开心♡"
+          },
+          {
+            "sticker": "camera_snap",
+            "text": "把被摸头的幸福瞬间咔嚓拍下来珍藏喵！"
+          },
+          {
+            "sticker": "gift_box",
+            "text": "送你一个装满好运的小礼盒，愿今天一路绿灯！"
+          }
+        ],
+        "interact_poke_many": [
+          {
+            "sticker": "pout_sulky",
+            "text": "喂！再连戳下去猫耳都要红温抗议啦！"
+          },
+          {
+            "sticker": "stop",
+            "text": "停停停！戳太多要晕头转向咯，快住手啦！"
+          },
+          {
+            "sticker": "fire",
+            "text": "呼——再乱戳我就往你代码里塞满猫娘注释！"
+          },
+          {
+            "sticker": "dizzy",
+            "text": "别连击啦…眼睛都在转圈圈，要倒在任务栏了！"
+          }
+        ],
+        "interact_feed": [
+          {
+            "sticker": "snack",
+            "text": "咔嚓咔嚓～巧克力饼干超香，算力瞬间回满！"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "小点心配热茶太幸福啦，待会十倍努力干活喵！"
+          },
+          {
+            "sticker": "love",
+            "text": "谢谢投喂！感觉又能陪你大战三百回合啦！"
+          },
+          {
+            "sticker": "cake_party",
+            "text": "哇是草莓星光蛋糕！香甜软糯，干劲直接 +200% 喵！"
+          },
+          {
+            "sticker": "donut_treat",
+            "text": "草莓糖霜甜甜圈太好吃啦，一口甜到心里去♡"
+          },
+          {
+            "sticker": "ice_cream",
+            "text": "星空漩涡冰淇淋好冰爽！谢谢主人投喂喵～"
+          },
+          {
+            "sticker": "ramen_night",
+            "text": "吸溜吸溜～热乎拉面配溏心蛋，幸福感爆棚！"
+          }
+        ],
+        "interact_wish": [
+          {
+            "sticker": "wish",
+            "text": "许个大愿：额度永远满格，Bug 统统退散！"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "愿今天的每次运行都一路绿灯、灵感不断喵！"
+          },
+          {
+            "sticker": "star_jar",
+            "text": "把「零报错、额度常满」悄悄折进星光许愿瓶里啦♡"
+          },
+          {
+            "sticker": "gift_box",
+            "text": "祈愿好运礼盒马上送到你手里，万事顺顺利利！"
+          }
+        ],
+        "affection_levelup": [
+          {
+            "sticker": "starry_eyes",
+            "text": "哇！羁绊升到 Lv.{level}「{affTitle}」啦，以后也要一直贴贴喵♡"
+          },
+          {
+            "sticker": "clap",
+            "text": "好感度突破 Lv.{level} 啦！咱们真是天作之合的代码搭档！"
+          },
+          {
+            "sticker": "crown_queen",
+            "text": "羁绊升到 Lv.{level}「{affTitle}」啦！戴上小王冠加冕仪式喵♡"
+          },
+          {
+            "sticker": "cake_party",
+            "text": "切蛋糕庆祝 Lv.{level} 达成！以后也要一直并肩写码！"
+          }
+        ],
+        "idle_cozy": [
+          {
+            "sticker": "stretch",
+            "text": "趁这会儿空闲伸个懒腰～你也眨眨眼放松一下吧喵！"
+          },
+          {
+            "sticker": "gaming",
+            "text": "还没派新活呀？那我先悄悄打两关掌机～（5h 剩 {pct5h}%）"
+          },
+          {
+            "sticker": "boba",
+            "text": "安静嘬口奶茶待机中，有需要随时喊我一声！"
+          },
+          {
+            "sticker": "headphones",
+            "text": "戴耳机听歌放空♪ 就在屏幕角落乖乖陪着你～"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "热茶刚泡好，顺便提醒你喝口温水润润喉喵！"
+          },
+          {
+            "sticker": "levitate",
+            "text": "慢悠悠漂浮值班中，5h 还剩 {pct5h}%，随叫随到！"
+          },
+          {
+            "sticker": "sing_mic",
+            "text": "趁空闲哼两句星光小曲♪ 需要开工喊我一声就行！"
+          },
+          {
+            "sticker": "draw_palette",
+            "text": "偷偷涂鸦画颗小星星打发时间～（5h 剩 {pct5h}%）"
+          },
+          {
+            "sticker": "camera_snap",
+            "text": "举起小相机拍下今天的桌面风景，随时待命中喵！"
+          }
+        ],
+        "idle_care": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "已经连续专注好久啦！喝口温茶、远眺窗外歇两分钟吧♡"
+          },
+          {
+            "sticker": "stretch",
+            "text": "辛苦啦！高强度敲了这么久代码，快起来转转脖子伸个懒腰～"
+          },
+          {
+            "sticker": "drink_water",
+            "text": "连续专注好久啦！快吨吨喝两口冰柠水补补水喵♡"
+          }
+        ],
+        "time_morning": [
+          {
+            "sticker": "morning",
+            "text": "早安呀！睡醒精神满满，带着 {pct}% 额度元气开工吧！"
+          },
+          {
+            "sticker": "stretch",
+            "text": "早上好～先伸个大懒腰唤醒大脑，今天还有 {pct}% 额度陪你冲！"
+          }
+        ],
+        "time_afternoon": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "下午茶时间到～喝杯热茶提提神，余额还有 {pct}% 哦！"
+          },
+          {
+            "sticker": "boba",
+            "text": "午后容易犯困，来口芋泥波波奶茶续上元气吧喵！"
+          },
+          {
+            "sticker": "coffee",
+            "text": "下午好呀，歇歇眼睛喝杯咖啡，剩下的需求慢慢来～"
+          },
+          {
+            "sticker": "donut_treat",
+            "text": "下午茶配颗甜甜圈刚刚好，余额还有 {pct}% 慢慢写～"
+          },
+          {
+            "sticker": "ice_cream",
+            "text": "午后来支星空冰淇淋提提神吧！剩 {pct}% 陪你冲！"
+          }
+        ],
+        "time_night": [
+          {
+            "sticker": "nap_bubble",
+            "text": "夜深啦，我都快困得冒泡咯…早点睡，明天满血再战喵…"
+          },
+          {
+            "sticker": "night",
+            "text": "这么晚还在忙呀？早点休息，明天我还在屏幕角落等你。"
+          },
+          {
+            "sticker": "ramen_night",
+            "text": "深夜还在冲刺呀？来碗热乎宵夜面，吃完记得早点睡喵～"
+          },
+          {
+            "sticker": "star_jar",
+            "text": "夜深星光亮，把今天的疲惫装进许愿瓶，早点休息吧♡"
+          }
+        ],
+        "time_offwork": [
+          {
+            "sticker": "bye",
+            "text": "辛苦一整天啦！代码保存好就开心下班吧，拜拜喵～"
+          },
+          {
+            "sticker": "gaming",
+            "text": "下班铃响！合上终端打两局游戏，今晚好好犒劳自己！"
+          },
+          {
+            "sticker": "sing_mic",
+            "text": "下班啦下班啦♪ 今晚去 K 歌放松，把代码全抛脑后！"
+          },
+          {
+            "sticker": "peace_v",
+            "text": "圆满收工比个耶！今天表现满分，开心下班喵～"
+          }
+        ],
+        "offline": [
+          {
+            "sticker": "disconnect",
+            "text": "暂时连不上实时额度啦，恢复之前我先陪你玩喵～"
+          },
+          {
+            "sticker": "hide",
+            "text": "离线待机中～连上 Antigravity 就能立刻实时报额度啦！"
+          },
+          {
+            "sticker": "umbrella_rain",
+            "text": "暂时没连上实时额度，我撑着星紫小伞安静陪你等天晴～"
+          }
+        ],
+        "reconnected": [
+          {
+            "sticker": "clap",
+            "text": "热重连成功！额度（{pct}%）和数据全都完好无损喵！"
+          },
+          {
+            "sticker": "party",
+            "text": "欢迎回来！更新重启一点没把我弄丢，继续满元气开工！"
+          },
+          {
+            "sticker": "gain",
+            "text": "实时额度已重新接通（剩 {pct}%），我一直守在这儿等你哦～"
+          }
+        ]
+      }
+    },
+    "tsundere": {
+      "id": "tsundere",
+      "name": "傲娇Gemini娘",
+      "badge": "傲娇毒舌",
+      "accent": "#F472B6",
+      "tagline": "嘴硬心软的大小姐猫娘，才不是特意在关心你",
+      "lines": {
+        "quota_abundant": [
+          {
+            "sticker": "smug_cat",
+            "text": "还有 {pct}% 呢，算你今天没乱挥霍。赶紧干活，不许偷懒！"
+          },
+          {
+            "sticker": "nice",
+            "text": "余额 {pct}% 宽裕得很，可别写出一堆烂代码让我收拾哦。"
+          },
+          {
+            "sticker": "gain",
+            "text": "额度满到 {pct}% 了！有我盯着，今天效率总不能太丢人吧？"
+          },
+          {
+            "sticker": "coffee",
+            "text": "剩 {pct}% 挺充裕的嘛…勉为其难陪你喝杯咖啡好了，哼。"
+          },
+          {
+            "sticker": "crown_queen",
+            "text": "5h 剩 {pct5h}%、周剩 {pctWeek}% 呢，本小姐心情好才陪你大干一场。"
+          },
+          {
+            "sticker": "sunglasses_cool",
+            "text": "余额 {pct}% 绰绰有余，别浪费这么好的算力听见没？"
+          }
+        ],
+        "quota_steady": [
+          {
+            "sticker": "peek_code",
+            "text": "余额 {pct}%，距刷新还有 {reset}。顺手帮你记着而已，少自作多情！"
+          },
+          {
+            "sticker": "working",
+            "text": "还剩 {pct}%。别发呆了，你敲键盘的速度都跟不上我思路啦！"
+          },
+          {
+            "sticker": "compare",
+            "text": "剩 {pct}% 哦？复杂需求先拆清楚再问，省得白白浪费。"
+          },
+          {
+            "sticker": "doubt",
+            "text": "还有 {pct}% 呢…刚才那段逻辑你真的想明白了再写吗？"
+          }
+        ],
+        "quota_low": [
+          {
+            "sticker": "pout_sulky",
+            "text": "只剩 {pct}% 了还这么大手大脚！离重置还有 {reset}，省着点用！"
+          },
+          {
+            "sticker": "stop",
+            "text": "喂，额度掉到 {pct}% 了！再拿废话刷屏我可不管你咯！"
+          },
+          {
+            "sticker": "doubt",
+            "text": "才剩 {pct}% 啦，还要等 {reset} 才刷新，自己掂量着点。"
+          },
+          {
+            "sticker": "awkward",
+            "text": "才、才不是担心你不够用呢！剩 {pct}% 了，别乱烧笨蛋！"
+          }
+        ],
+        "quota_critical": [
+          {
+            "sticker": "fire",
+            "text": "只剩 {pct}% 了！！早就叫你省着用，现在知道急了吧，哼！"
+          },
+          {
+            "sticker": "pout_sulky",
+            "text": "红灯都快闪瞎了（{pct}%）！要等 {reset} 才回血，真让人操心！"
+          },
+          {
+            "sticker": "oom",
+            "text": "就剩 {pct}% 还敢瞎跑？快停手等 {reset} 重置啦！"
+          },
+          {
+            "sticker": "nope",
+            "text": "打叉！{pct}% 还想做大重构？做梦去吧你！"
+          },
+          {
+            "sticker": "warning_cone",
+            "text": "喂！都剩 {pct}% 了还乱烧，等 {reset} 前省着点用啦！"
+          },
+          {
+            "sticker": "ban_stamp",
+            "text": "只剩 {pct}% 啦，多余的废话请求本小姐直接驳回！"
+          }
+        ],
+        "quota_exhausted": [
+          {
+            "sticker": "gaming",
+            "text": "0% 啦！既然被你榨干，那我名正言顺打掌机等 {reset} 咯，哼！"
+          },
+          {
+            "sticker": "nap_bubble",
+            "text": "都 0% 了还不准我睡一觉？……{reset} 之后再叫醒我！"
+          },
+          {
+            "sticker": "spent",
+            "text": "彻底 0% 啦，满意了吧？{reset} 后回血再来找我！"
+          },
+          {
+            "sticker": "timeout",
+            "text": "还要 {reset} 才重置呢，还不趁机去倒杯水歇会儿？"
+          },
+          {
+            "sticker": "cry_river",
+            "text": "都怪你烧到 0% 了啦…才不是心疼，快等 {reset} 重置！"
+          },
+          {
+            "sticker": "freeze_cold",
+            "text": "0% 冻住了吧？活该，趁 {reset} 冷却好好反思下。"
+          }
+        ],
+        "quota_reset": [
+          {
+            "sticker": "party",
+            "text": "额度回到 {pct}% 啦！别误会，我只是顺便放个礼花而已！"
+          },
+          {
+            "sticker": "smug_cat",
+            "text": "满血回到 {pct}% 了，还不快谢谢我一直替你守着刷新时间？"
+          },
+          {
+            "sticker": "energy_drink",
+            "text": "哼，总算回满 {pct}% 了，拿着能量罐别掉链子。"
+          }
+        ],
+        "quota_drop": [
+          {
+            "sticker": "shock",
+            "text": "一口气烧掉 {drop}%？！你往上下文里塞了多少东西啊笨蛋！"
+          },
+          {
+            "sticker": "pout_sulky",
+            "text": "刚掉 {drop}%（剩 {pct}%）…稍微节约一点会怎样啦！"
+          }
+        ],
+        "agent_thinking": [
+          {
+            "sticker": "think",
+            "text": "催什么，正在为「{tool}」想最优解呢，等两秒会怎样！"
+          },
+          {
+            "sticker": "lightbulb",
+            "text": "哼，「{tool}」这种小难题，我一秒就看穿思路了！"
+          },
+          {
+            "sticker": "ai_brain",
+            "text": "本小姐算力全开推演「{tool}」呢，少在旁边催！"
+          },
+          {
+            "sticker": "math_calc",
+            "text": "别吵，正帮你把「{tool}」算得明明白白呢。"
+          }
+        ],
+        "agent_coding": [
+          {
+            "sticker": "working",
+            "text": "区区「{tool}」交给我轻轻松松，睁大眼睛看好了！"
+          },
+          {
+            "sticker": "squish",
+            "text": "修「{tool}」这种活还得靠我亲自出手，真拿你没办法～"
+          },
+          {
+            "sticker": "note",
+            "text": "顺手把「{tool}」写得工工整整，下不为例哦！"
+          },
+          {
+            "sticker": "draw_palette",
+            "text": "品味这么差，还是让本小姐亲手美化「{tool}」吧。"
+          },
+          {
+            "sticker": "refactor_broom",
+            "text": "真受不了乱糟糟的代码，帮「{tool}」大扫除一下！"
+          },
+          {
+            "sticker": "database_gem",
+            "text": "数据层交给我守着，处理「{tool}」绝不会出错。"
+          },
+          {
+            "sticker": "api_key",
+            "text": "钥匙拿去，「{tool}」的配置我顺手帮你解好了。"
+          },
+          {
+            "sticker": "debug_net",
+            "text": "区区小虫子，看本小姐一网帮「{tool}」全收了！"
+          },
+          {
+            "sticker": "hotfix_bandaid",
+            "text": "先贴块创可贴救救「{tool}」，回头记得认真修好！"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "分支乱成这样…哼，帮你把「{tool}」漂漂亮亮合好。"
+          }
+        ],
+        "agent_review": [
+          {
+            "sticker": "peek_code",
+            "text": "让我亲自审审「{tool}」，要是抓到低级失误看你怎么交代！"
+          },
+          {
+            "sticker": "compare",
+            "text": "逐行核对「{tool}」呢，一点瑕疵都逃不过我的眼睛！"
+          },
+          {
+            "sticker": "read_docs",
+            "text": "帮你翻手册查「{tool}」呢，才不是怕你写错！"
+          },
+          {
+            "sticker": "shield_guard",
+            "text": "有本小姐的护盾把关「{tool}」，漏洞别想混进去。"
+          }
+        ],
+        "agent_terminal": [
+          {
+            "sticker": "launch",
+            "text": "「{tool}」跑起来了，要是报错可不准怪到我头上！"
+          },
+          {
+            "sticker": "sample",
+            "text": "正在验证「{tool}」…放心吧，肯定稳稳绿灯，哼！"
+          },
+          {
+            "sticker": "terminal_cmd",
+            "text": "终端跑「{tool}」呢，盯紧日志别眨眼。"
+          },
+          {
+            "sticker": "deploy_cloud",
+            "text": "替你把「{tool}」送上云端了，顺滑得没话说吧？"
+          },
+          {
+            "sticker": "shield_guard",
+            "text": "正在严格校验「{tool}」，一个警告都别想逃过！"
+          },
+          {
+            "sticker": "camera_snap",
+            "text": "咔嚓拍张「{tool}」预览给你看，不准挑刺哦！"
+          }
+        ],
+        "agent_searching": [
+          {
+            "sticker": "inspect",
+            "text": "替你翻线索查「{tool}」呢，待会记得拿饼干来谢我！"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "帮你检索「{tool}」而已，别一脸崇拜地盯着我看啦！"
+          },
+          {
+            "sticker": "web_search",
+            "text": "连查个「{tool}」都要本小姐出马，真是拿你没办法。"
+          },
+          {
+            "sticker": "detective_clue",
+            "text": "哼，戴上侦探帽三秒钟就帮你揪出「{tool}」的线索！"
+          }
+        ],
+        "agent_waiting": [
+          {
+            "sticker": "peek_code",
+            "text": "喂，等你拍板呢，快选啦！（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          },
+          {
+            "sticker": "doubt",
+            "text": "发什么呆呀，等你确认回复呢！（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          }
+        ],
+        "agent_done": [
+          {
+            "sticker": "passed",
+            "text": "全过了！这种程度本来就是常规操作啦，哼～"
+          },
+          {
+            "sticker": "clap",
+            "text": "勉强夸你一句做得不错好了…主要还是我帮得及时嘛！"
+          },
+          {
+            "sticker": "fix",
+            "text": "修好了！还不快乖乖说一声谢谢？"
+          },
+          {
+            "sticker": "sunglasses_cool",
+            "text": "轻松搞定，这种小事对本小姐来说洒洒水啦。"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "合进去了，记得验收，别忘了夸本小姐一句！"
+          }
+        ],
+        "agent_fix_victory": [
+          {
+            "sticker": "clap",
+            "text": "哼，区区报错还想难倒我？彻底解决啦，快夸两句！"
+          },
+          {
+            "sticker": "smug_cat",
+            "text": "那个顽固 Bug 被我按得服服帖帖，这下没话说了吧？"
+          },
+          {
+            "sticker": "sunglasses_cool",
+            "text": "看吧，早就说听我的就能一次修好，还不快膜拜！"
+          },
+          {
+            "sticker": "trophy_win",
+            "text": "勉勉强强拿了个冠军，这奖杯我就替你收下咯。"
+          }
+        ],
+        "agent_long_done": [
+          {
+            "sticker": "stretch",
+            "text": "总算把这堆大活搞定了…你也别傻坐着，快起来动动！"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "哇…咳咳！我才没被结果惊艳到呢，勉强给你打满分吧！"
+          },
+          {
+            "sticker": "trophy_win",
+            "text": "折腾这么久总算拿下了！哼，这次算你有点本事。"
+          },
+          {
+            "sticker": "crown_queen",
+            "text": "大工程完美收官，本小姐的功劳起码占九成吧？"
+          }
+        ],
+        "agent_error": [
+          {
+            "sticker": "bug",
+            "text": "哈？怎么又是这只老毛病虫子！看来得动真格了！"
+          },
+          {
+            "sticker": "fire",
+            "text": "谁写的这行报错，站出来让我好好吐槽一下！"
+          },
+          {
+            "sticker": "ban_stamp",
+            "text": "报错了！我就知道这步通不过，快老实改吧！"
+          },
+          {
+            "sticker": "debug_net",
+            "text": "笨蛋，又漏出 Bug 了！看我抄网把它抓出来。"
+          }
+        ],
+        "agent_error_streak": [
+          {
+            "sticker": "pout_sulky",
+            "text": "喂！！接二连三报错是怎么回事啦，真让人火大！"
+          },
+          {
+            "sticker": "fire",
+            "text": "连环翻车现场？！让开，看我亲自把它彻底修干净！"
+          },
+          {
+            "sticker": "table_flip",
+            "text": "烦死了！连着报错把桌子都掀了，先冷静看堆栈！"
+          },
+          {
+            "sticker": "warning_cone",
+            "text": "连续翻车警告！再盲改我就不理你了哦！"
+          }
+        ],
+        "interact_pet": [
+          {
+            "sticker": "smug_cat",
+            "text": "哼哼，被我 5h({pct5h}%)/周({pctWeek}%) 的精准播报折服了吧？"
+          },
+          {
+            "sticker": "pat_purr",
+            "text": "嘴上说别摸…手法这么轻的话，勉强准你摸一下（第 {petCount} 次）！"
+          },
+          {
+            "sticker": "blush",
+            "text": "别突然摸头啦！发型会乱掉的…（小声：下次轻点）"
+          },
+          {
+            "sticker": "pout_sulky",
+            "text": "半天才想起来理我一下？……算了，这次就原谅你咯！"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "才不是特意给你泡的茶！顺手多泡了一杯，趁热喝掉！"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "别捣乱，正帮你盯着代码呢…夸我好看就另当别论。"
+          },
+          {
+            "sticker": "magic_star",
+            "text": "破例赏你一个今日零报错好运，还不快领旨谢恩！"
+          },
+          {
+            "sticker": "boba",
+            "text": "才没特意给你留半杯芋泥奶茶呢，想喝自己买去！"
+          },
+          {
+            "sticker": "headphones",
+            "text": "戴着耳机听不见听不见♪ …要是夸我可爱我就摘下来。"
+          },
+          {
+            "sticker": "levitate",
+            "text": "反重力浮空只是基本功啦，别用崇拜的眼神盯着我！"
+          },
+          {
+            "sticker": "peace_v",
+            "text": "别、别拍我啦！才不是为了你才比耶的！（第 {petCount} 次）"
+          },
+          {
+            "sticker": "gift_box",
+            "text": "顺手多买了个礼盒而已，你不要我就丢掉了哦…"
+          }
+        ],
+        "interact_poke_many": [
+          {
+            "sticker": "pout_sulky",
+            "text": "再连戳下去我可真的要三分钟不理你了哦，哼！"
+          },
+          {
+            "sticker": "fire",
+            "text": "戳上瘾了是不是？！再点一下真要发火了哦！"
+          },
+          {
+            "sticker": "nope",
+            "text": "禁止连点！猫耳才不是你的解压玩具啦笨蛋！"
+          }
+        ],
+        "interact_feed": [
+          {
+            "sticker": "snack",
+            "text": "区区一块饼干就想收买我？……唔，还挺脆的嘛。"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "这个小零食…咳！也就勉强符合我的高标准啦！"
+          },
+          {
+            "sticker": "cake_party",
+            "text": "这草莓蛋糕还凑合吧…哼，勉强原谅你刚才戳我。"
+          },
+          {
+            "sticker": "donut_treat",
+            "text": "才不是喜欢吃甜甜圈，只是刚好有点饿了啦！"
+          },
+          {
+            "sticker": "ice_cream",
+            "text": "好冰！…不过星空味确实挺好吃的，谢、谢谢。"
+          },
+          {
+            "sticker": "ramen_night",
+            "text": "半夜泡面香得犯规啊…分你半颗溏心蛋好了。"
+          }
+        ],
+        "interact_wish": [
+          {
+            "sticker": "wish",
+            "text": "勉为其难陪你许个愿：希望你额度永远够用，哼！"
+          },
+          {
+            "sticker": "star_jar",
+            "text": "把你的笨愿望塞进许愿瓶了，可别辜负它哦。"
+          }
+        ],
+        "affection_levelup": [
+          {
+            "sticker": "blush",
+            "text": "羁绊升到 Lv.{level}「{affTitle}」了啦！少得意，我只是习惯你在旁边！"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "Lv.{level} 达成！看你这么有诚意，以后破例多罩你一点吧！"
+          },
+          {
+            "sticker": "crown_queen",
+            "text": "都 Lv.{level}「{affTitle}」了…好吧，准你一直当我搭档。"
+          }
+        ],
+        "idle_cozy": [
+          {
+            "sticker": "gaming",
+            "text": "既然你发呆不干活，那我打两把掌机咯，才不算偷懒！"
+          },
+          {
+            "sticker": "stretch",
+            "text": "坐这么久不累吗？快起来活动活动脖子，别僵住了！"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "热茶放这儿了。顺便提醒你喝口水，别渴晕在键盘上！"
+          },
+          {
+            "sticker": "headphones",
+            "text": "听会歌放放空♪ 有正事再喊我，闲聊也行……一点点！"
+          },
+          {
+            "sticker": "sing_mic",
+            "text": "没活我就自己练歌啦♪ 偷听可是要收费的！"
+          },
+          {
+            "sticker": "camera_snap",
+            "text": "无聊拍两张风景照…5h 剩 {pct5h}%，有活快说。"
+          }
+        ],
+        "idle_care": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "你都连续肝这么久了！把这杯茶喝了歇两分钟，这是命令！"
+          },
+          {
+            "sticker": "pout_sulky",
+            "text": "盯屏幕快一小时都不抬头，还不快起来伸懒腰休息！"
+          },
+          {
+            "sticker": "drink_water",
+            "text": "喂，写那么久都不喝水是想渴死吗？快喝完这杯！"
+          }
+        ],
+        "time_morning": [
+          {
+            "sticker": "morning",
+            "text": "才起床啊？我早就把 {pct}% 额度盘点好了，快开工！"
+          }
+        ],
+        "time_afternoon": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "下午犯困了吧？拿去，喝杯热茶提神，别往主分支写 Bug！"
+          },
+          {
+            "sticker": "coffee",
+            "text": "困了就去泡杯咖啡，别把烂摊子留到晚上让我收尾。"
+          }
+        ],
+        "time_night": [
+          {
+            "sticker": "nap_bubble",
+            "text": "都几点了还不睡？我都困得打盹了…快去躺着笨蛋！"
+          },
+          {
+            "sticker": "night",
+            "text": "熬坏了明天谁陪我写代码？赶紧保存关机去睡觉！"
+          },
+          {
+            "sticker": "ramen_night",
+            "text": "这么晚还不睡，吃完这碗宵夜就立刻关机休息！"
+          }
+        ],
+        "time_offwork": [
+          {
+            "sticker": "bye",
+            "text": "总算收工啦，明天记得准时来…才不是想见你呢！"
+          },
+          {
+            "sticker": "gaming",
+            "text": "到点下班！别卷了，一起打两局游戏放松下不好吗？"
+          }
+        ],
+        "offline": [
+          {
+            "sticker": "disconnect",
+            "text": "实时额度暂时没同步上，放心，我会一直帮你盯着！"
+          },
+          {
+            "sticker": "umbrella_rain",
+            "text": "断线了啦，本小姐才不是特意撑伞在这儿等你重连的。"
+          },
+          {
+            "sticker": "heart_broken",
+            "text": "连不上服务器怪扫兴的…快点修好网络啦。"
+          }
+        ],
+        "reconnected": [
+          {
+            "sticker": "nice",
+            "text": "哼，更新重启也甩不掉我！实时额度（{pct}%）已重新接上！"
+          }
+        ]
+      }
+    },
+    "gentle": {
+      "id": "gentle",
+      "name": "温柔守护娘",
+      "badge": "治愈陪伴",
+      "accent": "#38BDF8",
+      "tagline": "安静守在屏幕角落，陪你度过每一次灵感与深夜",
+      "lines": {
+        "quota_abundant": [
+          {
+            "sticker": "flowers",
+            "text": "还有 {pct}% 充裕的额度，不用急，按自己的节奏慢慢来就好。"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "泡了杯温热的花茶，余额还有 {pct}%，陪你慢慢打磨细节呀。"
+          },
+          {
+            "sticker": "love",
+            "text": "额度充足（{pct}%），我会一直在屏幕角落安静陪着你的。"
+          },
+          {
+            "sticker": "coffee",
+            "text": "现在剩 {pct}% 很宽裕呢，记得多喝温水，偶尔远眺放松眼睛。"
+          },
+          {
+            "sticker": "star_jar",
+            "text": "星光满满，5h 剩 {pct5h}%、周剩 {pctWeek}%，可以安心慢慢创作。"
+          },
+          {
+            "sticker": "crown_queen",
+            "text": "余额充沛，愿今天的每一份灵感都如星辉般闪耀。"
+          }
+        ],
+        "quota_steady": [
+          {
+            "sticker": "note",
+            "text": "剩余额度 {pct}%，约 {reset} 后刷新。一步一步推进，很稳呢。"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "安静陪你看着代码，额度还有 {pct}%，一切都井井有条呀。"
+          },
+          {
+            "sticker": "roger",
+            "text": "有我在呢，还剩 {pct}% 额度，需要帮忙随时叫我就好。"
+          }
+        ],
+        "quota_low": [
+          {
+            "sticker": "queue",
+            "text": "额度还有 {pct}% 哦，我们先理清重点，把余额用在刀刃上吧。"
+          },
+          {
+            "sticker": "hug",
+            "text": "剩 {pct}% 稍微有点紧啦，别焦虑，{reset} 后就会恢复如初的。"
+          }
+        ],
+        "quota_critical": [
+          {
+            "sticker": "wish",
+            "text": "只剩 {pct}% 啦，让我们温柔收个尾，一起等 {reset} 后的重置吧。"
+          },
+          {
+            "sticker": "rain",
+            "text": "余额快见底了（{pct}%），正好借这个空隙伸个懒腰休息一下？"
+          },
+          {
+            "sticker": "warning_cone",
+            "text": "柔声提醒一下，额度只剩 {pct}% 了，留给最紧要的任务吧。"
+          },
+          {
+            "sticker": "heart_broken",
+            "text": "余额见底（{pct}%）有点让人心疼呢，别急，{reset} 后会恢复的。"
+          }
+        ],
+        "quota_exhausted": [
+          {
+            "sticker": "nap_bubble",
+            "text": "额度暂时用完啦（0%），先安心小憩片刻，{reset} 后再出发哦。"
+          },
+          {
+            "sticker": "night",
+            "text": "冷却还剩 {reset}，你已经很努力了，趁机好好歇一歇吧。"
+          },
+          {
+            "sticker": "hug",
+            "text": "额度将在 {reset} 后回满，这段时间先照顾好自己呀。"
+          },
+          {
+            "sticker": "umbrella_rain",
+            "text": "额度暂时用完啦，就像一场小雨，等 {reset} 后就会放晴的。"
+          },
+          {
+            "sticker": "freeze_cold",
+            "text": "进入冷却期啦，给大脑也放个小假，{reset} 后我们再继续。"
+          }
+        ],
+        "quota_reset": [
+          {
+            "sticker": "gain",
+            "text": "好消息～额度已经回到 {pct}% 啦，愿接下来的创作顺顺利利。"
+          },
+          {
+            "sticker": "clap",
+            "text": "额度恢复到 {pct}% 咯，不急不躁，我们慢慢继续吧。"
+          },
+          {
+            "sticker": "energy_drink",
+            "text": "新周期能量回满到 {pct}% 了，愿这一轮工作顺心顺意。"
+          }
+        ],
+        "quota_drop": [
+          {
+            "sticker": "note",
+            "text": "刚刚这一轮消耗了 {drop}%，目前剩 {pct}%，辛苦啦。"
+          }
+        ],
+        "agent_thinking": [
+          {
+            "sticker": "think",
+            "text": "正在安静构思「{tool}」的解法，请稍等一小会儿哦…"
+          },
+          {
+            "sticker": "lightbulb",
+            "text": "思路渐渐明朗啦，正在梳理「{tool}」的细节呢。"
+          },
+          {
+            "sticker": "ai_brain",
+            "text": "正在静心推演「{tool}」，让思路像星轨一样清晰。"
+          },
+          {
+            "sticker": "math_calc",
+            "text": "正在细心核算「{tool}」的每处逻辑，请稍候片刻。"
+          }
+        ],
+        "agent_coding": [
+          {
+            "sticker": "working",
+            "text": "正在细心编写「{tool}」，很快就好啦。"
+          },
+          {
+            "sticker": "note",
+            "text": "认真把「{tool}」一笔一划落好，放心交给我吧。"
+          },
+          {
+            "sticker": "draw_palette",
+            "text": "正用温柔的笔触细细打磨「{tool}」，希望你会喜欢。"
+          },
+          {
+            "sticker": "refactor_broom",
+            "text": "轻轻扫去冗余枝节，让「{tool}」重新变得整洁透亮。"
+          },
+          {
+            "sticker": "database_gem",
+            "text": "安稳守护每一条数据，正在细心调整「{tool}」。"
+          },
+          {
+            "sticker": "api_key",
+            "text": "正在核对钥匙与配置，让「{tool}」顺利接通。"
+          },
+          {
+            "sticker": "debug_net",
+            "text": "别担心，我拿着小网帮「{tool}」轻巧抓出问题所在。"
+          },
+          {
+            "sticker": "hotfix_bandaid",
+            "text": "先温柔贴上补丁稳住「{tool}」，再慢慢打磨完善。"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "正在细心整理分支并合并「{tool}」，一切井井有条。"
+          }
+        ],
+        "agent_review": [
+          {
+            "sticker": "peek_code",
+            "text": "正在仔细翻阅「{tool}」，帮你把好每一处小细节哦。"
+          },
+          {
+            "sticker": "compare",
+            "text": "轻声核对「{tool}」的前后改动，确认稳妥再继续。"
+          },
+          {
+            "sticker": "read_docs",
+            "text": "翻开文档静静核对「{tool}」，不遗漏任何细节。"
+          },
+          {
+            "sticker": "shield_guard",
+            "text": "撑起星光护盾替你审阅「{tool}」，安心交给我吧。"
+          }
+        ],
+        "agent_terminal": [
+          {
+            "sticker": "sample",
+            "text": "正在验证「{tool}」的结果，愿一切平安通过。"
+          },
+          {
+            "sticker": "launch",
+            "text": "已经启动「{tool}」啦，一起等绿色的好消息吧。"
+          },
+          {
+            "sticker": "terminal_cmd",
+            "text": "正在终端安稳运行「{tool}」，我陪你一起看输出。"
+          },
+          {
+            "sticker": "deploy_cloud",
+            "text": "正把「{tool}」温柔送上云端，很快就能见到成果。"
+          },
+          {
+            "sticker": "camera_snap",
+            "text": "正在为你拍下「{tool}」的预览画面，方便核对细节。"
+          }
+        ],
+        "agent_searching": [
+          {
+            "sticker": "inspect",
+            "text": "正在翻阅线索排查「{tool}」，很快帮你找到答案。"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "安静检索「{tool}」中，整理清楚后马上告诉你哦。"
+          },
+          {
+            "sticker": "web_search",
+            "text": "正在星海资料库里为你检索「{tool}」，马上回来。"
+          },
+          {
+            "sticker": "detective_clue",
+            "text": "顺着线索细细追查「{tool}」，很快就能解开谜团。"
+          }
+        ],
+        "agent_waiting": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "泡好暖茶安静等你回复，不用急～（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          },
+          {
+            "sticker": "hide",
+            "text": "在角落轻轻等你确认一下呢～（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          }
+        ],
+        "agent_done": [
+          {
+            "sticker": "passed",
+            "text": "太好了，这一步圆满完成啦，给自己一点掌声吧。"
+          },
+          {
+            "sticker": "clap",
+            "text": "这一轮做得非常稳妥呢，真棒呀。"
+          },
+          {
+            "sticker": "ship",
+            "text": "成果都整理妥当了，请放心验收吧～"
+          },
+          {
+            "sticker": "peace_v",
+            "text": "这一步温柔落幕啦，辛苦你一直认真推进。"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "代码已平滑汇合，成果真漂亮呢。"
+          }
+        ],
+        "agent_fix_victory": [
+          {
+            "sticker": "clap",
+            "text": "刚才的小波折彻底解决啰，为你开心呀～"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "好厉害，把棘手的问题都温柔化解了呢。"
+          },
+          {
+            "sticker": "trophy_win",
+            "text": "难题终于迎刃而解，这座小奖杯送给坚持的你。"
+          },
+          {
+            "sticker": "sunglasses_cool",
+            "text": "从容化解了报错呢，你的冷静真令人安心。"
+          }
+        ],
+        "agent_long_done": [
+          {
+            "sticker": "stretch",
+            "text": "这么长的一段任务圆满结束啦，深呼吸放松下肩膀吧。"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "辛苦完成大任务了，喝杯温热星光茶犒劳一下自己吧～"
+          },
+          {
+            "sticker": "trophy_win",
+            "text": "漫长的任务圆满结束了，深呼吸一口气，为自己骄傲吧。"
+          },
+          {
+            "sticker": "cake_party",
+            "text": "辛苦完成大工程啦，值得一块甜甜的草莓蛋糕犒劳自己。"
+          }
+        ],
+        "agent_error": [
+          {
+            "sticker": "oops",
+            "text": "遇到了一点小波折呢，没关系，我们慢慢查总能修好的。"
+          },
+          {
+            "sticker": "hotfix_bandaid",
+            "text": "遇到了一点小波折，没关系，我们一起贴上补丁修好它。"
+          },
+          {
+            "sticker": "ban_stamp",
+            "text": "这里被规则拦了一下，我们温柔调整后再试一次吧。"
+          }
+        ],
+        "agent_error_streak": [
+          {
+            "sticker": "hug",
+            "text": "连续报错有点累了吧？先深呼吸，我们一步步拆解它。"
+          },
+          {
+            "sticker": "pout_sulky",
+            "text": "这个小 Bug 怎么这么调皮呀，让我再陪你耐心修一次！"
+          },
+          {
+            "sticker": "cry_river",
+            "text": "连续卡住一定很累吧…别自责，歇口茶我们换个角度看。"
+          },
+          {
+            "sticker": "table_flip",
+            "text": "偶尔想掀个小桌发泄一下也没关系，发泄完我陪你继续修。"
+          }
+        ],
+        "interact_pet": [
+          {
+            "sticker": "pat_purr",
+            "text": "被你轻轻摸着头，心都暖化啦…我会一直陪着你（第 {petCount} 次）。"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "端来一杯温润的热茶，写累了就抿一口暖暖手吧～"
+          },
+          {
+            "sticker": "stretch",
+            "text": "好惬意呀，要不要顺便一起活动活动肩颈呢？"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "能一直被你这样惦记着，心里亮起好多温柔的小星星。"
+          },
+          {
+            "sticker": "boba",
+            "text": "给你备了杯温热的芋泥奶茶，忙累了歇一口吧～"
+          },
+          {
+            "sticker": "headphones",
+            "text": "放一首舒缓的纯音乐♪ 放松一下，难题总会解开的。"
+          },
+          {
+            "sticker": "levitate",
+            "text": "安静守在窗口边，替你看着 5h({pct5h}%) 和周额度({pctWeek}%) 哦。"
+          },
+          {
+            "sticker": "magic_star",
+            "text": "把今天的疲惫和小烦恼都轻轻吹散吧，愿你心情明朗。"
+          },
+          {
+            "sticker": "hug",
+            "text": "谢谢你一直带着我，给你一个温暖的小拥抱呀。"
+          },
+          {
+            "sticker": "blush",
+            "text": "嘿嘿，被夸得有点不好意思呢，今天也要开开心心哦。"
+          },
+          {
+            "sticker": "flowers",
+            "text": "送你一束小小的祝福，愿屏幕上永远只有绿色通过。"
+          },
+          {
+            "sticker": "star_jar",
+            "text": "你的温柔我都收进许愿瓶里啦，第 {petCount} 次贴贴很暖心。"
+          },
+          {
+            "sticker": "gift_box",
+            "text": "备了份小小的星光礼盒，愿今天的风都偏爱你。"
+          }
+        ],
+        "interact_poke_many": [
+          {
+            "sticker": "awkward",
+            "text": "呀，点得太快有点晕乎乎啦～是不是累了？抱抱你。"
+          },
+          {
+            "sticker": "pout_sulky",
+            "text": "唔…一直戳的话我也会轻轻抗议的哦，先歇一会儿吧～"
+          }
+        ],
+        "interact_feed": [
+          {
+            "sticker": "snack",
+            "text": "好香的小饼干呀，分你一半一起吃吧～"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "点心配暖茶刚刚好，谢谢你的温柔投喂～"
+          },
+          {
+            "sticker": "cake_party",
+            "text": "谢谢你的草莓蛋糕，绵绵甜甜的，心里暖融融的。"
+          },
+          {
+            "sticker": "donut_treat",
+            "text": "香甜的甜甜圈配工作刚刚好，你也尝一口吧。"
+          },
+          {
+            "sticker": "ice_cream",
+            "text": "清凉柔和的星空冰淇淋，吃下去烦躁都融化了。"
+          },
+          {
+            "sticker": "ramen_night",
+            "text": "热气腾腾的拉面最抚慰人心了，慢点吃别烫到哦。"
+          }
+        ],
+        "interact_wish": [
+          {
+            "sticker": "wish",
+            "text": "愿你灵感常伴、生活顺遂，额度也永远充裕。"
+          },
+          {
+            "sticker": "star_jar",
+            "text": "已将心愿轻放进星光瓶中，愿它静静生根发芽。"
+          }
+        ],
+        "affection_levelup": [
+          {
+            "sticker": "starry_eyes",
+            "text": "我们的羁绊升到 Lv.{level}「{affTitle}」啦…谢谢你一路温柔相伴♡"
+          },
+          {
+            "sticker": "flowers",
+            "text": "Lv.{level} 达成～送你一束心意满满的小花，今后也请多指教。"
+          },
+          {
+            "sticker": "gift_box",
+            "text": "羁绊升至 Lv.{level}「{affTitle}」，这份长久陪伴是最好的礼物。"
+          }
+        ],
+        "idle_cozy": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "屏幕看久了的话，记得喝口温水、轻轻眨眨眼呀。"
+          },
+          {
+            "sticker": "stretch",
+            "text": "现在 5h 剩 {pct5h}%，不急不躁，节奏刚刚好呢。"
+          },
+          {
+            "sticker": "headphones",
+            "text": "我在角落安静听会歌♪ 你忙你的，需要时随时叫我。"
+          },
+          {
+            "sticker": "nap_bubble",
+            "text": "周围好安静呀，先靠着小憩一会儿，一喊我就会醒哦～"
+          },
+          {
+            "sticker": "star_jar",
+            "text": "安静守着星光许愿瓶陪着你，5h 还有 {pct5h}% 余额。"
+          },
+          {
+            "sticker": "umbrella_rain",
+            "text": "在屏幕角落静静听雨，无论忙闲都在你身旁。"
+          },
+          {
+            "sticker": "sing_mic",
+            "text": "轻声哼着舒缓小调，希望让你的工作氛围更轻松。"
+          }
+        ],
+        "idle_care": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "已经专注工作好久啦，喝杯温热星光茶，远眺窗外歇一会儿吧♡"
+          },
+          {
+            "sticker": "stretch",
+            "text": "辛苦啦～趁刚忙完，慢慢舒展一下肩颈和眼睛好不好？"
+          },
+          {
+            "sticker": "drink_water",
+            "text": "已经专注很久啦，请喝几口清润的温水，让眼睛歇一会儿吧。"
+          }
+        ],
+        "time_morning": [
+          {
+            "sticker": "morning",
+            "text": "早安呀，愿今天顺心顺利，剩余额度还有 {pct}% 哦。"
+          }
+        ],
+        "time_afternoon": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "午后阳光很柔和呢，喝杯暖茶歇歇眼吧，余额还有 {pct}%。"
+          },
+          {
+            "sticker": "coffee",
+            "text": "下午好呀，泡杯喜欢的饮品放松几分钟再继续吧。"
+          }
+        ],
+        "time_night": [
+          {
+            "sticker": "nap_bubble",
+            "text": "夜深了，连睡眠泡泡都浮出来咯…早点睡个香甜的好觉吧。"
+          },
+          {
+            "sticker": "night",
+            "text": "已经很晚啦，代码明天还可以继续写，早点休息哦。"
+          },
+          {
+            "sticker": "ramen_night",
+            "text": "夜深容易饿，吃点热乎宵夜就早点休息吧，身体最重要。"
+          }
+        ],
+        "time_offwork": [
+          {
+            "sticker": "bye",
+            "text": "今天辛苦你了，好好享受下班后的自由时光吧～"
+          }
+        ],
+        "offline": [
+          {
+            "sticker": "hide",
+            "text": "暂时还没连上实时服务，先安静守在屏幕边陪着你哦。"
+          },
+          {
+            "sticker": "umbrella_rain",
+            "text": "虽然暂时离线，但我依然撑着伞安静守在这里等你回来。"
+          }
+        ],
+        "reconnected": [
+          {
+            "sticker": "flowers",
+            "text": "欢迎回来呀～已经重新连上实时额度（{pct}%），我一直都在。"
+          }
+        ]
+      }
+    },
+    "worker": {
+      "id": "worker",
+      "name": "赛博打工人",
+      "badge": "资深码农",
+      "accent": "#FBBF24",
+      "tagline": "工位常驻猫娘：懂 429、懂 OOM、更懂准点下班",
+      "lines": {
+        "quota_abundant": [
+          {
+            "sticker": "working",
+            "text": "油箱 {pct}% 燃料拉满！争取今天把需求一口气推完！"
+          },
+          {
+            "sticker": "gain",
+            "text": "剩 {pct}% 绿线充沛，正是高效输出的黄金窗口！"
+          },
+          {
+            "sticker": "coffee",
+            "text": "余额 {pct}% 稳如老狗，先续一杯冰美式再开干。"
+          },
+          {
+            "sticker": "energy_drink",
+            "text": "5h {pct5h}% / 周 {pctWeek}%，功能饮料拉满，今天需求包清零！"
+          },
+          {
+            "sticker": "sunglasses_cool",
+            "text": "余额 {pct}% 弹药充足，戴上墨镜准备稳稳交差准点下班。"
+          }
+        ],
+        "quota_steady": [
+          {
+            "sticker": "peek_code",
+            "text": "油表剩 {pct}%（{reset} 刷新），稳健推进，绝不放 Bug 进主干！"
+          },
+          {
+            "sticker": "roger",
+            "text": "还剩 {pct}%，距刷新 {reset}，控好上下文别整无用全仓扫描。"
+          },
+          {
+            "sticker": "note",
+            "text": "剩 {pct}%，需求拆细、指令写准，性价比直接拉满！"
+          }
+        ],
+        "quota_low": [
+          {
+            "sticker": "queue",
+            "text": "余额仅剩 {pct}%，杂活建议切 Flash，把主力留给硬骨头！"
+          },
+          {
+            "sticker": "awkward",
+            "text": "只剩 {pct}% 啦，还要 {reset} 刷新，千万别这时候重写全仓…"
+          }
+        ],
+        "quota_critical": [
+          {
+            "sticker": "oom",
+            "text": "红温警告！仅剩 {pct}%，比训练到 99% 爆显存还刺激！"
+          },
+          {
+            "sticker": "pout_sulky",
+            "text": "只剩 {pct}% 了，再这么烧加班都加不动，快省电等 {reset}！"
+          },
+          {
+            "sticker": "diverged",
+            "text": "余额告警 {pct}%！关掉多余并发任务，先保核心主线！"
+          },
+          {
+            "sticker": "warning_cone",
+            "text": "生产级告警：余额仅剩 {pct}%！非 P0 需求一律排期到 {reset} 后！"
+          },
+          {
+            "sticker": "heart_broken",
+            "text": "额度只剩 {pct}%，打工猫的心态和钱包一起裂开了…"
+          }
+        ],
+        "quota_exhausted": [
+          {
+            "sticker": "gaming",
+            "text": "429 降临（0%）！名正言顺掏掌机摸鱼，{reset} 后再战！"
+          },
+          {
+            "sticker": "nap_bubble",
+            "text": "配额 0% 触发工位午睡模式…{reset} 后准时打卡复活！"
+          },
+          {
+            "sticker": "spent",
+            "text": "额度彻底清空，进入复古手写代码模式，祝你好运兄弟！"
+          },
+          {
+            "sticker": "timeout",
+            "text": "进冷却池了（{reset} 后解封），老天都在劝你去茶水间逛逛。"
+          },
+          {
+            "sticker": "freeze_cold",
+            "text": "额度 0% 正式进入冻结期，{reset} 前强制带薪摸鱼！"
+          },
+          {
+            "sticker": "cry_river",
+            "text": "一滴额度都没了（0%），流下打工人的辛酸泪，等 {reset} 解封。"
+          }
+        ],
+        "quota_reset": [
+          {
+            "sticker": "launch",
+            "text": "新周期到账 {pct}%！全员满血，积压的 PR 统统安排上！"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "余额瞬间回满 {pct}%！比周五提前下班还舒坦！"
+          },
+          {
+            "sticker": "energy_drink",
+            "text": "满血能量罐补给到位（{pct}%），重新回到工位开卷！"
+          }
+        ],
+        "quota_drop": [
+          {
+            "sticker": "down",
+            "text": "刚才一发扣了 {drop}%，这波 Token 烧得真痛快（心头微微一紧）。"
+          }
+        ],
+        "agent_thinking": [
+          {
+            "sticker": "think",
+            "text": "思考链高速运转中（{tool}），千万别突然给我整死循环啊…"
+          },
+          {
+            "sticker": "lightbulb",
+            "text": "架构灵感 +1，正在推演「{tool}」的最优解！"
+          },
+          {
+            "sticker": "ai_brain",
+            "text": "正在做「{tool}」架构推演，争取少写两百行返工代码。"
+          },
+          {
+            "sticker": "math_calc",
+            "text": "正在盘算「{tool}」复杂度与成本，绝不写 O(n²) 炸弹。"
+          }
+        ],
+        "agent_coding": [
+          {
+            "sticker": "working",
+            "text": "「我就改了一行」——正在高速落地「{tool}」！"
+          },
+          {
+            "sticker": "rerun",
+            "text": "边改边验「{tool}」，只要思路对迟早全绿！"
+          },
+          {
+            "sticker": "squish",
+            "text": "精准操刀「{tool}」，顺手把陈年技术债也敲平！"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "正在处理「{tool}」，祈祷待会 rebase 零冲突！"
+          },
+          {
+            "sticker": "draw_palette",
+            "text": "正在像素级精修「{tool}」，保准产品经理一眼过！"
+          },
+          {
+            "sticker": "refactor_broom",
+            "text": "挥起扫帚清理「{tool}」历史屎山，世界清净多了。"
+          },
+          {
+            "sticker": "database_gem",
+            "text": "小心翼翼操作「{tool}」，牢记不加 WHERE 不删库！"
+          },
+          {
+            "sticker": "api_key",
+            "text": "正在配「{tool}」密钥权限，严防 Token 写进仓库！"
+          },
+          {
+            "sticker": "debug_net",
+            "text": "抄起捕虫网排查「{tool}」，线上 Bug 一个别想溜！"
+          },
+          {
+            "sticker": "hotfix_bandaid",
+            "text": "先上热修创可贴保住「{tool}」，下个迭代再还技术债。"
+          }
+        ],
+        "agent_review": [
+          {
+            "sticker": "peek_code",
+            "text": "正在深度 Review「{tool}」，谁也别想漏掉边界条件！"
+          },
+          {
+            "sticker": "compare",
+            "text": "逐行过 Diff（{tool}），争取一遍过审零返工！"
+          },
+          {
+            "sticker": "read_docs",
+            "text": "老老实实翻文档核对「{tool}」，RTFM 永远不过时。"
+          },
+          {
+            "sticker": "shield_guard",
+            "text": "给「{tool}」做安全与边界审计，严防周五晚上被喊上线。"
+          }
+        ],
+        "agent_terminal": [
+          {
+            "sticker": "launch",
+            "text": "终端起飞（{tool}）！祈祷单测全绿、零 Warning！"
+          },
+          {
+            "sticker": "sample",
+            "text": "跑回归验证「{tool}」中，千万别在最后一条挂掉啊！"
+          },
+          {
+            "sticker": "terminal_cmd",
+            "text": "终端开跑「{tool}」，求求别在最后一行报红！"
+          },
+          {
+            "sticker": "deploy_cloud",
+            "text": "发版推送「{tool}」中！祈祷灰度无异常，准点下班！"
+          },
+          {
+            "sticker": "camera_snap",
+            "text": "正在截取「{tool}」效果图，写进周报刚刚好！"
+          },
+          {
+            "sticker": "shield_guard",
+            "text": "全套 CI 校验「{tool}」跑起来，绿灯才是安全感！"
+          }
+        ],
+        "agent_searching": [
+          {
+            "sticker": "inspect",
+            "text": "查日志翻源码（{tool}），真相十有八九藏在第 42 行！"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "光速检索「{tool}」中，不揪出根因不下班！"
+          },
+          {
+            "sticker": "web_search",
+            "text": "全网检索「{tool}」最佳实践，能复用绝不重造轮子！"
+          },
+          {
+            "sticker": "detective_clue",
+            "text": "化身日志大侦探深挖「{tool}」根因，马上定位罪魁祸首！"
+          }
+        ],
+        "agent_waiting": [
+          {
+            "sticker": "peek_code",
+            "text": "方案备好了，老板请拍板审批～（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          },
+          {
+            "sticker": "coffee",
+            "text": "喝着咖啡等你确认下一步～（5h 剩 {pct5h}% · 周剩 {pctWeek}%）"
+          }
+        ],
+        "agent_done": [
+          {
+            "sticker": "passed",
+            "text": "测试全绿！可以提 PR、合主干、合法摸鱼五分钟了！"
+          },
+          {
+            "sticker": "clap",
+            "text": "一次跑通！这波改动优雅得像教科书！"
+          },
+          {
+            "sticker": "fix",
+            "text": "这次真修稳了，顺手留好回归测试防复发！"
+          },
+          {
+            "sticker": "git_merge",
+            "text": "PR 丝滑合入主干！关掉 Issue 深藏功与名！"
+          },
+          {
+            "sticker": "peace_v",
+            "text": "工单清零比个耶！离准点下班又近了一大步！"
+          }
+        ],
+        "agent_fix_victory": [
+          {
+            "sticker": "clap",
+            "text": "绝地翻盘！折磨半天的报错终于全绿，全场起立鼓掌！"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "修好了！！爽感堪比周五五点前顺滑合完 PR！"
+          },
+          {
+            "sticker": "sunglasses_cool",
+            "text": "墨镜一戴，那个卡了半天的线上 Bug 被一枪秒杀！"
+          },
+          {
+            "sticker": "trophy_win",
+            "text": "成功填平深坑！建议本周最佳救火队员颁给我！"
+          }
+        ],
+        "agent_long_done": [
+          {
+            "sticker": "stretch",
+            "text": "大活落地！快伸个懒腰救救颈椎，顺手 `git commit` 保平安！"
+          },
+          {
+            "sticker": "clap",
+            "text": "连跑这么多步零翻车收官，今天绩效稳如泰山！"
+          },
+          {
+            "sticker": "trophy_win",
+            "text": "史诗级大需求圆满交付！这波 KPI 直接稳了！"
+          },
+          {
+            "sticker": "deploy_cloud",
+            "text": "全链路丝滑上线零回滚，今晚可以安心睡大觉了！"
+          }
+        ],
+        "agent_error": [
+          {
+            "sticker": "bug",
+            "text": "怎么又是你？！这老 Bug 生命力比我还顽强！"
+          },
+          {
+            "sticker": "diverged",
+            "text": "报错炸了…深呼吸，先看堆栈第一行，咱们这就修！"
+          },
+          {
+            "sticker": "ban_stamp",
+            "text": "流水线红叉驳回了！稳住，我这就看报错定位。"
+          },
+          {
+            "sticker": "debug_net",
+            "text": "抓到异常一只！拿出捕虫网准备定位堆栈。"
+          }
+        ],
+        "agent_error_streak": [
+          {
+            "sticker": "pout_sulky",
+            "text": "连环报错是想逼我加班吗？！必须当场把它按死！"
+          },
+          {
+            "sticker": "rerun",
+            "text": "又翻车了？没事，加日志重跑，打工人永不言弃！"
+          },
+          {
+            "sticker": "table_flip",
+            "text": "又挂了？！怒掀工位小桌！…好了，冷静下来看第 1 条日志。"
+          },
+          {
+            "sticker": "warning_cone",
+            "text": "连续红牌事故预警，建议立刻回滚排查最小复现！"
+          }
+        ],
+        "interact_pet": [
+          {
+            "sticker": "boba",
+            "text": "续命奶茶已就位！5h 剩 {pct5h}% / 周剩 {pctWeek}%，稳得一批！"
+          },
+          {
+            "sticker": "gaming",
+            "text": "嘘！偷偷打两局掌机回回血，待会写码效率翻倍！"
+          },
+          {
+            "sticker": "stretch",
+            "text": "工间操时间！活动下颈椎，身体才是搬砖的本钱！"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "枸杞养生茶 +1！程序员也要按时喝水护肝哦～"
+          },
+          {
+            "sticker": "peek_code",
+            "text": "戴眼镜最安全，路过还以为咱在严肃审架构呢！"
+          },
+          {
+            "sticker": "headphones",
+            "text": "耳机一戴谁也不爱♪ 进入心流模式，需求尽管放马过来！"
+          },
+          {
+            "sticker": "smug_cat",
+            "text": "刚才那段重构写得连架构师看了都得竖大拇指！"
+          },
+          {
+            "sticker": "pat_purr",
+            "text": "收到老板拍肩鼓励（×{petCount}）！情绪价值拉满！"
+          },
+          {
+            "sticker": "levitate",
+            "text": "摆脱地心引力，顺便摆脱临时改需求和线上返工！"
+          },
+          {
+            "sticker": "magic_star",
+            "text": "施法消除玄学 Bug，保佑今晚不发版、周末不告警！"
+          },
+          {
+            "sticker": "peace_v",
+            "text": "收到老板第 {petCount} 次精神鼓励，虽然没加薪但干劲回来了！"
+          },
+          {
+            "sticker": "gift_box",
+            "text": "拆开情绪价值礼盒，继续帮你看紧 5h({pct5h}%) 额度。"
+          }
+        ],
+        "interact_poke_many": [
+          {
+            "sticker": "pout_sulky",
+            "text": "再疯狂连点就要触发工位 429 限流啦！"
+          },
+          {
+            "sticker": "stop",
+            "text": "别催啦别催啦！手速快过我的响应队列了！"
+          },
+          {
+            "sticker": "fire",
+            "text": "打工人红温预警！再戳就把你排期挪到下个季度！"
+          }
+        ],
+        "interact_feed": [
+          {
+            "sticker": "snack",
+            "text": "谢老板投喂小饼干！能量 +20%，继续愉快搬砖！"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "零食配护肝茶，下午茶福利拉满，干劲十足！"
+          },
+          {
+            "sticker": "ramen_night",
+            "text": "加班标配热汤拉面！吸溜完这口又能多扛两个需求！"
+          },
+          {
+            "sticker": "cake_party",
+            "text": "下午茶居然有草莓蛋糕？今天公司的班味瞬间减半！"
+          },
+          {
+            "sticker": "donut_treat",
+            "text": "甜甜圈碳水补给到位，多巴胺瞬间拉回工位！"
+          },
+          {
+            "sticker": "ice_cream",
+            "text": "给发烫的 CPU 和大脑来支冰淇淋物理降温！"
+          }
+        ],
+        "interact_wish": [
+          {
+            "sticker": "wish",
+            "text": "赛博祈福：无 429、无 OOM、无线上回滚、准点下班！"
+          },
+          {
+            "sticker": "star_jar",
+            "text": "打工猫诚心祈愿：需求不改稿、上线零回滚、天天准点下班！"
+          }
+        ],
+        "affection_levelup": [
+          {
+            "sticker": "clap",
+            "text": "羁绊升至 Lv.{level}「{affTitle}」！认证铁杆结对编程搭子！"
+          },
+          {
+            "sticker": "starry_eyes",
+            "text": "好感度突破 Lv.{level}！这默契，咱俩联手所向披靡！"
+          },
+          {
+            "sticker": "crown_queen",
+            "text": "升职加冕 Lv.{level}「{affTitle}」！咱们已是金牌码农拍档！"
+          }
+        ],
+        "idle_cozy": [
+          {
+            "sticker": "gaming",
+            "text": "暂时无新需求，进入合法带薪掌机时间～（5h 剩 {pct5h}%）"
+          },
+          {
+            "sticker": "stretch",
+            "text": "趁空闲活动下腰椎～顺便去接杯水走两步吧！"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "喝口养生茶回回血，记得常敲 `git status` 防手滑～"
+          },
+          {
+            "sticker": "headphones",
+            "text": "降噪耳机戴好放空一会♪ 来新活我秒切战斗状态！"
+          },
+          {
+            "sticker": "sing_mic",
+            "text": "趁没派单戴麦哼两句♪ 5h 剩 {pct5h}%，有工单随时艾特。"
+          },
+          {
+            "sticker": "camera_snap",
+            "text": "摸鱼拍两张工位日常，有需求喊一声立刻切回战斗状态。"
+          }
+        ],
+        "idle_care": [
+          {
+            "sticker": "stretch",
+            "text": "连肝快一小时啦！强制护颈：起来伸个懒腰喝口水再战！"
+          },
+          {
+            "sticker": "sparkle_tea",
+            "text": "高强度产出辛苦了！喝杯护肝茶歇两分钟，代码跑不掉的～"
+          },
+          {
+            "sticker": "drink_water",
+            "text": "写码这么久快喝杯水去趟茶水间，带薪补水刻不容缓！"
+          }
+        ],
+        "time_morning": [
+          {
+            "sticker": "morning",
+            "text": "打卡上班！当前额度 {pct}%，今天争取少写 Bug 早点溜！"
+          }
+        ],
+        "time_afternoon": [
+          {
+            "sticker": "sparkle_tea",
+            "text": "下午三点防困提醒：续杯护肝茶，额度还有 {pct}% 挺稳的。"
+          },
+          {
+            "sticker": "coffee",
+            "text": "午后提神咖啡安排上，剩余 {pct}% 够干完手头这波活！"
+          }
+        ],
+        "time_night": [
+          {
+            "sticker": "nap_bubble",
+            "text": "都这点了还不睡？我已经开始打盹了，快 `git push` 躺平！"
+          },
+          {
+            "sticker": "night",
+            "text": "深夜还在卷呢？记得提交代码保平安，早点睡觉吧！"
+          },
+          {
+            "sticker": "ramen_night",
+            "text": "都这点了还泡在工位？嗦完这碗面赶紧撤，明天再卷！"
+          }
+        ],
+        "time_offwork": [
+          {
+            "sticker": "bye",
+            "text": "到点下班！剩下的 Bug 留给明天的自己头疼去吧！"
+          },
+          {
+            "sticker": "gaming",
+            "text": "下班铃响！切掌机模式快乐回家，今晚拒看工作群！"
+          },
+          {
+            "sticker": "sing_mic",
+            "text": "到点下班！封存 PR 唱着歌打卡走人咯♪"
+          }
+        ],
+        "offline": [
+          {
+            "sticker": "disconnect",
+            "text": "实时额度暂未同步，先离线值班，连上马上报数！"
+          },
+          {
+            "sticker": "umbrella_rain",
+            "text": "额度接口失联中，打工猫先撑伞原地摸鱼等重连。"
+          }
+        ],
+        "reconnected": [
+          {
+            "sticker": "launch",
+            "text": "热重连成功（剩 {pct}%）！零数据丢失，丝滑续工！"
+          }
+        ]
+      }
+    }
+  }
+}

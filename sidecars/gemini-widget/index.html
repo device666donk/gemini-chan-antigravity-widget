@@ -1,0 +1,4219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 娘 · 反重力挂件</title>
+  <script src="/preload.js"></script>
+  <script src="/gemini-rig-25d.js"></script>
+  <style>
+    :root {
+      --bg-deep: #0E0B1A;
+      --bg-panel: rgba(25, 20, 46, 0.78);
+      --bg-card: rgba(34, 27, 62, 0.74);
+      --bg-card-hover: rgba(48, 38, 86, 0.86);
+      --border-soft: rgba(180, 162, 255, 0.18);
+      --border-glow: rgba(196, 181, 253, 0.42);
+      --text-main: #F5F2FF;
+      --text-sub: #B8AEDB;
+      --text-dim: #7F75A6;
+      --lavender: #9B82F9;
+      --pink: #F472B6;
+      --gold: #FBBF24;
+      --ok: #4ADE80;
+      --steady: #60A5FA;
+      --warn: #FBBF24;
+      --crit: #FB7185;
+      --radius: 16px;
+      --shadow-card: 0 12px 32px rgba(5, 3, 16, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(155, 130, 249, 0.22), transparent 42%),
+        radial-gradient(circle at 86% 14%, rgba(244, 114, 182, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 96%, rgba(251, 191, 36, 0.10), transparent 40%),
+        var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 14px;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.35s ease;
+    }
+
+    /* Multi-Theme Starry Skins (Full-Scope: Page + Cards + Tiles + Settings Modal) */
+    body[data-theme="sakura_nebula"] {
+      --bg-deep: #19081E;
+      --bg-panel: rgba(46, 16, 52, 0.84);
+      --bg-card: rgba(62, 22, 68, 0.78);
+      --bg-card-hover: rgba(84, 30, 92, 0.90);
+      --border-soft: rgba(244, 114, 182, 0.28);
+      --border-glow: rgba(249, 168, 212, 0.58);
+      --lavender: #F472B6;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(244, 114, 182, 0.34), transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(192, 132, 252, 0.26), transparent 42%),
+        radial-gradient(circle at 50% 96%, rgba(253, 230, 138, 0.16), transparent 44%),
+        var(--bg-deep);
+    }
+    body[data-theme="aurora_emerald"] {
+      --bg-deep: #04151D;
+      --bg-panel: rgba(10, 36, 46, 0.86);
+      --bg-card: rgba(14, 48, 60, 0.80);
+      --bg-card-hover: rgba(20, 66, 80, 0.92);
+      --border-soft: rgba(52, 211, 153, 0.26);
+      --border-glow: rgba(56, 189, 248, 0.55);
+      --lavender: #34D399;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(16, 185, 129, 0.32), transparent 46%),
+        radial-gradient(circle at 84% 16%, rgba(56, 189, 248, 0.28), transparent 44%),
+        radial-gradient(circle at 50% 96%, rgba(45, 212, 191, 0.16), transparent 44%),
+        var(--bg-deep);
+    }
+    body[data-theme="obsidian_void"] {
+      --bg-deep: #07080D;
+      --bg-panel: rgba(16, 18, 28, 0.90);
+      --bg-card: rgba(22, 26, 38, 0.84);
+      --bg-card-hover: rgba(32, 38, 56, 0.94);
+      --border-soft: rgba(148, 163, 184, 0.24);
+      --border-glow: rgba(203, 213, 225, 0.50);
+      --lavender: #94A3B8;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(148, 163, 184, 0.14), transparent 44%),
+        radial-gradient(circle at 84% 18%, rgba(99, 102, 241, 0.14), transparent 38%),
+        var(--bg-deep);
+    }
+
+    /* Stage card & Nav tabs per theme */
+    body[data-theme="sakura_nebula"] .stage-card {
+      background:
+        radial-gradient(circle at 24% 34%, rgba(244, 114, 182, 0.34), transparent 54%),
+        radial-gradient(circle at 80% 22%, rgba(251, 146, 60, 0.18), transparent 46%),
+        var(--bg-panel);
+    }
+    body[data-theme="aurora_emerald"] .stage-card {
+      background:
+        radial-gradient(circle at 24% 34%, rgba(16, 185, 129, 0.32), transparent 54%),
+        radial-gradient(circle at 80% 22%, rgba(56, 189, 248, 0.24), transparent 46%),
+        var(--bg-panel);
+    }
+    body[data-theme="obsidian_void"] .stage-card {
+      background:
+        radial-gradient(circle at 24% 34%, rgba(100, 116, 139, 0.20), transparent 54%),
+        radial-gradient(circle at 80% 22%, rgba(99, 102, 241, 0.16), transparent 46%),
+        var(--bg-panel);
+    }
+    body[data-theme="sakura_nebula"] .nav-tab.active {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.44), rgba(168, 85, 247, 0.44));
+      border-color: rgba(249, 168, 212, 0.58);
+      box-shadow: 0 4px 14px rgba(244, 114, 182, 0.28);
+    }
+    body[data-theme="aurora_emerald"] .nav-tab.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.42), rgba(14, 165, 233, 0.42));
+      border-color: rgba(110, 231, 183, 0.55);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+    body[data-theme="obsidian_void"] .nav-tab.active {
+      background: linear-gradient(135deg, rgba(71, 85, 105, 0.52), rgba(51, 65, 85, 0.56));
+      border-color: rgba(203, 213, 225, 0.42);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.45);
+    }
+
+    /* Quota cockpit, focus card & inner glass tiles per theme */
+    body[data-theme="sakura_nebula"] .gemini-quota-card,
+    body[data-theme="sakura_nebula"] .focus-card {
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(244, 114, 182, 0.40), transparent 52%),
+        radial-gradient(ellipse at 86% 42%, rgba(192, 132, 252, 0.36), transparent 50%),
+        radial-gradient(ellipse at 14% 84%, rgba(251, 113, 133, 0.28), transparent 46%),
+        linear-gradient(148deg, #210929 0%, #3E1446 38%, #581C4E 74%, #1E0A2A 100%);
+      border-color: rgba(249, 168, 212, 0.44);
+    }
+    body[data-theme="aurora_emerald"] .gemini-quota-card,
+    body[data-theme="aurora_emerald"] .focus-card {
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(16, 185, 129, 0.38), transparent 52%),
+        radial-gradient(ellipse at 86% 42%, rgba(56, 189, 248, 0.36), transparent 50%),
+        radial-gradient(ellipse at 14% 84%, rgba(45, 212, 191, 0.26), transparent 46%),
+        linear-gradient(148deg, #051A24 0%, #0B313F 38%, #104850 74%, #061D28 100%);
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+    body[data-theme="obsidian_void"] .gemini-quota-card,
+    body[data-theme="obsidian_void"] .focus-card {
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(100, 116, 139, 0.22), transparent 52%),
+        radial-gradient(ellipse at 86% 42%, rgba(71, 85, 105, 0.24), transparent 50%),
+        linear-gradient(148deg, #08090F 0%, #11131D 38%, #181C2B 74%, #0A0C14 100%);
+      border-color: rgba(148, 163, 184, 0.34);
+    }
+    body[data-theme="sakura_nebula"] .ring-box,
+    body[data-theme="sakura_nebula"] .bucket-row,
+    body[data-theme="sakura_nebula"] .spark-wrap,
+    body[data-theme="sakura_nebula"] .metric-pill,
+    body[data-theme="sakura_nebula"] .health-chip {
+      background: rgba(44, 14, 52, 0.62);
+      border-color: rgba(244, 114, 182, 0.26);
+    }
+    body[data-theme="aurora_emerald"] .ring-box,
+    body[data-theme="aurora_emerald"] .bucket-row,
+    body[data-theme="aurora_emerald"] .spark-wrap,
+    body[data-theme="aurora_emerald"] .metric-pill,
+    body[data-theme="aurora_emerald"] .health-chip {
+      background: rgba(8, 34, 46, 0.64);
+      border-color: rgba(52, 211, 153, 0.26);
+    }
+    body[data-theme="obsidian_void"] .ring-box,
+    body[data-theme="obsidian_void"] .bucket-row,
+    body[data-theme="obsidian_void"] .spark-wrap,
+    body[data-theme="obsidian_void"] .metric-pill,
+    body[data-theme="obsidian_void"] .health-chip {
+      background: rgba(16, 19, 30, 0.72);
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+
+    /* Settings Modal & controls per theme (instant feedback right inside the open modal!) */
+    body[data-theme="sakura_nebula"] .settings-modal {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.32), transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(192, 132, 252, 0.30), transparent 46%),
+        radial-gradient(circle at 52% 96%, rgba(253, 230, 138, 0.14), transparent 42%),
+        linear-gradient(155deg, #1E0A26 0%, #34133D 50%, #441844 100%);
+      border-color: rgba(249, 168, 212, 0.44);
+    }
+    body[data-theme="sakura_nebula"] .settings-head,
+    body[data-theme="sakura_nebula"] .settings-foot {
+      background: rgba(24, 8, 30, 0.66);
+      border-color: rgba(244, 114, 182, 0.22);
+    }
+    body[data-theme="sakura_nebula"] .settings-section {
+      background: rgba(34, 12, 42, 0.68);
+      border-color: rgba(244, 114, 182, 0.22);
+    }
+    body[data-theme="sakura_nebula"] .setting-val-badge {
+      background: rgba(244, 114, 182, 0.22);
+      border-color: rgba(249, 168, 212, 0.42);
+      color: #FCE7F3;
+    }
+    body[data-theme="sakura_nebula"] .switch-btn.on {
+      background: linear-gradient(135deg, #EC4899, #C084FC);
+      border-color: rgba(249, 168, 212, 0.72);
+    }
+    body[data-theme="sakura_nebula"] .star-range {
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.55), rgba(192, 132, 252, 0.55), rgba(253, 230, 138, 0.45));
+    }
+
+    body[data-theme="aurora_emerald"] .settings-modal {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.30), transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(56, 189, 248, 0.30), transparent 46%),
+        radial-gradient(circle at 52% 96%, rgba(45, 212, 191, 0.16), transparent 42%),
+        linear-gradient(155deg, #061822 0%, #0C2C3A 50%, #103E46 100%);
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+    body[data-theme="aurora_emerald"] .settings-head,
+    body[data-theme="aurora_emerald"] .settings-foot {
+      background: rgba(5, 19, 27, 0.68);
+      border-color: rgba(52, 211, 153, 0.22);
+    }
+    body[data-theme="aurora_emerald"] .settings-section {
+      background: rgba(8, 26, 36, 0.70);
+      border-color: rgba(52, 211, 153, 0.22);
+    }
+    body[data-theme="aurora_emerald"] .setting-val-badge {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #D1FAE5;
+    }
+    body[data-theme="aurora_emerald"] .switch-btn.on {
+      background: linear-gradient(135deg, #10B981, #0EA5E9);
+      border-color: rgba(110, 231, 183, 0.72);
+    }
+    body[data-theme="aurora_emerald"] .star-range {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.55), rgba(56, 189, 248, 0.55), rgba(129, 140, 248, 0.45));
+    }
+
+    body[data-theme="obsidian_void"] .settings-modal {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(100, 116, 139, 0.22), transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(99, 102, 241, 0.18), transparent 46%),
+        linear-gradient(155deg, #090B11 0%, #121520 50%, #191D2C 100%);
+      border-color: rgba(148, 163, 184, 0.36);
+    }
+    body[data-theme="obsidian_void"] .settings-head,
+    body[data-theme="obsidian_void"] .settings-foot {
+      background: rgba(9, 11, 17, 0.76);
+      border-color: rgba(148, 163, 184, 0.20);
+    }
+    body[data-theme="obsidian_void"] .settings-section {
+      background: rgba(15, 18, 28, 0.78);
+      border-color: rgba(148, 163, 184, 0.20);
+    }
+    body[data-theme="obsidian_void"] .setting-val-badge {
+      background: rgba(100, 116, 139, 0.26);
+      border-color: rgba(148, 163, 184, 0.40);
+      color: #E2E8F0;
+    }
+    body[data-theme="obsidian_void"] .switch-btn.on {
+      background: linear-gradient(135deg, #64748B, #6366F1);
+      border-color: rgba(203, 213, 225, 0.60);
+    }
+    body[data-theme="obsidian_void"] .star-range {
+      background: linear-gradient(90deg, rgba(100, 116, 139, 0.55), rgba(148, 163, 184, 0.50), rgba(99, 102, 241, 0.50));
+    }
+
+    body[data-theme="sakura_nebula"] .cloud-trail span {
+      background: linear-gradient(135deg, #250E2D 0%, #3A1644 55%, #4A1A48 100%);
+      border-color: rgba(244, 114, 182, 0.78);
+    }
+    body[data-theme="aurora_emerald"] .cloud-trail span {
+      background: linear-gradient(135deg, #091E2C 0%, #10303E 55%, #153D4B 100%);
+      border-color: rgba(52, 211, 153, 0.78);
+    }
+    body[data-theme="obsidian_void"] .cloud-trail span {
+      background: linear-gradient(135deg, #10131E 0%, #171B2A 55%, #1D2234 100%);
+      border-color: rgba(148, 163, 184, 0.68);
+    }
+
+    /* Stale backend reload reminder banner */
+    .stale-banner {
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #FEF3C7;
+      font-size: 11.5px;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 3-Tab Segmented Navigation */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 22px rgba(5, 3, 16, 0.34);
+    }
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .nav-tab:hover {
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-tab.active {
+      color: #FFF;
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.34), rgba(155, 114, 203, 0.44));
+      border-color: rgba(196, 181, 253, 0.46);
+      box-shadow: 0 4px 14px rgba(96, 165, 250, 0.22);
+    }
+    .nav-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #E2ECFF;
+    }
+    .nav-badge.live-focus {
+      background: rgba(244, 63, 94, 0.28);
+      color: #FFE4E6;
+      border: 1px solid rgba(253, 164, 175, 0.5);
+    }
+    .nav-badge.pinned {
+      background: rgba(251, 191, 36, 0.22);
+      color: #FDE68A;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .tab-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tab-pane[hidden] { display: none; }
+
+    /* Quick Custom Say Bar */
+    .quick-say-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+    .quick-say-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(168, 199, 250, 0.22);
+      background: rgba(10, 12, 30, 0.58);
+      color: var(--text-main);
+      font-size: 11.5px;
+      outline: none;
+    }
+    .quick-say-input:focus { border-color: var(--lavender); }
+    .quick-phrases {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .quick-phrase {
+      border: 1px solid rgba(168, 199, 250, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-sub);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-phrase:hover {
+      color: #FFF;
+      border-color: var(--border-glow);
+      background: rgba(155, 130, 249, 0.2);
+    }
+
+    /* Quota Analytics Strip */
+    .analytics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 440px) { .analytics-strip { grid-template-columns: 1fr; } }
+    .metric-pill {
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(12, 18, 48, 0.56);
+      border: 1px solid rgba(168, 199, 250, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-label { font-size: 10px; color: #9BB0DF; }
+    .metric-val { font-size: 12px; font-weight: 700; color: #EFF5FF; }
+    .metric-pill.safe .metric-val { color: #86EFAC; }
+    .metric-pill.tight .metric-val { color: #FDE68A; }
+    .metric-pill.danger .metric-val { color: #FDA4AF; }
+
+    /* Interactive Trend Chart */
+    .spark-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .chart-range-tabs {
+      display: inline-flex;
+      gap: 3px;
+      background: rgba(8, 12, 34, 0.65);
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid rgba(168, 199, 250, 0.18);
+    }
+    .chart-range-btn {
+      border: none;
+      background: transparent;
+      color: #9BB0DF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .chart-range-btn.active {
+      background: rgba(96, 165, 250, 0.28);
+      color: #FFF;
+    }
+    .spark-chart-box {
+      position: relative;
+    }
+    .spark-svg { width: 100%; height: 68px; display: block; cursor: crosshair; }
+    .spark-tooltip {
+      position: absolute;
+      top: 4px;
+      left: 8px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(10, 14, 36, 0.94);
+      border: 1px solid rgba(168, 199, 250, 0.42);
+      color: #F0F5FF;
+      font-size: 10.5px;
+      line-height: 1.35;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 6;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .spark-tooltip.show { opacity: 1; }
+
+    /* Focus Pomodoro & Health Card */
+    .focus-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(59, 130, 246, 0.28), transparent 52%),
+        radial-gradient(ellipse at 86% 42%, rgba(139, 92, 246, 0.30), transparent 50%),
+        linear-gradient(148deg, #080D24 0%, #121B46 42%, #241B58 80%, #0C1232 100%);
+      border: 1px solid rgba(168, 199, 250, 0.32);
+    }
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 440px) {
+      .focus-grid { grid-template-columns: 1fr; justify-items: center; }
+    }
+    .focus-ring-wrap {
+      position: relative;
+      width: 122px;
+      height: 122px;
+    }
+    .focus-ring-svg { width: 122px; height: 122px; transform: rotate(-90deg); }
+    .focus-ring-bg { fill: none; stroke: rgba(46, 58, 114, 0.65); stroke-width: 7; }
+    .focus-ring-fg {
+      fill: none;
+      stroke: url(#focusRingGrad);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+    .focus-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .focus-clock {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #F4F7FF;
+      letter-spacing: 0.5px;
+    }
+    .focus-phase {
+      font-size: 10px;
+      color: #A8C7FA;
+      margin-top: 2px;
+    }
+    .focus-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      width: 100%;
+    }
+    .focus-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .mini-num {
+      width: 48px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid rgba(168, 199, 250, 0.24);
+      background: rgba(10, 14, 38, 0.66);
+      color: #FFF;
+      font-size: 11px;
+      text-align: center;
+      outline: none;
+    }
+    .focus-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .health-bar {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(168, 199, 250, 0.16);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 460px) { .health-bar { grid-template-columns: 1fr; } }
+    .health-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(12, 18, 48, 0.58);
+      border: 1px solid rgba(168, 199, 250, 0.16);
+      font-size: 11px;
+      color: #DCE8FF;
+    }
+    .mini-select {
+      padding: 3px 6px;
+      border-radius: 7px;
+      border: 1px solid rgba(168, 199, 250, 0.25);
+      background: rgba(10, 15, 42, 0.9);
+      color: #E2ECFF;
+      font-size: 11px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Daily Coding Report & Activity Stream */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 460px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-card {
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 800;
+      background: linear-gradient(95deg, #F0F6FF, #C4B5FD);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .kpi-lbl { font-size: 10.5px; color: var(--text-sub); margin-top: 2px; }
+    .tool-bars {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 460px) { .tool-bars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tool-bar-item {
+      padding: 6px 7px;
+      border-radius: 9px;
+      background: rgba(16, 12, 34, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 10.5px;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tool-bar-top { display: flex; justify-content: space-between; color: #EFF4FF; font-weight: 600; }
+    .active-task-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: rgba(16, 22, 52, 0.62);
+      border: 1px solid rgba(168, 199, 250, 0.22);
+      margin-bottom: 9px;
+      font-size: 11.5px;
+    }
+    .active-task-banner.running {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+    .activity-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .activity-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(18, 14, 38, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .activity-time {
+      font-size: 10px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .activity-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(155, 130, 249, 0.2);
+      color: #DDD6FE;
+      flex-shrink: 0;
+    }
+    .activity-text { color: #E8E3FF; min-width: 0; word-break: break-word; }
+
+    /* Gallery Favorites & Pin + Workshop */
+    .sticker-tile { position: relative; }
+    .tile-fav-btn {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(10, 12, 30, 0.65);
+      color: #94A3B8;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.45;
+      transition: all 0.14s ease;
+    }
+    .sticker-tile:hover .tile-fav-btn,
+    .tile-fav-btn.fav { opacity: 1; }
+    .tile-fav-btn.fav {
+      color: #FBBF24;
+      background: rgba(251, 191, 36, 0.2);
+      text-shadow: 0 0 6px rgba(251, 191, 36, 0.65);
+    }
+    .pin-btn.pinned {
+      background: rgba(251, 191, 36, 0.20);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #FDE68A;
+    }
+    .workshop-form {
+      display: grid;
+      grid-template-columns: 112px 124px 1fr auto;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    @media (max-width: 540px) { .workshop-form { grid-template-columns: 1fr 1fr; } }
+    .custom-line-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .custom-line-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(18, 14, 38, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+    }
+    .custom-line-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .custom-line-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+    /* Settings Theme Swatches & Diagnostics */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (max-width: 480px) { .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .theme-swatch {
+      border: 1.5px solid rgba(168, 199, 250, 0.22);
+      border-radius: 11px;
+      padding: 8px 6px;
+      cursor: pointer;
+      color: #F4F7FF;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .theme-swatch:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.55); }
+    .theme-swatch.active {
+      border-color: #FDE68A;
+      box-shadow: 0 0 0 1px rgba(253, 230, 138, 0.45), 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+    .theme-swatch[data-theme-id="starry_blue"] { background: linear-gradient(135deg, #080D24, #1E2E72, #3A2580); }
+    .theme-swatch[data-theme-id="sakura_nebula"] { background: linear-gradient(135deg, #1B0A22, #5A1D5D, #8A2968); }
+    .theme-swatch[data-theme-id="aurora_emerald"] { background: linear-gradient(135deg, #061722, #0F4B58, #126A63); }
+    .theme-swatch[data-theme-id="obsidian_void"] { background: linear-gradient(135deg, #090B11, #1C2034, #2B314C); }
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 460px) { .diag-grid { grid-template-columns: 1fr; } }
+    .diag-cell {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(8, 12, 34, 0.62);
+      border: 1px solid rgba(168, 199, 250, 0.14);
+      font-size: 10.5px;
+      color: #B6C8EE;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .diag-cell strong { color: #EFF5FF; font-weight: 700; }
+    .backup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 8px rgba(155, 130, 249, 0.45));
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(95deg, #F5F2FF 0%, #D8B4FE 55%, #FDE68A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lavender);
+      box-shadow: 0 0 8px var(--lavender);
+      flex-shrink: 0;
+    }
+    .status-dot.live { background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulseDot 2s infinite; }
+    .status-dot.cached { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border-soft);
+      background: rgba(155, 130, 249, 0.14);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .btn:hover {
+      background: rgba(155, 130, 249, 0.28);
+      border-color: var(--border-glow);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(236, 72, 153, 0.78));
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 4px 14px rgba(155, 130, 249, 0.35);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(155, 108, 255, 0.95), rgba(244, 114, 182, 0.9));
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 9px;
+    }
+    .btn-settings {
+      border-color: rgba(168, 199, 250, 0.28);
+      background: rgba(66, 133, 244, 0.14);
+      color: #E2ECFF;
+    }
+    .btn-settings:hover {
+      background: rgba(139, 92, 246, 0.30);
+      border-color: rgba(196, 181, 253, 0.56);
+      box-shadow: 0 4px 14px rgba(96, 165, 250, 0.22);
+    }
+    .btn-danger-soft {
+      background: rgba(251, 113, 133, 0.12);
+      border-color: rgba(251, 113, 133, 0.32);
+      color: #FECDD3;
+    }
+    .btn-danger-soft:hover {
+      background: rgba(251, 113, 133, 0.24);
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+    @media (max-width: 520px) {
+      .topbar { flex-wrap: wrap; }
+      .top-actions { width: 100%; justify-content: flex-end; }
+    }
+
+    /* Hero Stage */
+    .stage-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 26% 36%, rgba(155, 130, 249, 0.28), transparent 52%),
+        radial-gradient(circle at 78% 22%, rgba(244, 114, 182, 0.18), transparent 46%),
+        var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 152px 1fr;
+      gap: 14px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 440px) {
+      .stage-grid { grid-template-columns: 1fr; text-align: center; }
+      .avatar-stage { margin: 0 auto; }
+      .speech-cloud-wrap { margin-left: 0; margin-top: 14px; }
+      .cloud-trail {
+        left: 50%;
+        top: -22px;
+        width: 34px;
+        height: 24px;
+        transform: translateX(-50%);
+      }
+      .cloud-trail .ct-1 { left: 10px; top: 10px; }
+      .cloud-trail .ct-2 { left: 18px; top: 2px; }
+      .cloud-trail .ct-3 { left: 11px; top: -4px; }
+      .meta-row, .action-bar { justify-content: center; }
+    }
+
+    .avatar-stage {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(216, 180, 254, 0.28);
+      animation: spinSlow 24s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit-star {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 13px;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-stage [hidden] { display: none; }
+    #rigStage, #rigStage svg { width: 152px; height: 152px; pointer-events: none; }
+    #rigStage svg { display: block; overflow: visible; }
+    #btnRig[aria-pressed="true"] { color: #DCCBFF; border-color: #9B86FA; background: #9B86FA22; }
+
+    .gemini-sprite {
+      width: 138px;
+      height: 138px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(10, 6, 30, 0.55));
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+
+    .gemini-sprite.motion-float { animation: animFloat 3.4s ease-in-out infinite; }
+    .gemini-sprite.motion-hop   { animation: animHop 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+    .gemini-sprite.motion-work  { animation: animWork 0.58s ease-in-out infinite; }
+    .gemini-sprite.motion-shiver{ animation: animShiver 0.36s ease-in-out infinite; }
+    .gemini-sprite.motion-sleepy{ animation: animSleepy 4.6s ease-in-out infinite; }
+    .gemini-sprite.squish { transform: scale(1.13, 0.86) !important; }
+
+    @keyframes animFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-9px) rotate(1.2deg); }
+    }
+    @keyframes animHop {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      25% { transform: translateY(-13px) scale(0.96, 1.05); }
+      55% { transform: translateY(0) scale(1.06, 0.94); }
+    }
+    @keyframes animWork {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+    @keyframes animShiver {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-3px) rotate(-2deg); }
+      75% { transform: translateX(3px) rotate(2deg); }
+    }
+    @keyframes animSleepy {
+      0%, 100% { transform: translateY(2px) rotate(-2.5deg) scale(0.98); }
+      50% { transform: translateY(-3px) rotate(2.5deg) scale(1.01); }
+    }
+
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 16px;
+      font-weight: bold;
+      z-index: 10;
+      animation: particleRise 0.95s ease-out forwards;
+    }
+    @keyframes particleRise {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), -62px) scale(1.3) rotate(var(--rot)); }
+    }
+
+    .dialogue-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(155, 130, 249, 0.2);
+      border: 1px solid rgba(196, 181, 253, 0.3);
+      color: #E9D5FF;
+    }
+    .pill-gold {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #FDE68A;
+    }
+    .pill-pink {
+      background: rgba(244, 114, 182, 0.16);
+      border-color: rgba(244, 114, 182, 0.36);
+      color: #FBCFE8;
+    }
+
+    .speech-cloud-wrap {
+      position: relative;
+      margin-left: 26px;
+      max-width: 420px;
+    }
+
+    .cloud-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 22px rgba(5, 8, 26, 0.58));
+    }
+
+    .speech-bubble {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      border-radius: 36px;
+      padding: 28px 42px 26px;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.58;
+      color: #F2F5FF;
+      min-height: 108px;
+      display: flex;
+      align-items: center;
+      text-shadow: 0 1px 2px rgba(5, 8, 26, 0.45);
+    }
+
+    .cloud-trail {
+      position: absolute;
+      left: -34px;
+      top: 52%;
+      width: 34px;
+      height: 36px;
+      transform: translateY(-45%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .cloud-trail span {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0E173B 0%, #1A2254 55%, #281E5E 100%);
+      border: 1.3px solid rgba(167, 139, 250, 0.72);
+      box-shadow: 0 3px 10px rgba(5, 8, 26, 0.52);
+    }
+    .cloud-trail .ct-1 { width: 12.5px; height: 12.5px; left: 19px; top: 5px; }
+    .cloud-trail .ct-2 { width: 8.2px; height: 8.2px; left: 8px; top: 16px; }
+    .cloud-trail .ct-3 { width: 4.8px; height: 4.8px; left: 0px; top: 24px; }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .act-btn {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .act-btn:hover {
+      background: rgba(196, 181, 253, 0.22);
+      border-color: rgba(216, 180, 254, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Blue-Purple Starry Sky Gemini Quota Card (#080D24 -> #121B46 -> #241B58 + starfield + glass tiles) */
+    .gemini-quota-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(59, 130, 246, 0.34), transparent 52%),
+        radial-gradient(ellipse at 86% 42%, rgba(139, 92, 246, 0.34), transparent 50%),
+        radial-gradient(ellipse at 14% 84%, rgba(56, 189, 248, 0.20), transparent 46%),
+        radial-gradient(ellipse at 88% 90%, rgba(217, 101, 112, 0.20), transparent 44%),
+        linear-gradient(148deg, #080D24 0%, #121B46 38%, #241B58 74%, #0C1232 100%);
+      border: 1px solid rgba(168, 199, 250, 0.34);
+      box-shadow: 0 14px 36px rgba(5, 8, 26, 0.62);
+    }
+    .starfield-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+      animation: starTwinkle 5.5s ease-in-out infinite alternate;
+    }
+    @keyframes starTwinkle {
+      0% { opacity: 0.72; }
+      100% { opacity: 1; }
+    }
+    .gemini-quota-card > :not(.starfield-bg) {
+      position: relative;
+      z-index: 1;
+    }
+    .gemini-brand-title {
+      background: linear-gradient(90deg, #A8C7FA 0%, #C5A5FF 52%, #F28B82 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+    .gemini-spark-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(66, 133, 244, 0.45));
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #DDD6FE;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: #A7B7DF;
+    }
+
+    /* Ring Gauges */
+    .rings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 400px) { .rings-grid { grid-template-columns: 1fr; } }
+
+    .ring-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(14, 21, 56, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(168, 199, 250, 0.2);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    .ring-svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(46, 58, 114, 0.65); stroke-width: 6; }
+    .ring-fg {
+      fill: none;
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+    .ring-val {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #F0F4FF;
+    }
+
+    .ring-info { min-width: 0; flex: 1; }
+    .ring-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F0F4FF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ring-sub {
+      font-size: 11px;
+      color: #B4C4EB;
+      margin-top: 3px;
+    }
+    .ring-reset {
+      font-size: 10.5px;
+      color: #A8C7FA;
+      margin-top: 3px;
+    }
+
+    /* Bucket & Model Bars */
+    .bucket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bucket-list[hidden] { display: none; }
+
+    .bucket-row {
+      background: rgba(14, 21, 56, 0.54);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(168, 199, 250, 0.18);
+      border-radius: 11px;
+      padding: 8px 11px;
+    }
+    .bucket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11.5px;
+      margin-bottom: 5px;
+    }
+    .bucket-label { font-weight: 600; color: #F0F4FF; }
+    .bucket-right { font-size: 11px; color: #B4C4EB; white-space: nowrap; }
+
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(42, 54, 108, 0.68);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Sparkline */
+    .spark-wrap {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(14, 21, 56, 0.54);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(168, 199, 250, 0.18);
+    }
+    .spark-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #B4C4EB;
+      margin-bottom: 6px;
+    }
+    .spark-svg { width: 100%; height: 56px; display: block; }
+
+    /* Personas */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 400px) { .persona-grid { grid-template-columns: 1fr; } }
+
+    .persona-card {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .persona-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); }
+    .persona-card.active {
+      border-color: var(--lavender);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(244, 114, 182, 0.16));
+      box-shadow: 0 0 0 1px rgba(196, 181, 253, 0.35), 0 6px 18px rgba(139, 92, 246, 0.22);
+    }
+    .persona-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .persona-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-sub);
+    }
+    .persona-desc { font-size: 11px; color: var(--text-sub); line-height: 1.35; }
+
+    /* Simulator */
+    .sim-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .sim-chip {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sim-chip:hover { color: #FFF; border-color: var(--border-glow); }
+    .sim-chip.active {
+      background: rgba(155, 130, 249, 0.28);
+      border-color: var(--lavender);
+      color: #FFF;
+    }
+
+    /* Persistence & Toggle Rows */
+    .persist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .persist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(18, 14, 36, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .persist-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #F2EEFF;
+    }
+    .persist-desc {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .toggle-pill {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .toggle-pill.on {
+      background: rgba(74, 222, 128, 0.18);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #86EFAC;
+    }
+    .persist-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    /* Sticker Gallery */
+    .gallery-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 120px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: rgba(12, 9, 26, 0.65);
+      color: var(--text-main);
+      font-size: 12px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--lavender); }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 8px;
+      max-height: 256px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .sticker-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 11px;
+      background: rgba(20, 15, 40, 0.62);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sticker-tile:hover {
+      background: rgba(155, 130, 249, 0.2);
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+    .sticker-tile.current {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+    }
+    .sticker-tile img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+    .sticker-tile span {
+      font-size: 10px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 66px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(24, 18, 48, 0.94);
+      border: 1px solid var(--border-glow);
+      color: #F5F2FF;
+      font-size: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 160;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Settings Modal (Blue-Purple Starry Glass) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(5, 8, 22, 0.80);
+      backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .settings-modal {
+      width: min(580px, 100%);
+      max-height: min(90vh, 800px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 16%, rgba(139, 92, 246, 0.26), transparent 46%),
+        radial-gradient(circle at 52% 96%, rgba(217, 101, 112, 0.14), transparent 42%),
+        linear-gradient(155deg, #0A0F28 0%, #121A42 50%, #1D174A 100%);
+      border: 1px solid rgba(168, 199, 250, 0.34);
+      box-shadow: 0 24px 64px rgba(3, 5, 20, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      animation: modalPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPopIn {
+      from { transform: translateY(8px) scale(0.98); }
+      to { transform: translateY(0) scale(1); }
+    }
+    .modal-backdrop.open .settings-modal {
+      transform: translateY(0) scale(1);
+    }
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid rgba(168, 199, 250, 0.16);
+      background: rgba(8, 13, 36, 0.52);
+    }
+    .settings-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(95deg, #F0F6FF 0%, #C4B5FD 55%, #FDE68A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .settings-sub {
+      font-size: 11px;
+      color: #A6B8E6;
+      margin-top: 2px;
+    }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(168, 199, 250, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #DCE7FF;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+    .modal-close:hover {
+      background: rgba(251, 113, 133, 0.22);
+      border-color: rgba(251, 113, 133, 0.5);
+      color: #FFF;
+    }
+    .settings-body {
+      overflow-y: auto;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .settings-section {
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(12, 18, 46, 0.68);
+      border: 1px solid rgba(168, 199, 250, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .setting-range-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .setting-range-grid { grid-template-columns: 1fr; }
+    }
+    .settings-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .settings-sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #DCE8FF;
+      letter-spacing: 0.2px;
+    }
+    .preset-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .preset-pill {
+      border: 1px solid rgba(168, 199, 250, 0.22);
+      background: rgba(66, 133, 244, 0.10);
+      color: #C7DBFF;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .preset-pill:hover {
+      background: rgba(139, 92, 246, 0.26);
+      border-color: rgba(196, 181, 253, 0.5);
+      color: #FFF;
+    }
+    .preset-pill.active {
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.42), rgba(155, 114, 203, 0.48));
+      border-color: rgba(196, 181, 253, 0.68);
+      color: #FFF;
+    }
+    .setting-range-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(168, 199, 250, 0.10);
+    }
+    .setting-range-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .setting-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #F0F5FF;
+    }
+    .setting-desc {
+      font-size: 10.5px;
+      color: #93A6D6;
+      line-height: 1.35;
+    }
+    .setting-val-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #C7DFFF;
+      background: rgba(66, 133, 244, 0.22);
+      border: 1px solid rgba(138, 180, 248, 0.36);
+      border-radius: 999px;
+      padding: 2px 9px;
+      min-width: 66px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .setting-val-badge.muted {
+      color: #9CA3AF;
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+    .star-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(66, 133, 244, 0.42), rgba(155, 114, 203, 0.52), rgba(244, 114, 182, 0.42));
+      outline: none;
+      cursor: pointer;
+    }
+    .star-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E0EAFF, #C4B5FD);
+      border: 2px solid #4F46E5;
+      box-shadow: 0 0 10px rgba(138, 180, 248, 0.65);
+      transition: transform 0.14s ease;
+    }
+    .star-range::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+    .setting-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .setting-toggle-grid { grid-template-columns: 1fr; }
+    }
+    .setting-toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(168, 199, 250, 0.12);
+    }
+    .setting-toggle-card .setting-label { font-size: 11.5px; }
+    .setting-toggle-card .setting-desc { font-size: 10px; margin-top: 1px; }
+    .switch-btn {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(168, 199, 250, 0.25);
+      background: rgba(148, 163, 184, 0.22);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .switch-btn.on {
+      background: linear-gradient(135deg, #4285F4, #9B72CB);
+      border-color: rgba(196, 181, 253, 0.65);
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);
+    }
+    .switch-btn.on::after {
+      transform: translateX(18px);
+      background: #FFFFFF;
+    }
+    .settings-info-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      color: #8FA4D6;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(8, 12, 34, 0.56);
+      border: 1px dashed rgba(168, 199, 250, 0.18);
+    }
+    .settings-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-top: 1px solid rgba(168, 199, 250, 0.16);
+      background: rgba(8, 13, 36, 0.68);
+    }
+    .settings-foot-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(155, 130, 249, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="/logo.svg" alt="Gemini-chan" />
+        <div>
+          <div class="brand-title">✦ Gemini 娘 · 反重力挂件</div>
+          <div class="brand-sub">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="sourceLabel">正在同步额度…</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnLaunchDesktop" class="btn btn-primary" title="启动 Windows 悬浮桌面挂件">✨ 桌面挂件</button>
+        <button id="btnRefresh" class="btn btn-ghost" title="刷新剩余额度">↻ 刷新</button>
+        <button id="btnOpenSettings" class="btn btn-ghost btn-settings" title="打开挂件设置与扫描频率管理" aria-haspopup="dialog" aria-controls="settingsModal">⚙ 设置</button>
+      </div>
+    </header>
+
+    <!-- Stale Sidecar Backend Notice (shown only if plugin backend process hasn't reloaded yet) -->
+    <div id="staleBackendBanner" class="stale-banner" hidden>
+      <span>⚠ 检测到旧版后端进程仍在运行，网页皮肤已在本地生效；请在插件管理中重载一次插件以启用桌面同步换肤、番茄钟与诊断备份。</span>
+    </div>
+
+    <!-- 3-Tab Segmented Navigation -->
+    <nav class="nav-tabs" role="tablist" aria-label="主功能导航">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-tab="overview">✦ 总览</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="focus">
+        🍅 专注与战报
+        <span id="navFocusBadge" class="nav-badge" hidden>25:00</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="gallery">
+        🐱 表情与工坊
+        <span id="navPinBadge" class="nav-badge pinned" hidden>📌</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <div id="tabOverview" class="tab-pane" data-pane="overview">
+
+    <!-- Hero Companion Stage -->
+    <section class="stage-card">
+      <div class="stage-grid">
+        <div id="avatarStage" class="avatar-stage" title="点我摸摸头，连点有彩蛋">
+          <div class="orbit-ring"><span class="orbit-star">✦</span></div>
+          <img id="spriteImg" class="gemini-sprite motion-float" src="/levitate-portrait.png" alt="Gemini-chan" />
+          <div id="rigStage" role="img" aria-label="Gemini 娘" hidden></div>
+        </div>
+
+        <div class="dialogue-col">
+          <div class="meta-row">
+            <span id="personaPill" class="pill">✦ 元气哈基米</span>
+            <span id="moodBadge" class="pill pill-gold">满血充沛</span>
+            <span id="affectionPill" class="pill pill-pink">♥ Lv.1 初遇契约</span>
+            <span id="pinnedPill" class="pill pill-gold" hidden>📌 已锁定</span>
+          </div>
+          <div id="speechCloudWrap" class="speech-cloud-wrap">
+            <svg id="cloudSvg" class="cloud-bg" aria-hidden="true">
+              <defs>
+                <linearGradient id="cloudSkyGrad" x1="5%" y1="0%" x2="95%" y2="100%">
+                  <stop offset="0%" stop-color="#080D24" stop-opacity="0.96"/>
+                  <stop offset="38%" stop-color="#121B46" stop-opacity="0.97"/>
+                  <stop offset="74%" stop-color="#241B58" stop-opacity="0.97"/>
+                  <stop offset="100%" stop-color="#0C1232" stop-opacity="0.96"/>
+                </linearGradient>
+                <radialGradient id="cloudBlueNeb" cx="22%" cy="22%" r="54%">
+                  <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="cloudVioletNeb" cx="80%" cy="62%" r="52%">
+                  <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="cloudRoseNeb" cx="86%" cy="26%" r="38%">
+                  <stop offset="0%" stop-color="#D96570" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#D96570" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="cloudBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.78"/>
+                  <stop offset="52%" stop-color="#A78BFA" stop-opacity="0.78"/>
+                  <stop offset="100%" stop-color="#F472B6" stop-opacity="0.65"/>
+                </linearGradient>
+                <clipPath id="cloudClip">
+                  <path id="cloudClipPath"></path>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#cloudClip)">
+                <rect width="100%" height="100%" fill="url(#cloudSkyGrad)"/>
+                <rect width="100%" height="100%" fill="url(#cloudBlueNeb)"/>
+                <rect width="100%" height="100%" fill="url(#cloudVioletNeb)"/>
+                <rect width="100%" height="100%" fill="url(#cloudRoseNeb)"/>
+                <g opacity="0.88">
+                  <circle cx="11%" cy="32%" r="1.1" fill="#FFFFFF" opacity="0.85"/>
+                  <circle cx="22%" cy="15%" r="0.9" fill="#A8C7FA" opacity="0.75"/>
+                  <circle cx="42%" cy="11%" r="1.2" fill="#D8B4FE" opacity="0.85"/>
+                  <circle cx="62%" cy="13%" r="0.95" fill="#FFFFFF" opacity="0.72"/>
+                  <circle cx="80%" cy="18%" r="1.1" fill="#FDE68A" opacity="0.84"/>
+                  <circle cx="91%" cy="36%" r="1.0" fill="#A8C7FA" opacity="0.78"/>
+                  <circle cx="92%" cy="62%" r="1.15" fill="#FFFFFF" opacity="0.84"/>
+                  <circle cx="8%" cy="62%" r="0.95" fill="#D8B4FE" opacity="0.74"/>
+                  <circle cx="16%" cy="84%" r="1.0" fill="#A8C7FA" opacity="0.76"/>
+                  <circle cx="36%" cy="89%" r="0.9" fill="#FFFFFF" opacity="0.68"/>
+                  <circle cx="60%" cy="90%" r="1.0" fill="#D8B4FE" opacity="0.72"/>
+                  <circle cx="82%" cy="84%" r="1.1" fill="#FDE68A" opacity="0.82"/>
+                </g>
+              </g>
+              <path id="cloudPath" fill="none" stroke="url(#cloudBorderGrad)" stroke-width="1.5" stroke-linejoin="round"></path>
+            </svg>
+            <div class="cloud-trail" aria-hidden="true">
+              <span class="ct-1"></span>
+              <span class="ct-2"></span>
+              <span class="ct-3"></span>
+            </div>
+            <div id="speechBubble" class="speech-bubble">正在唤醒 Gemini 娘…</div>
+          </div>
+          <div class="action-bar">
+            <button class="act-btn" data-act="pet">🖐 摸摸头</button>
+            <button class="act-btn" data-act="random_sticker">🎲 随机表情</button>
+            <button class="act-btn" data-act="feed">🍪 投喂</button>
+            <button class="act-btn" data-act="wish">🌠 许愿</button>
+            <button class="act-btn" data-act="next_quote">💬 换一句</button>
+            <button id="btnRig" class="act-btn" disabled>🎭 2.5D 骨骼</button>
+          </div>
+        </div>
+      </div>
+      <div class="quick-say-row">
+        <input id="quickSayInput" class="quick-say-input" type="text" maxlength="120" placeholder="让 Gemini 娘替你在桌面说一句（回车发送）…" />
+        <button id="btnQuickSay" class="btn btn-ghost">📣 喊话</button>
+        <div class="quick-phrases" id="quickPhrases">
+          <button class="quick-phrase" data-say="部署中勿动，稳如泰山喵～" data-sticker="deploy_cloud">☁ 部署中勿动</button>
+          <button class="quick-phrase" data-say="写代码辛苦啦，去倒杯水歇一会吧～" data-sticker="drink_water">💧 提醒喝水</button>
+          <button class="quick-phrase" data-say="正在全速编译，求一次绿灯通过！" data-sticker="terminal_cmd">⚡ 编译求保佑</button>
+          <button class="quick-phrase" data-say="收工倒计时！今天也要准点下班喵～" data-sticker="offwork">🌇 准点下班</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Quota Cockpit (Blue-Purple Starry Sky Gemini Theme) -->
+    <section class="card gemini-quota-card">
+      <svg class="starfield-bg" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="meteorTrail" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#A8C7FA" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="382" y1="14" x2="322" y2="38" stroke="url(#meteorTrail)" stroke-width="1.35" stroke-linecap="round"/>
+        <circle cx="382" cy="14" r="1.65" fill="#FFFFFF" opacity="0.95"/>
+        <g fill="#FFFFFF">
+          <circle cx="32" cy="24" r="1.2" opacity="0.85"/><circle cx="88" cy="48" r="0.9" opacity="0.55"/>
+          <circle cx="152" cy="18" r="1.1" opacity="0.75"/><circle cx="224" cy="36" r="0.8" opacity="0.5"/>
+          <circle cx="304" cy="22" r="1.0" opacity="0.7"/><circle cx="428" cy="28" r="1.25" opacity="0.85"/>
+          <circle cx="486" cy="18" r="0.9" opacity="0.6"/><circle cx="604" cy="46" r="1.2" opacity="0.8"/>
+          <circle cx="24" cy="118" r="1.0" opacity="0.65"/><circle cx="614" cy="134" r="1.1" opacity="0.75"/>
+          <circle cx="42" cy="212" r="1.2" opacity="0.7"/><circle cx="596" cy="218" r="1.0" opacity="0.75"/>
+          <circle cx="118" cy="288" r="0.9" opacity="0.6"/><circle cx="284" cy="296" r="1.1" opacity="0.7"/>
+          <circle cx="458" cy="292" r="1.0" opacity="0.65"/><circle cx="582" cy="284" r="1.3" opacity="0.85"/>
+        </g>
+        <g fill="#A8C7FA">
+          <circle cx="64" cy="84" r="1.1" opacity="0.75"/><circle cx="186" cy="72" r="0.9" opacity="0.55"/>
+          <circle cx="348" cy="52" r="1.2" opacity="0.8"/><circle cx="524" cy="86" r="1.0" opacity="0.7"/>
+          <circle cx="144" cy="168" r="1.1" opacity="0.65"/><circle cx="472" cy="172" r="0.9" opacity="0.6"/>
+          <circle cx="76" cy="264" r="1.2" opacity="0.75"/><circle cx="378" cy="266" r="1.0" opacity="0.65"/>
+        </g>
+        <g fill="#D8B4FE">
+          <circle cx="122" cy="38" r="1.0" opacity="0.7"/><circle cx="272" cy="16" r="1.2" opacity="0.8"/>
+          <circle cx="446" cy="58" r="0.9" opacity="0.6"/><circle cx="588" cy="96" r="1.2" opacity="0.78"/>
+          <circle cx="28" cy="168" r="1.0" opacity="0.72"/><circle cx="332" cy="158" r="1.1" opacity="0.62"/>
+          <circle cx="212" cy="282" r="1.0" opacity="0.68"/><circle cx="526" cy="268" r="1.2" opacity="0.76"/>
+        </g>
+        <path d="M406 20 Q406 25 411 25 Q406 25 406 30 Q406 25 401 25 Q406 25 406 20Z" fill="#FDE68A" opacity="0.88"/>
+        <path d="M36 146 Q36 150 40 150 Q36 150 36 154 Q36 150 32 150 Q36 150 36 146Z" fill="#A8C7FA" opacity="0.78"/>
+        <path d="M612 194 Q612 198 616 198 Q612 198 612 202 Q612 198 608 198 Q612 198 612 194Z" fill="#D8B4FE" opacity="0.78"/>
+        <path d="M18 286 Q18 290 22 290 Q18 290 18 294 Q18 290 14 290 Q18 290 18 286Z" fill="#FFFFFF" opacity="0.72"/>
+        <path d="M616 292 Q616 296 620 296 Q616 296 616 300 Q616 296 612 296 Q616 296 616 292Z" fill="#FDE68A" opacity="0.82"/>
+      </svg>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <linearGradient id="geminiRingOk" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4285F4"/>
+            <stop offset="52%" stop-color="#9B72CB"/>
+            <stop offset="100%" stop-color="#D96570"/>
+          </linearGradient>
+          <linearGradient id="geminiRingSteady" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4285F4"/>
+            <stop offset="55%" stop-color="#7CACF8"/>
+            <stop offset="100%" stop-color="#9B72CB"/>
+          </linearGradient>
+          <linearGradient id="geminiRingLow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F9AB00"/>
+            <stop offset="55%" stop-color="#FBBC04"/>
+            <stop offset="100%" stop-color="#F28B82"/>
+          </linearGradient>
+          <linearGradient id="geminiRingCrit" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#EA4335"/>
+            <stop offset="55%" stop-color="#D96570"/>
+            <stop offset="100%" stop-color="#F28B82"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="card-head">
+        <div class="card-title">
+          <svg class="gemini-spark-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1C12 7.2 16.8 12 23 12C16.8 12 12 16.8 12 23C12 16.8 7.2 12 1 12C7.2 12 12 7.2 12 1Z" fill="url(#geminiRingOk)"/>
+          </svg>
+          <span class="gemini-brand-title">Gemini 剩余额度</span>
+        </div>
+        <div id="accountMeta" class="card-meta">同步中…</div>
+      </div>
+
+      <div class="rings-grid">
+        <div class="ring-box">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 64 64">
+              <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+              <circle id="ringPrimary" class="ring-fg" cx="32" cy="32" r="26" stroke="url(#geminiRingOk)" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+            </svg>
+            <div id="valPrimary" class="ring-val">--%</div>
+          </div>
+          <div class="ring-info">
+            <div id="namePrimary" class="ring-name">Gemini 主力额度</div>
+            <div id="subPrimary" class="ring-sub">等待采样...</div>
+            <div id="resetPrimary" class="ring-reset">⏳ --</div>
+          </div>
+        </div>
+
+        <div class="ring-box">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 64 64">
+              <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+              <circle id="ringSecondary" class="ring-fg" cx="32" cy="32" r="26" stroke="url(#geminiRingSteady)" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+            </svg>
+            <div id="valSecondary" class="ring-val">--%</div>
+          </div>
+          <div class="ring-info">
+            <div id="nameSecondary" class="ring-name">Claude / GPT 扩展池</div>
+            <div id="subSecondary" class="ring-sub">等待采样...</div>
+            <div id="resetSecondary" class="ring-reset">⏳ --</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-strip">
+        <div class="metric-pill">
+          <span class="metric-label">🔥 当前燃速</span>
+          <span id="statBurnRate" class="metric-val">平稳</span>
+        </div>
+        <div id="pillSurvival" class="metric-pill">
+          <span class="metric-label">🛡 续航预测</span>
+          <span id="statSurvival" class="metric-val">消耗平稳</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">📉 今日已消耗</span>
+          <span id="statTodayUsed" class="metric-val">0%</span>
+        </div>
+      </div>
+
+      <div id="bucketList" class="bucket-list"></div>
+
+      <div class="spark-wrap">
+        <div class="spark-head">
+          <div class="spark-head-left">
+            <span>✦ 剩余额度曲线</span>
+            <div class="chart-range-tabs" id="chartRangeTabs">
+              <button id="btnChart24h" class="chart-range-btn active" data-range="24h">24小时</button>
+              <button id="btnChart7d" class="chart-range-btn" data-range="7d">7天</button>
+            </div>
+          </div>
+          <span id="sparkMeta">采样点 --</span>
+        </div>
+        <div class="spark-chart-box" id="sparkChartBox">
+          <svg id="sparkSvg" class="spark-svg" viewBox="0 0 320 68" preserveAspectRatio="none"></svg>
+          <div id="sparkTooltip" class="spark-tooltip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persona Switcher -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">🎭 角色人设</div>
+        <div class="card-meta">实时同步至桌面挂件</div>
+      </div>
+      <div id="personaGrid" class="persona-grid"></div>
+    </section>
+
+    <!-- Quota Level Simulator -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">🧪 额度状态预览</div>
+        <div class="card-meta">快速预览各档剩余额度的表情与台词</div>
+      </div>
+      <div class="sim-row" id="simRow">
+        <button class="sim-chip" data-live="1">⚡ 实时</button>
+        <button class="sim-chip" data-preset="abundant">🟢 满血 92%</button>
+        <button class="sim-chip" data-preset="steady">🔵 过半 56%</button>
+        <button class="sim-chip" data-preset="low">🟡 偏低 24%</button>
+        <button class="sim-chip" data-preset="critical">🟠 告急 9%</button>
+        <button class="sim-chip" data-preset="exhausted">🔴 耗尽 0%</button>
+      </div>
+    </section>
+    </div><!-- /tabOverview -->
+
+    <!-- TAB 2: Pomodoro Focus & Daily Coding Report -->
+    <div id="tabFocus" class="tab-pane" data-pane="focus" hidden>
+      <section class="card focus-card">
+        <div class="card-head">
+          <div class="card-title">🍅 番茄钟专注伴学</div>
+          <div id="focusSummaryMeta" class="card-meta">今日 0 番茄 · 完成 +4 羁绊分</div>
+        </div>
+        <div class="focus-grid">
+          <div class="focus-ring-wrap">
+            <svg class="focus-ring-svg" viewBox="0 0 122 122">
+              <defs>
+                <linearGradient id="focusRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4285F4"/>
+                  <stop offset="52%" stop-color="#9B72CB"/>
+                  <stop offset="100%" stop-color="#F472B6"/>
+                </linearGradient>
+              </defs>
+              <circle class="focus-ring-bg" cx="61" cy="61" r="52"></circle>
+              <circle id="focusRingFg" class="focus-ring-fg" cx="61" cy="61" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="focus-ring-center">
+              <div id="focusClock" class="focus-clock">25:00</div>
+              <div id="focusPhaseLabel" class="focus-phase">准备就绪</div>
+            </div>
+          </div>
+
+          <div class="focus-controls">
+            <div class="focus-presets" id="focusPresetRow">
+              <button class="preset-pill active" data-fmin="25" data-bmin="5">25/5 经典</button>
+              <button class="preset-pill" data-fmin="45" data-bmin="10">45/10 深度</button>
+              <button class="preset-pill" data-fmin="15" data-bmin="3">15/3 快冲</button>
+              <input id="inpFocusMin" class="mini-num" type="number" min="1" max="120" value="25" title="专注分钟" />
+              <span style="font-size:10.5px;color:#93A6D6">分 / 休</span>
+              <input id="inpBreakMin" class="mini-num" type="number" min="1" max="30" value="5" title="休息分钟" />
+              <span style="font-size:10.5px;color:#93A6D6">分</span>
+            </div>
+            <input id="inpFocusGoal" class="quick-say-input" type="text" maxlength="40" placeholder="本轮专注目标（如：重构接口 / 排查 Bug）…" />
+            <div class="focus-btn-row">
+              <button id="btnFocusPrimary" class="btn btn-primary">▶ 开始专注</button>
+              <button id="btnFocusSkip" class="btn btn-ghost" hidden>⏭ 跳过本段</button>
+              <button id="btnFocusStop" class="btn btn-danger-soft" hidden>⏹ 结束</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="health-bar">
+          <div class="health-chip">
+            <span>💧 喝水提醒</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <select id="selWaterReminder" class="mini-select">
+                <option value="0">已关闭</option>
+                <option value="30">每 30 分</option>
+                <option value="45">每 45 分</option>
+                <option value="60">每 60 分</option>
+                <option value="90">每 90 分</option>
+              </select>
+              <button id="btnTestWater" class="quick-phrase" title="立刻体验喝水提醒">试一下</button>
+            </div>
+          </div>
+          <div class="health-chip">
+            <span>🧘 伸懒腰提醒</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <select id="selStretchReminder" class="mini-select">
+                <option value="0">已关闭</option>
+                <option value="45">每 45 分</option>
+                <option value="60">每 60 分</option>
+                <option value="90">每 90 分</option>
+                <option value="120">每 120 分</option>
+              </select>
+              <button id="btnTestStretch" class="quick-phrase" title="立刻体验伸懒腰提醒">试一下</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Coding Report -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">📊 今日编码战报</div>
+          <button id="btnCopyReport" class="btn btn-ghost" style="padding:4px 9px;font-size:11px">📋 复制战报</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div id="rptCodingMin" class="kpi-val">0m</div>
+            <div class="kpi-lbl">⏱ AI 协作时长</div>
+          </div>
+          <div class="kpi-card">
+            <div id="rptTasks" class="kpi-val">0</div>
+            <div class="kpi-lbl">✅ 完成任务</div>
+          </div>
+          <div class="kpi-card">
+            <div id="rptBugs" class="kpi-val">0</div>
+            <div class="kpi-lbl">🏆 抓虫破障</div>
+          </div>
+          <div class="kpi-card">
+            <div id="rptPomos" class="kpi-val">0</div>
+            <div class="kpi-lbl">🍅 专注番茄</div>
+          </div>
+        </div>
+        <div id="toolBars" class="tool-bars"></div>
+      </section>
+
+      <!-- Live AI Activity Stream -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">⚡ AI 实时任务活动流</div>
+          <div id="activityCountMeta" class="card-meta">监听 Cascade 与 Hook 中</div>
+        </div>
+        <div id="activeTaskBanner" class="active-task-banner">
+          <span id="activeTaskText">🌙 当前暂无运行中的 AI 会话，待机守望中</span>
+          <span id="activeTaskTimer" class="card-meta">待机</span>
+        </div>
+        <div id="activityFeed" class="activity-feed"></div>
+      </section>
+    </div><!-- /tabFocus -->
+
+    <!-- TAB 3: 100-Expression Gallery, Custom Lines Workshop & Persistence -->
+    <div id="tabGallery" class="tab-pane" data-pane="gallery" hidden>
+    <!-- 100 sticker thumbnails -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">🐱 100 款全场景表情库</div>
+        <button id="btnPinCurrent" class="btn btn-ghost pin-btn" style="padding:4px 9px;font-size:11px" title="锁定当前表情不被自动切换覆盖">📌 锁定当前表情</button>
+      </div>
+      <div class="gallery-controls">
+        <input id="stickerSearch" class="search-input" type="text" placeholder="搜索 100 款表情：眼镜 / 王冠 / 墨镜 / 终端 / 蛋糕 / 喝水 / 奶茶..." />
+        <button id="btnTagAll" class="sim-chip active" data-tag="all">全部 100</button>
+        <button id="btnTagFav" class="sim-chip" data-tag="fav">⭐ 收藏 0</button>
+        <button id="btnTagBanana" class="sim-chip" data-tag="banana">✨ 限定 26</button>
+        <button class="sim-chip" data-tag="daily">日常</button>
+        <button class="sim-chip" data-tag="happy">开心</button>
+        <button class="sim-chip" data-tag="confused">疑惑</button>
+        <button class="sim-chip" data-tag="angry">生气</button>
+        <button class="sim-chip" data-tag="sad">委屈</button>
+        <button class="sim-chip" data-tag="shy">害羞</button>
+      </div>
+      <div id="stickerGrid" class="sticker-grid"></div>
+    </section>
+
+    <!-- Custom Dialogue Workshop -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">✍️ 自定义台词工坊</div>
+        <div style="display:flex;gap:5px">
+          <button id="btnExportLines" class="quick-phrase">📤 导出台词</button>
+          <button id="btnImportLines" class="quick-phrase">📥 导入台词</button>
+          <input id="fileImportLines" type="file" accept=".json" hidden />
+        </div>
+      </div>
+      <div class="workshop-form">
+        <select id="clCategory" class="mini-select" title="触发场景">
+          <option value="interact_pet">🖐 摸摸头</option>
+          <option value="agent_coding">💻 敲代码时</option>
+          <option value="idle_cozy">☕ 待机摸鱼</option>
+          <option value="all">✦ 全场景通用</option>
+        </select>
+        <select id="clSticker" class="mini-select" title="搭配表情"></select>
+        <input id="clText" class="quick-say-input" type="text" maxlength="120" placeholder="写一句专属台词，支持 {pct} 额度变量…" />
+        <button id="btnAddCustomLine" class="btn btn-primary" style="padding:5px 10px">＋ 添加</button>
+      </div>
+      <div id="customLinesList" class="custom-line-list"></div>
+    </section>
+
+    <!-- Update Persistence Shield -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">🛡️ 显示与持久化</div>
+        <div id="persistRoleMeta" class="card-meta">独立插件目录 · 更新不丢数据</div>
+      </div>
+      <div class="persist-badges">
+        <span class="pill">✓ 官方插件隔离目录</span>
+        <span class="pill pill-gold">✓ Sidecar 端口热交接</span>
+        <span class="pill pill-pink">✓ 配置独立持久化</span>
+      </div>
+      <div class="persist-list">
+        <div class="persist-row">
+          <div>
+            <div class="persist-title">🎯 仅在反重力窗口内显示</div>
+            <div class="persist-desc">随反重力窗口移动，切换到其他应用时自动隐藏</div>
+          </div>
+          <button id="btnOnlyInAgy" class="toggle-pill on">✓ 已开启</button>
+        </div>
+        <div class="persist-row">
+          <div>
+            <div class="persist-title">🚀 随反重力自动启动挂件</div>
+            <div class="persist-desc">Antigravity 启动或更新重启后自动唤醒并重连桌面挂件</div>
+          </div>
+          <button id="btnAutoLaunch" class="toggle-pill on">✓ 已开启</button>
+        </div>
+        <div class="persist-row">
+          <div>
+            <div class="persist-title">🖥️ Windows 开机自启</div>
+            <div class="persist-desc">登录系统时自动启动桌面挂件，独立于反重力版本更新</div>
+          </div>
+          <button id="btnWinStartup" class="toggle-pill">未开启</button>
+        </div>
+      </div>
+    </section>
+    </div><!-- /tabGallery -->
+  </div>
+
+  <!-- Settings & Scan Management Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" aria-hidden="true">
+    <div class="settings-modal">
+      <div class="settings-head">
+        <div>
+          <div id="settingsModalTitle" class="settings-title">⚙ 挂件与扫描管理</div>
+          <div class="settings-sub">调整即自动保存，并实时同步至桌面悬浮挂件</div>
+        </div>
+        <button id="btnCloseSettings" class="modal-close" title="关闭设置 (ESC)" aria-label="关闭设置">✕</button>
+      </div>
+
+      <div class="settings-body">
+        <!-- Section 0: Starry Sky Themes -->
+        <div class="settings-section">
+          <div class="settings-sec-head">
+            <span class="settings-sec-title">🌌 星空主题皮肤（网页与桌面悬浮窗同步）</span>
+          </div>
+          <div class="theme-grid" id="themeGrid">
+            <button class="theme-swatch active" data-theme-id="starry_blue">✦ 蓝紫星空</button>
+            <button class="theme-swatch" data-theme-id="sakura_nebula">🌸 樱落星云</button>
+            <button class="theme-swatch" data-theme-id="aurora_emerald">🌌 极光翡翠</button>
+            <button class="theme-swatch" data-theme-id="obsidian_void">🌑 深空曜石</button>
+          </div>
+        </div>
+
+        <!-- Section 1: Scan & Polling Intervals -->
+        <div class="settings-section">
+          <div class="settings-sec-head">
+            <span class="settings-sec-title">⏱ 扫描与轮询间隔</span>
+            <div class="preset-pills" id="pollPresets">
+              <button class="preset-pill" data-poll-preset="fast" title="额度15秒 / 状态2秒 / 同步1秒">⚡ 灵敏</button>
+              <button class="preset-pill" data-poll-preset="balanced" title="额度30秒 / 状态3秒 / 同步2秒">✦ 均衡</button>
+              <button class="preset-pill" data-poll-preset="eco" title="额度90秒 / 状态8秒 / 同步5秒">🌿 省电</button>
+            </div>
+          </div>
+
+          <div class="setting-range-row">
+            <div class="setting-range-top">
+              <div>
+                <div class="setting-label">额度扫描间隔</div>
+                <div class="setting-desc">后台自动查询 Antigravity 剩余额度的周期（10–300 秒）</div>
+              </div>
+              <span id="valQuotaPoll" class="setting-val-badge">30 秒</span>
+            </div>
+            <input id="setQuotaPoll" class="star-range" type="range" min="10" max="300" step="5" value="30" />
+          </div>
+
+          <div class="setting-range-grid">
+            <div class="setting-range-row">
+              <div class="setting-range-top">
+                <div>
+                  <div class="setting-label">工作状态检测</div>
+                  <div class="setting-desc">AI 思考/编码 RPC 间隔</div>
+                </div>
+                <span id="valActivityPoll" class="setting-val-badge">3 秒</span>
+              </div>
+              <input id="setActivityPoll" class="star-range" type="range" min="1" max="30" step="1" value="3" />
+            </div>
+
+            <div class="setting-range-row">
+              <div class="setting-range-top">
+                <div>
+                  <div class="setting-label">界面同步刷新</div>
+                  <div class="setting-desc">桌面挂件与侧边栏同步</div>
+                </div>
+                <span id="valWidgetPoll" class="setting-val-badge">2 秒</span>
+              </div>
+              <input id="setWidgetPoll" class="star-range" type="range" min="1" max="15" step="1" value="2" />
+            </div>
+
+            <div class="setting-range-row">
+              <div class="setting-range-top">
+                <div>
+                  <div class="setting-label">待机惬意切换</div>
+                  <div class="setting-desc">0 为静默不自动切换</div>
+                </div>
+                <span id="valIdleCozy" class="setting-val-badge">10 分钟</span>
+              </div>
+              <input id="setIdleCozy" class="star-range" type="range" min="0" max="60" step="5" value="10" />
+            </div>
+
+            <div class="setting-range-row">
+              <div class="setting-range-top">
+                <div>
+                  <div class="setting-label">连续编码护肝提醒</div>
+                  <div class="setting-desc">0 为关闭休息提醒</div>
+                </div>
+                <span id="valWorkCare" class="setting-val-badge">45 分钟</span>
+              </div>
+              <input id="setWorkCare" class="star-range" type="range" min="0" max="120" step="15" value="45" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Floating Widget Appearance & Bubble -->
+        <div class="settings-section">
+          <div class="settings-sec-head">
+            <span class="settings-sec-title">🎨 悬浮窗外观与对话气泡</span>
+          </div>
+
+          <div class="setting-range-grid">
+            <div class="setting-range-row">
+              <div class="setting-range-top">
+                <div>
+                  <div class="setting-label">桌面挂件缩放</div>
+                  <div class="setting-desc">亦支持悬浮窗滚轮缩放</div>
+                </div>
+                <span id="valScale" class="setting-val-badge">100%</span>
+              </div>
+              <input id="setScale" class="star-range" type="range" min="65" max="180" step="5" value="100" />
+            </div>
+
+            <div class="setting-range-row">
+              <div class="setting-range-top">
+                <div>
+                  <div class="setting-label">悬浮窗透明度</div>
+                  <div class="setting-desc">45%–100% 柔和通透</div>
+                </div>
+                <span id="valOpacity" class="setting-val-badge">98%</span>
+              </div>
+              <input id="setOpacity" class="star-range" type="range" min="45" max="100" step="1" value="98" />
+            </div>
+          </div>
+
+          <div class="setting-range-row">
+            <div class="setting-range-top">
+              <div>
+                <div class="setting-label">气泡基础停留时长</div>
+                <div class="setting-desc">表情变化或互动弹出气泡后的停留基准（设为 0 常驻，点击可收起）</div>
+              </div>
+              <span id="valBubbleHold" class="setting-val-badge">5 秒</span>
+            </div>
+            <input id="setBubbleHold" class="star-range" type="range" min="0" max="15" step="1" value="5" />
+          </div>
+
+          <div class="setting-toggle-grid">
+            <div class="setting-toggle-card">
+              <div>
+                <div class="setting-label">💬 表情变化弹出气泡</div>
+                <div class="setting-desc">切换表情或互动时自动浮现</div>
+              </div>
+              <button id="togShowBubble" class="switch-btn on" role="switch" aria-checked="true" data-bool-key="showBubble"></button>
+            </div>
+            <div class="setting-toggle-card">
+              <div>
+                <div class="setting-label">🎭 2.5D 动态骨骼</div>
+                <div class="setting-desc">关闭则切回静态贴纸渲染</div>
+              </div>
+              <button id="togUse25DRig" class="switch-btn on" role="switch" aria-checked="true" data-bool-key="use25DRig"></button>
+            </div>
+            <div class="setting-toggle-card">
+              <div>
+                <div class="setting-label">📌 悬浮窗始终置顶</div>
+                <div class="setting-desc">保持悬浮在窗口最上层</div>
+              </div>
+              <button id="togTopmost" class="switch-btn on" role="switch" aria-checked="true" data-bool-key="topmost"></button>
+            </div>
+            <div class="setting-toggle-card">
+              <div>
+                <div class="setting-label">📺 全屏自动隐藏</div>
+                <div class="setting-desc">全局悬浮模式下全屏时隐藏</div>
+              </div>
+              <button id="togAutoHideFs" class="switch-btn" role="switch" aria-checked="false" data-bool-key="autoHideFullscreen"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2.5: Alerts & Sound -->
+        <div class="settings-section">
+          <div class="settings-sec-head">
+            <span class="settings-sec-title">🔔 额度预警、回血与提示音效</span>
+          </div>
+          <div class="setting-range-grid">
+            <div class="setting-range-row">
+              <div class="setting-range-top">
+                <div>
+                  <div class="setting-label">5小时额度预警线</div>
+                  <div class="setting-desc">0 为关闭自定义预警</div>
+                </div>
+                <span id="valAlert5h" class="setting-val-badge">20%</span>
+              </div>
+              <input id="setAlert5h" class="star-range" type="range" min="0" max="50" step="5" value="20" />
+            </div>
+            <div class="setting-range-row">
+              <div class="setting-range-top">
+                <div>
+                  <div class="setting-label">每周额度预警线</div>
+                  <div class="setting-desc">0 为关闭自定义预警</div>
+                </div>
+                <span id="valAlertWeekly" class="setting-val-badge">15%</span>
+              </div>
+              <input id="setAlertWeekly" class="star-range" type="range" min="0" max="50" step="5" value="15" />
+            </div>
+          </div>
+          <div class="setting-toggle-grid">
+            <div class="setting-toggle-card">
+              <div>
+                <div class="setting-label">✨ 额度回血满档提醒</div>
+                <div class="setting-desc">重置回充 ≥80% 时通知</div>
+              </div>
+              <button id="togNotifyReset" class="switch-btn on" role="switch" aria-checked="true" data-bool-key="notifyOnReset"></button>
+            </div>
+            <div class="setting-toggle-card">
+              <div>
+                <div class="setting-label">🎵 星光轻提示音</div>
+                <div class="setting-desc">番茄完成/预警/回血轻音效</div>
+              </div>
+              <button id="togSoundEnabled" class="switch-btn on" role="switch" aria-checked="true" data-bool-key="soundEnabled"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Attachment & Persistence -->
+        <div class="settings-section">
+          <div class="settings-sec-head">
+            <span class="settings-sec-title">🛡️ 窗口吸附与自启管理</span>
+          </div>
+          <div class="setting-toggle-grid">
+            <div class="setting-toggle-card">
+              <div>
+                <div class="setting-label">🎯 仅在反重力内显示</div>
+                <div class="setting-desc">关闭则切换为全局桌面悬浮</div>
+              </div>
+              <button id="togOnlyInAgy" class="switch-btn on" role="switch" aria-checked="true" data-bool-key="onlyInAntigravity"></button>
+            </div>
+            <div class="setting-toggle-card">
+              <div>
+                <div class="setting-label">🚀 随反重力自动启动</div>
+                <div class="setting-desc">重启或更新后自动唤醒挂件</div>
+              </div>
+              <button id="togAutoLaunch" class="switch-btn on" role="switch" aria-checked="true" data-bool-key="autoLaunchDesktop"></button>
+            </div>
+          </div>
+          <div class="setting-toggle-card">
+            <div>
+              <div class="setting-label">🖥️ Windows 登录开机自启</div>
+              <div class="setting-desc">系统登录时自动拉起桌面悬浮挂件，不受反重力更新影响</div>
+            </div>
+            <button id="togWinStartup" class="switch-btn" role="switch" aria-checked="false"></button>
+          </div>
+          <div class="settings-info-strip">
+            <span id="settingsRuntimeInfo">✦ 运行模式：检测中…</span>
+            <span id="settingsDataDirInfo">数据目录：LocalAppData</span>
+          </div>
+        </div>
+
+        <!-- Section 4: Connection Diagnostics & Full Backup -->
+        <div class="settings-section">
+          <div class="settings-sec-head">
+            <span class="settings-sec-title">🩺 连接诊断与存档备份</span>
+            <div style="display:flex;gap:5px">
+              <button id="btnRunDiag" class="preset-pill">↻ 刷新诊断</button>
+              <button id="btnCopyDiag" class="preset-pill">📋 复制报告</button>
+            </div>
+          </div>
+          <div id="diagGrid" class="diag-grid">
+            <div class="diag-cell"><span>LS RPC 状态</span><strong>检测中…</strong></div>
+            <div class="diag-cell"><span>桌面挂件连接</span><strong>检测中…</strong></div>
+          </div>
+          <div class="backup-row">
+            <button id="btnExportBackup" class="btn btn-ghost">📤 导出全量备份 (.json)</button>
+            <button id="btnImportBackup" class="btn btn-ghost">📥 导入恢复备份</button>
+            <input id="fileImportBackup" type="file" accept=".json" hidden />
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-foot">
+        <div class="settings-foot-left">
+          <button id="btnResetPos" class="btn btn-ghost" title="将桌面悬浮窗归位到默认右下角">↘ 归位右下角</button>
+          <button id="btnResetDefaults" class="btn btn-danger-soft" title="恢复所有扫描与外观默认参数（保留好感度与人设）">↺ 恢复默认设置</button>
+        </div>
+        <button id="btnDoneSettings" class="btn btn-primary">✓ 完成</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const apiFetch = (url, options = {}) => {
+      if (window.sidecar && typeof window.sidecar.fetch === 'function') {
+        return window.sidecar.fetch(url, options);
+      }
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+      return fetch(url, Object.assign({}, options, { headers }));
+    };
+
+    async function apiJson(url, body = {}, { silentStale = false } = {}) {
+      try {
+        const res = await apiFetch(url, {
+          method: 'POST',
+          body: JSON.stringify(body ?? {}),
+        });
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : {}; } catch {}
+        if (!res.ok || !data || typeof data !== 'object') {
+          if (res.status === 404) {
+            const staleEl = document.getElementById('staleBackendBanner');
+            if (staleEl) staleEl.hidden = false;
+            if (!silentStale) showToast('旧版侧边栏后端尚未重启，请在插件管理中重载插件以启用此功能 ✦');
+          }
+          return { ok: false, status: res.status, staleBackend: res.status === 404, error: data?.error || `HTTP ${res.status}` };
+        }
+        return data;
+      } catch (err) {
+        return { ok: false, error: err?.message || '挂件中心连接异常' };
+      }
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return Boolean(ok);
+      } catch {
+        return false;
+      }
+    }
+
+    const RING_CIRC = 2 * Math.PI * 26;
+    let currentState = null;
+    let allStickers = [];
+    let activeTag = 'all';
+    let lastBubbleText = '';
+    let lastBucketKey = '';
+    let lastSparkKey = '';
+    let lastPersonaListKey = '';
+    let typewriterTimer = null;
+    let rig = null;
+    let widgetPollTimer = null;
+    let activeWidgetPollSec = 2;
+    let activeRangeInput = null;
+    let activeTab = 'overview';
+    let chartRange = '24h';
+    let lastSparkSeries = [];
+    let lastSparkPoints = [];
+    let lastAlertIdSeen = 0;
+    let lastTelemetryKey = '';
+    let lastCustomLinesKey = '';
+    let lastFavKey = '';
+    let lastDiagData = null;
+    let audioCtx = null;
+    let localThemeLockUntil = 0;
+    const FOCUS_RING_CIRC = 2 * Math.PI * 52;
+    const rigHost = document.getElementById('rigStage');
+    const rigButton = document.getElementById('btnRig');
+
+    const THEME_CLOUD_PALETTES = {
+      starry_blue: {
+        sky: ['#080D24', '#121B46', '#241B58', '#0C1232'],
+        neb1: '#3B82F6', neb2: '#8B5CF6', neb3: '#D96570',
+        border: ['#60A5FA', '#A78BFA', '#F472B6'],
+      },
+      sakura_nebula: {
+        sky: ['#1B0A22', '#32123A', '#461844', '#180B26'],
+        neb1: '#F472B6', neb2: '#C084FC', neb3: '#FDE68A',
+        border: ['#F472B6', '#C084FC', '#FDE68A'],
+      },
+      aurora_emerald: {
+        sky: ['#061722', '#0C2836', '#123845', '#071A26'],
+        neb1: '#10B981', neb2: '#38BDF8', neb3: '#818CF8',
+        border: ['#34D399', '#38BDF8', '#A78BFA'],
+      },
+      obsidian_void: {
+        sky: ['#090B11', '#121521', '#1A1E30', '#0B0D16'],
+        neb1: '#64748B', neb2: '#6366F1', neb3: '#38BDF8',
+        border: ['#94A3B8', '#818CF8', '#CBD5E1'],
+      },
+    };
+
+    function applyTheme(themeId) {
+      const key = THEME_CLOUD_PALETTES[themeId] ? themeId : 'starry_blue';
+      document.body.dataset.theme = key;
+      const pal = THEME_CLOUD_PALETTES[key];
+      const setStops = (id, cols) => {
+        const stops = document.querySelectorAll(`#${id} stop`);
+        cols.forEach((c, i) => { if (stops[i]) stops[i].setAttribute('stop-color', c); });
+      };
+      setStops('cloudSkyGrad', pal.sky);
+      setStops('cloudBlueNeb', [pal.neb1, pal.neb1]);
+      setStops('cloudVioletNeb', [pal.neb2, pal.neb2]);
+      setStops('cloudRoseNeb', [pal.neb3, pal.neb3]);
+      setStops('cloudBorderGrad', pal.border);
+      document.querySelectorAll('#themeGrid .theme-swatch').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.themeId === key);
+      });
+    }
+
+    function playCrystalChime(kind = 'info') {
+      if (currentState?.settings?.soundEnabled === false) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const notes = kind === 'quota_alert' ? [523.25, 440]
+          : kind === 'focus_complete' || kind === 'quota_reset' ? [587.33, 783.99, 1046.5]
+          : [659.25, 880];
+        const t0 = audioCtx.currentTime;
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t0 + i * 0.11);
+          gain.gain.setValueAtTime(0.0001, t0 + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.055, t0 + i * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.11 + 0.34);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t0 + i * 0.11);
+          osc.stop(t0 + i * 0.11 + 0.36);
+        });
+      } catch {}
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId || 'overview';
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const on = btn.dataset.tab === activeTab;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', String(on));
+      });
+      document.querySelectorAll('.tab-pane').forEach((pane) => {
+        pane.hidden = pane.dataset.pane !== activeTab;
+      });
+      if (activeTab === 'overview') requestAnimationFrame(updateCloudBubblePath);
+    }
+
+    function formatClockMMSS(ms) {
+      const totalSec = Math.max(0, Math.ceil(Number(ms || 0) / 1000));
+      const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const ss = String(totalSec % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function scheduleSidecarPoll(sec) {
+      const nextSec = Math.max(1, Math.min(15, Number(sec) || 2));
+      if (widgetPollTimer && nextSec === activeWidgetPollSec) return;
+      activeWidgetPollSec = nextSec;
+      if (widgetPollTimer) clearInterval(widgetPollTimer);
+      widgetPollTimer = setInterval(() => { if (!document.hidden) loadState(false); }, nextSec * 1000);
+    }
+
+    function formatSettingBadge(id, value) {
+      const n = Number(value);
+      switch (id) {
+        case 'setQuotaPoll':
+        case 'setActivityPoll':
+        case 'setWidgetPoll':
+          return { text: `${n} 秒`, muted: false };
+        case 'setIdleCozy':
+        case 'setWorkCare':
+          return n <= 0 ? { text: '已关闭', muted: true } : { text: `${n} 分钟`, muted: false };
+        case 'setScale':
+        case 'setOpacity':
+          return { text: `${n}%`, muted: false };
+        case 'setBubbleHold':
+          return n <= 0 ? { text: '常驻不收起', muted: false } : { text: `${n} 秒`, muted: false };
+        case 'setAlert5h':
+        case 'setAlertWeekly':
+          return n <= 0 ? { text: '已关闭', muted: true } : { text: `${n}%`, muted: false };
+        default:
+          return { text: String(value), muted: false };
+      }
+    }
+
+    function setRangeControl(inputId, badgeId, value) {
+      const input = document.getElementById(inputId);
+      const badge = document.getElementById(badgeId);
+      if (!input || !badge) return;
+      if (activeRangeInput !== input) {
+        input.value = String(value);
+      }
+      const formatted = formatSettingBadge(inputId, input.value);
+      badge.textContent = formatted.text;
+      badge.classList.toggle('muted', Boolean(formatted.muted));
+    }
+
+    function setSwitchControl(id, on) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('on', Boolean(on));
+      el.setAttribute('aria-checked', String(Boolean(on)));
+    }
+
+    function syncSettingsModal(state) {
+      const s = state?.settings || {};
+      const pers = state?.persistence || {};
+      const quotaSec = Number(s.quotaPollSec ?? 30);
+      const actSec = Number(s.activityPollSec ?? 3);
+      const widSec = Number(s.widgetPollSec ?? 2);
+      const cozyMin = Number(s.idleCozyMin ?? 10);
+      const careMin = Number(s.workCareMin ?? 45);
+      const scalePct = Math.round(Number(s.scale ?? 1.0) * 100);
+      const opPct = Math.round(Number(s.opacity ?? 0.98) * 100);
+      const bubbleSec = Number(s.bubbleHoldSec ?? 5);
+
+      setRangeControl('setQuotaPoll', 'valQuotaPoll', quotaSec);
+      setRangeControl('setActivityPoll', 'valActivityPoll', actSec);
+      setRangeControl('setWidgetPoll', 'valWidgetPoll', widSec);
+      setRangeControl('setIdleCozy', 'valIdleCozy', cozyMin);
+      setRangeControl('setWorkCare', 'valWorkCare', careMin);
+      setRangeControl('setScale', 'valScale', scalePct);
+      setRangeControl('setOpacity', 'valOpacity', opPct);
+      setRangeControl('setBubbleHold', 'valBubbleHold', bubbleSec);
+      setRangeControl('setAlert5h', 'valAlert5h', Number(s.alertThreshold5h ?? 20));
+      setRangeControl('setAlertWeekly', 'valAlertWeekly', Number(s.alertThresholdWeekly ?? 15));
+
+      setSwitchControl('togShowBubble', s.showBubble !== false);
+      setSwitchControl('togUse25DRig', s.use25DRig !== false);
+      setSwitchControl('togTopmost', s.topmost !== false);
+      setSwitchControl('togAutoHideFs', Boolean(s.autoHideFullscreen));
+      setSwitchControl('togNotifyReset', s.notifyOnReset !== false);
+      setSwitchControl('togSoundEnabled', s.soundEnabled !== false);
+      setSwitchControl('togOnlyInAgy', pers.onlyInAntigravity !== false);
+      setSwitchControl('togAutoLaunch', pers.autoLaunchDesktop !== false);
+      setSwitchControl('togWinStartup', Boolean(pers.launchOnStartup));
+
+      const selW = document.getElementById('selWaterReminder');
+      if (selW && document.activeElement !== selW) selW.value = String(Number(s.waterReminderMin || 0));
+      const selS = document.getElementById('selStretchReminder');
+      if (selS && document.activeElement !== selS) selS.value = String(Number(s.stretchReminderMin || 0));
+
+      // Highlight matching poll preset chip
+      const presetKey =
+        (quotaSec === 15 && actSec === 2 && widSec === 1) ? 'fast'
+        : (quotaSec === 30 && actSec === 3 && widSec === 2) ? 'balanced'
+        : (quotaSec === 90 && actSec === 8 && widSec === 5) ? 'eco'
+        : '';
+      document.querySelectorAll('#pollPresets .preset-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.pollPreset === presetKey);
+      });
+
+      const rtEl = document.getElementById('settingsRuntimeInfo');
+      if (rtEl) {
+        const roleTxt = pers.hubRole === 'sidecar' ? 'Sidecar 实时托管' : '独立 Hub';
+        rtEl.textContent = `✦ ${roleTxt} · v${state?.version || ''} · 端口 ${state?.hubPort || 47920}`;
+      }
+      const dirEl = document.getElementById('settingsDataDirInfo');
+      if (dirEl && pers.dataDir) {
+        dirEl.textContent = `配置目录：${pers.dataDir}`;
+      }
+    }
+
+    async function patchConfig(payload, toastMsg) {
+      const data = await apiJson('/api/config', payload);
+      if (!data.ok) {
+        if (!data.staleBackend) showToast('保存设置失败：' + (data.error || '连接异常'));
+        return null;
+      }
+      renderState(data);
+      if (toastMsg) showToast(toastMsg);
+      return data;
+    }
+
+    function portraitSrc(file) {
+      return file === 'levitate.png' ? '/levitate-portrait.png' : '/stickers/' + file;
+    }
+
+    function syncRig() {
+      const enabled = Boolean(rig && currentState?.settings?.use25DRig !== false);
+      rig?.enable(enabled);
+      if (enabled) rig.setMood(currentState?.persona?.mood);
+      document.getElementById('spriteImg').hidden = enabled;
+      document.querySelector('.avatar-stage .orbit-ring').hidden = enabled;
+      rigButton.textContent = enabled ? '🎭 2.5D 骨骼' : '🎭 静态贴纸';
+      rigButton.title = enabled ? '切换为静态贴纸' : '切换为 2.5D 动态骨骼';
+      rigButton.setAttribute('aria-pressed', String(enabled));
+    }
+
+    function fallbackToSticker(error) {
+      console.warn('Gemini rig unavailable', error);
+      rig?.enable(false);
+      rig = null;
+      syncRig();
+      rigButton.disabled = true;
+      rigButton.title = '动态资源加载失败，已使用原始贴纸';
+    }
+
+    rigHost.addEventListener('rigerror', event => fallbackToSticker(event.detail));
+    rigButton.addEventListener('click', async () => {
+      rigButton.disabled = true;
+      try {
+        const data = await apiJson('/api/config', { use25DRig: !rig.enabled });
+        if (!data.ok) throw new Error(data.error);
+        renderState(data);
+      } catch {
+        showToast('切换失败，请检查挂件中心连接');
+      } finally {
+        rigButton.disabled = !rig;
+      }
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function colorForPercent(pct) {
+      if (pct == null || Number.isNaN(pct)) return '#9AA0A6';
+      if (pct <= 14) return '#F28B82';
+      if (pct < 40) return '#FDD663';
+      if (pct < 75) return '#8AB4F8';
+      return '#A8C7FA';
+    }
+
+    function ringGradientForPercent(pct) {
+      if (pct == null || Number.isNaN(pct)) return '#5F6368';
+      if (pct <= 14) return 'url(#geminiRingCrit)';
+      if (pct < 40) return 'url(#geminiRingLow)';
+      if (pct < 75) return 'url(#geminiRingSteady)';
+      return 'url(#geminiRingOk)';
+    }
+
+    function barGradientForPercent(pct) {
+      if (pct <= 14) return 'linear-gradient(90deg,#EA4335,#D96570,#F28B82)';
+      if (pct < 40) return 'linear-gradient(90deg,#F9AB00,#FBBC04,#F28B82)';
+      if (pct < 75) return 'linear-gradient(90deg,#4285F4,#7CACF8,#9B72CB)';
+      return 'linear-gradient(90deg,#4285F4,#9B72CB,#D96570)';
+    }
+
+    function setRing(fgId, valId, pct) {
+      const fg = document.getElementById(fgId);
+      const val = document.getElementById(valId);
+      if (pct == null || Number.isNaN(pct)) {
+        fg.style.strokeDashoffset = String(RING_CIRC);
+        fg.style.stroke = '#5F6368';
+        val.style.color = '#9AA0A6';
+        val.textContent = '--%';
+        return;
+      }
+      const clamped = Math.max(0, Math.min(100, pct));
+      fg.style.strokeDashoffset = String(RING_CIRC * (1 - clamped / 100));
+      fg.style.stroke = ringGradientForPercent(clamped);
+      val.style.color = colorForPercent(clamped);
+      val.textContent = `${Math.round(clamped)}%`;
+    }
+
+    function typeBubble(text) {
+      if (text === lastBubbleText) return;
+      lastBubbleText = text;
+      const el = document.getElementById('speechBubble');
+      clearInterval(typewriterTimer);
+      let idx = 0;
+      el.textContent = '';
+      typewriterTimer = setInterval(() => {
+        idx += 2;
+        rig?.speak(/[\s\p{P}]/u.test(text.slice(idx - 2, idx)));
+        el.textContent = text.slice(0, idx);
+        if (idx >= text.length) {
+          el.textContent = text;
+          clearInterval(typewriterTimer);
+        }
+      }, 18);
+    }
+
+    function spawnParticles(chars = ['✦', '♥', '✧']) {
+      const stage = document.getElementById('avatarStage');
+      for (let i = 0; i < 5; i++) {
+        const span = document.createElement('span');
+        span.className = 'particle';
+        span.textContent = chars[i % chars.length];
+        span.style.left = `${45 + (Math.random() * 55 - 27)}px`;
+        span.style.top = `${56 + (Math.random() * 24 - 12)}px`;
+        span.style.color = i % 2 === 0 ? '#FDE68A' : '#F472B6';
+        span.style.setProperty('--dx', `${Math.round(Math.random() * 84 - 42)}px`);
+        span.style.setProperty('--rot', `${Math.round(Math.random() * 60 - 30)}deg`);
+        stage.appendChild(span);
+        setTimeout(() => span.remove(), 980);
+      }
+    }
+
+    function renderSparkline(history, rangeMode = chartRange) {
+      const svg = document.getElementById('sparkSvg');
+      const meta = document.getElementById('sparkMeta');
+      const hasData = Array.isArray(history) && history.length >= 2;
+      const sparkKey = hasData
+        ? `${rangeMode}|${history.length}|${history[0].ts}|${history[history.length - 1].ts}|${history[history.length - 1].gemini}|${history[history.length - 1].thirdParty}`
+        : `empty|${rangeMode}`;
+      if (sparkKey === lastSparkKey) return;
+      lastSparkKey = sparkKey;
+      lastSparkSeries = hasData ? history : [];
+      lastSparkPoints = [];
+      if (!hasData) {
+        svg.innerHTML = '<text x="160" y="38" text-anchor="middle" fill="#7F75A6" font-size="11">采样收集中...</text>';
+        meta.textContent = '等待更多样本';
+        return;
+      }
+      meta.textContent = `${rangeMode === '7d' ? '7天' : '24h'} · ${history.length} 个采样点`;
+      const W = 320, H = 68, pad = 6;
+      const pts = history.map((h, i) => {
+        const x = pad + (i / (history.length - 1)) * (W - pad * 2);
+        const y = H - pad - (Math.max(0, Math.min(100, Number(h.gemini || 0))) / 100) * (H - pad * 2);
+        const ty = h.thirdParty != null
+          ? H - pad - (Math.max(0, Math.min(100, Number(h.thirdParty))) / 100) * (H - pad * 2)
+          : null;
+        return { x, y, ty, raw: h };
+      });
+      lastSparkPoints = pts;
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L${W - pad},${H - pad} L${pad},${H - pad} Z`;
+
+      const tpPts = pts.filter((p) => p.ty !== null);
+      const tpPath = tpPts.length > 1
+        ? `<path d="${tpPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.ty.toFixed(1)}`).join(' ')}" fill="none" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.75"/>`
+        : '';
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="sparkLineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#4285F4"/>
+            <stop offset="52%" stop-color="#9B72CB"/>
+            <stop offset="100%" stop-color="#D96570"/>
+          </linearGradient>
+          <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4285F4" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="#9B72CB" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#D96570" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        <line x1="${pad}" y1="${H/2}" x2="${W-pad}" y2="${H/2}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
+        <path d="${areaPath}" fill="url(#sparkGrad)"/>
+        ${tpPath}
+        <path d="${linePath}" fill="none" stroke="url(#sparkLineGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${pts[pts.length-1].x.toFixed(1)}" cy="${pts[pts.length-1].y.toFixed(1)}" r="3.4" fill="#A8C7FA" stroke="#131314" stroke-width="1.5"/>
+        <line id="sparkCrosshair" x1="0" y1="${pad}" x2="0" y2="${H-pad}" stroke="rgba(253,230,138,0.65)" stroke-width="1" stroke-dasharray="2 2" style="display:none"/>
+        <circle id="sparkHoverDot" cx="0" cy="0" r="4" fill="#FDE68A" stroke="#080D24" stroke-width="1.6" style="display:none"/>
+        <circle id="sparkHoverTp" cx="0" cy="0" r="3" fill="#60A5FA" stroke="#080D24" stroke-width="1.4" style="display:none"/>
+      `;
+    }
+
+    function renderAnalytics(analytics) {
+      const a = analytics || {};
+      const burn = Number(a.burnRatePerHour || 0);
+      document.getElementById('statBurnRate').textContent = burn >= 0.5 ? `${burn}% / 小时` : '平稳 (<0.5%/h)';
+      const survPill = document.getElementById('pillSurvival');
+      const survVal = document.getElementById('statSurvival');
+      survPill.className = 'metric-pill ' + (a.survivalStatus || '');
+      if (a.survivalStatus === 'safe') survVal.textContent = `稳过重置 (${a.estimatedExhaustionLabel || '充裕'})`;
+      else if (a.survivalStatus === 'tight') survVal.textContent = `偏紧 · ${a.estimatedExhaustionLabel || '--'}`;
+      else if (a.survivalStatus === 'danger') survVal.textContent = `⚠ 预计提前耗尽 (${a.estimatedExhaustionLabel || '--'})`;
+      else if (a.survivalStatus === 'exhausted') survVal.textContent = '已耗尽 · 等重置';
+      else survVal.textContent = a.estimatedExhaustionLabel || '消耗平稳';
+      document.getElementById('statTodayUsed').textContent = `${Number(a.todayConsumedPct || 0)}%`;
+    }
+
+    function renderFocus(focus) {
+      if (!focus) return;
+      const st = focus.status || 'idle';
+      const nowRem = (st === 'focus' || st === 'break') && focus.endsAt > 0
+        ? Math.max(0, focus.endsAt - Date.now())
+        : Number(focus.remainingMs || (focus.focusMin || 25) * 60_000);
+      const total = Math.max(1000, Number(focus.totalMs || (focus.focusMin || 25) * 60_000));
+      const clockTxt = formatClockMMSS(nowRem);
+
+      document.getElementById('focusClock').textContent = clockTxt;
+      const phaseMap = { idle: '准备就绪', focus: '番茄专注中', break: '课间休息中', paused: '已暂停' };
+      document.getElementById('focusPhaseLabel').textContent = focus.label && st !== 'idle'
+        ? `${phaseMap[st]} · ${focus.label.slice(0, 8)}`
+        : (phaseMap[st] || '准备就绪');
+      const progress = st === 'idle' ? 0 : Math.max(0, Math.min(1, 1 - nowRem / total));
+      document.getElementById('focusRingFg').style.strokeDashoffset = String((FOCUS_RING_CIRC * progress).toFixed(2));
+      document.getElementById('focusSummaryMeta').textContent =
+        `今日 ${focus.completedToday || 0} 番茄 · 专注 ${focus.focusMinutesToday || 0} 分钟 · 累计 +${(focus.completedTotal || 0) * 4} 羁绊分`;
+
+      const btnP = document.getElementById('btnFocusPrimary');
+      const btnSkip = document.getElementById('btnFocusSkip');
+      const btnStop = document.getElementById('btnFocusStop');
+      if (st === 'focus' || st === 'break') {
+        btnP.textContent = '⏸ 暂停';
+        btnSkip.hidden = false;
+        btnStop.hidden = false;
+      } else if (st === 'paused') {
+        btnP.textContent = '▶ 继续';
+        btnSkip.hidden = false;
+        btnStop.hidden = false;
+      } else {
+        btnP.textContent = '▶ 开始专注';
+        btnSkip.hidden = true;
+        btnStop.hidden = true;
+      }
+
+      const navBadge = document.getElementById('navFocusBadge');
+      if (st === 'focus' || st === 'break' || st === 'paused') {
+        navBadge.hidden = false;
+        navBadge.className = 'nav-badge live-focus';
+        navBadge.textContent = (st === 'break' ? '☕' : st === 'paused' ? '⏸' : '🍅') + ' ' + clockTxt;
+      } else {
+        navBadge.hidden = true;
+      }
+    }
+
+    function renderTelemetry(t) {
+      if (!t) return;
+      const tKey = JSON.stringify({
+        c: t.codingMinutes, k: t.tasksCompleted, b: t.bugsFixed, p: t.pomodorosToday,
+        tc: t.toolCounts, r: t.activeTask?.runningCount, w: t.activeTask?.waitingCount,
+        ti: t.activeTask?.title, ev: t.recentEvents?.[0]?.ts, len: t.recentEvents?.length,
+      });
+      if (tKey === lastTelemetryKey && !(t.activeTask?.runningCount > 0)) return;
+      lastTelemetryKey = tKey;
+
+      const mins = Number(t.codingMinutes || 0);
+      document.getElementById('rptCodingMin').textContent = mins >= 60
+        ? `${Math.floor(mins / 60)}h${Math.round(mins % 60)}m`
+        : `${Math.round(mins)}m`;
+      document.getElementById('rptTasks').textContent = String(t.tasksCompleted || 0);
+      document.getElementById('rptBugs').textContent = String(t.bugsFixed || 0);
+      document.getElementById('rptPomos').textContent = String(t.pomodorosToday || 0);
+
+      const tc = t.toolCounts || {};
+      const toolDefs = [
+        { k: 'coding', label: '💻 敲码' },
+        { k: 'review', label: '🔎 审码' },
+        { k: 'terminal', label: '⚡ 终端' },
+        { k: 'searching', label: '🧭 检索' },
+        { k: 'thinking', label: '🧠 思考' },
+      ];
+      const maxTool = Math.max(1, ...toolDefs.map((d) => Number(tc[d.k] || 0)));
+      document.getElementById('toolBars').innerHTML = toolDefs.map((d) => {
+        const val = Number(tc[d.k] || 0);
+        const pct = Math.round((val / maxTool) * 100);
+        return `
+          <div class="tool-bar-item">
+            <div class="tool-bar-top"><span>${d.label}</span><span>${val}</span></div>
+            <div class="bar-track" style="height:4px">
+              <div class="bar-fill" style="width:${val > 0 ? Math.max(12, pct) : 0}%;background:linear-gradient(90deg,#4285F4,#9B72CB)"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const at = t.activeTask || {};
+      const banner = document.getElementById('activeTaskBanner');
+      const isRun = at.runningCount > 0;
+      banner.classList.toggle('running', isRun);
+      document.getElementById('activeTaskText').textContent = isRun
+        ? `⚡ 正在执行${at.runningCount > 1 ? ` (${at.runningCount} 并行)` : ''}：${at.title || 'AI 任务处理中'}`
+        : (at.waitingCount > 0 ? '💬 有 AI 会话正在等待你的回复' : '🌙 当前暂无运行中的 AI 会话，待机守望中');
+      document.getElementById('activeTaskTimer').textContent = isRun ? formatClockMMSS(at.elapsedMs || 0) : (at.waitingCount > 0 ? '等待回复' : '待机');
+
+      const events = Array.isArray(t.recentEvents) ? t.recentEvents : [];
+      document.getElementById('activityCountMeta').textContent = `今日记录 ${events.length} 条动态`;
+      const feed = document.getElementById('activityFeed');
+      if (events.length === 0) {
+        feed.innerHTML = '<div class="activity-item"><span class="activity-text" style="color:var(--text-dim)">暂无活动记录：当你运行代码、触发工具或开启番茄钟时，这里会实时记录 ✦</span></div>';
+      } else {
+        feed.innerHTML = events.map((ev) => {
+          const tm = new Date(ev.ts).toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          return `
+            <div class="activity-item">
+              <span class="activity-time">${tm}</span>
+              <span class="activity-badge">${escapeHtml(ev.icon)} ${escapeHtml(ev.badge || '动态')}</span>
+              <span class="activity-text">${escapeHtml(ev.text)}</span>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function renderCustomLines(lines) {
+      const list = Array.isArray(lines) ? lines : [];
+      const key = JSON.stringify(list);
+      if (key === lastCustomLinesKey) return;
+      lastCustomLinesKey = key;
+      const box = document.getElementById('customLinesList');
+      if (list.length === 0) {
+        box.innerHTML = '<div class="activity-item"><span class="activity-text" style="color:var(--text-dim)">还没有自定义台词，写一句专属于你的 Gemini 娘口头禅吧 ✦</span></div>';
+        return;
+      }
+      const catNames = { interact_pet: '🖐 摸头', agent_coding: '💻 敲码', idle_cozy: '☕ 摸鱼', all: '✦ 通用' };
+      box.innerHTML = list.map((item) => `
+        <div class="custom-line-item" data-clid="${escapeHtml(item.id)}">
+          <div class="custom-line-meta">
+            <span class="activity-badge">${catNames[item.category] || item.category}</span>
+            <span class="activity-text">${escapeHtml(item.text)}</span>
+          </div>
+          <div class="custom-line-actions">
+            <button class="quick-phrase" data-cl-play="${escapeHtml(item.id)}" title="立刻试听">▶</button>
+            <button class="quick-phrase" data-cl-del="${escapeHtml(item.id)}" title="删除">✕</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function loadDiagnostics() {
+      const d = await apiJson('/api/diagnostics', {}, { silentStale: true });
+      if (!d.ok) {
+        document.getElementById('diagGrid').innerHTML = d.staleBackend
+          ? '<div class="diag-cell" style="grid-column:1/-1"><span>后端版本</span><strong>旧版后端进程运行中，请重载插件</strong></div>'
+          : '<div class="diag-cell" style="grid-column:1/-1"><span>连接状态</span><strong>无法获取诊断数据</strong></div>';
+        return;
+      }
+      lastDiagData = d;
+      const q = d.quota || {};
+      const lat = q.lastLatencyMs != null ? `${q.lastLatencyMs} ms` : '--';
+      const rpcStr = q.lsConfigured ? `${String(q.protocol || 'auto').toUpperCase()} · ${lat}` : '未注入（CLI 回退）';
+      const widgetStr = d.widgetConnected ? '🟢 已在线同步' : (d.desktopExeExists ? '⚪ 未连接/未启动' : '⚠ 未编译');
+      const pollStr = `${Math.round((d.polling?.quotaPollMs || 30000)/1000)}s / ${Math.round((d.polling?.activityPollMs || 3000)/1000)}s / ${d.polling?.widgetPollSec || 2}s`;
+      document.getElementById('diagGrid').innerHTML = `
+          <div class="diag-cell"><span>LS RPC 通道</span><strong>${escapeHtml(rpcStr)}</strong></div>
+          <div class="diag-cell"><span>桌面悬浮挂件</span><strong>${escapeHtml(widgetStr)}</strong></div>
+          <div class="diag-cell"><span>当前采样源</span><strong>${escapeHtml(q.lastSource || 'none')} (错误 ${q.errorCount || 0})</strong></div>
+          <div class="diag-cell"><span>扫描频率 / 运行</span><strong>${escapeHtml(pollStr)} · ${d.uptimeSec || 0}s</strong></div>
+        `;
+    }
+
+    function renderState(state) {
+      if (!state || !state.ok) return;
+      currentState = state;
+      const q = state.quota || {};
+      const p = state.persona || {};
+      const mood = p.mood || {};
+
+      // Connection dot & source
+      const dot = document.getElementById('statusDot');
+      dot.className = 'status-dot ' + (q.live ? 'live' : (q.mode === 'cached' ? 'cached' : ''));
+      document.getElementById('sourceLabel').textContent = q.sourceLabel || '反重力挂件';
+
+      // Sidecar tab title sync!
+      if (window.sidecar?.ui?.setTabTitle) {
+        const pctLabel = q.primary ? `${Math.round(q.primary.remainingPercent)}%` : '';
+        window.sidecar.ui.setTabTitle(pctLabel ? `✦ Gemini娘 ${pctLabel}` : '✦ Gemini娘挂件');
+      }
+
+      // Sprite & mood
+      const img = document.getElementById('spriteImg');
+      const targetSrc = portraitSrc((mood.sticker || 'roger') + '.png');
+      if (!img.src.endsWith(targetSrc)) img.src = targetSrc;
+      img.className = `gemini-sprite motion-${mood.motion || 'float'}`;
+      syncRig();
+
+      document.getElementById('personaPill').textContent = `✦ ${p.personaName || '元气哈基米'}`;
+      document.getElementById('moodBadge').textContent = mood.badge || '陪伴中';
+      const aff = p.affection || { level: 1, title: '初遇契约' };
+      document.getElementById('affectionPill').textContent = `♥ Lv.${aff.level} ${aff.title.split('·')[0].trim()}`;
+      const isPinned = Boolean(p.pinnedSticker);
+      document.getElementById('pinnedPill').hidden = !isPinned;
+      document.getElementById('navPinBadge').hidden = !isPinned;
+      const btnPin = document.getElementById('btnPinCurrent');
+      if (btnPin) {
+        btnPin.classList.toggle('pinned', isPinned);
+        btnPin.textContent = isPinned ? `📌 已锁定 (${p.pinnedSticker}) · 解锁` : '📌 锁定当前表情';
+      }
+      typeBubble(mood.text || '四角星能量稳定运行中喵～');
+
+      // Apply starry theme (preserve local pick if stale backend hasn't reloaded yet or within click grace window)
+      const backendHasTheme = Boolean(state.settings && typeof state.settings.themeId === 'string');
+      const staleEl = document.getElementById('staleBackendBanner');
+      if (staleEl) staleEl.hidden = backendHasTheme && Boolean(state.focus);
+      if (Date.now() >= localThemeLockUntil) {
+        let localSaved = '';
+        try { localSaved = localStorage.getItem('gemini_chan_theme') || ''; } catch {}
+        const resolvedTheme = backendHasTheme ? state.settings.themeId : (localSaved || 'starry_blue');
+        if (backendHasTheme) {
+          try { localStorage.setItem('gemini_chan_theme', resolvedTheme); } catch {}
+        }
+        applyTheme(resolvedTheme);
+      }
+      if (state.latestAlert && state.latestAlert.id > lastAlertIdSeen) {
+        if (lastAlertIdSeen > 0) {
+          playCrystalChime(state.latestAlert.kind);
+          showToast(state.latestAlert.title);
+        }
+        lastAlertIdSeen = state.latestAlert.id;
+      }
+
+      // Account meta
+      const tier = q.account?.tier || q.account?.planName || '';
+      const fetched = q.fetchedAt ? new Date(q.fetchedAt).toLocaleTimeString('zh-CN', { hour12: false }) : '--';
+      document.getElementById('accountMeta').textContent = `${tier ? tier + ' · ' : ''}更新于 ${fetched}`;
+
+      // Rings: Default to Gemini 5-Hour & Gemini Weekly so both core windows are immediately visible!
+      const ring1 = q.gemini5h || q.primary;
+      const ring2 = q.geminiWeekly || q.secondary;
+      if (ring1) {
+        setRing('ringPrimary', 'valPrimary', ring1.remainingPercent);
+        document.getElementById('namePrimary').textContent = ring1.name || 'Gemini · 5小时额度';
+        document.getElementById('subPrimary').textContent = `已用 ${ring1.usedPercent}% · 剩余 ${ring1.remainingPercent}%`;
+        document.getElementById('resetPrimary').textContent = `⏳ 重置倒计时 ${ring1.resetCountdown || '--'}`;
+      } else {
+        setRing('ringPrimary', 'valPrimary', null);
+      }
+
+      if (ring2) {
+        setRing('ringSecondary', 'valSecondary', ring2.remainingPercent);
+        document.getElementById('nameSecondary').textContent = ring2.name || 'Gemini · 每周额度';
+        document.getElementById('subSecondary').textContent = `已用 ${ring2.usedPercent}% · 剩余 ${ring2.remainingPercent}%`;
+        document.getElementById('resetSecondary').textContent = `⏳ 重置倒计时 ${ring2.resetCountdown || '--'}`;
+      } else {
+        setRing('ringSecondary', 'valSecondary', null);
+        document.getElementById('nameSecondary').textContent = 'Gemini · 每周额度';
+        document.getElementById('subSecondary').textContent = '当前套餐仅含单窗口';
+        document.getElementById('resetSecondary').textContent = '⏳ 跟随主窗口';
+      }
+
+      // Detailed bucket & model breakdown (skip buckets already displayed in the two ring gauges)
+      const listEl = document.getElementById('bucketList');
+      const isSameBucket = (a, b) => {
+        if (!a || !b) return false;
+        if (a.id && b.id) return String(a.id).toLowerCase() === String(b.id).toLowerCase();
+        const na = a.name || a.label || '';
+        const nb = b.name || b.label || '';
+        return Boolean(na && nb && na.toLowerCase() === nb.toLowerCase());
+      };
+      const seenBuckets = [ring1, ring2].filter(Boolean);
+      const items = [];
+      for (const g of q.groups || []) {
+        for (const b of g.buckets || []) {
+          if (seenBuckets.some((s) => isSameBucket(b, s))) continue;
+          seenBuckets.push(b);
+          items.push({
+            label: b.name || `${g.name}`,
+            pct: b.remainingPercent,
+            reset: b.resetCountdown,
+          });
+        }
+      }
+      if (items.length === 0 && (!q.groups || q.groups.length === 0) && Array.isArray(q.models)) {
+        for (const m of q.models) {
+          const mb = { id: m.model || m.label, name: m.label };
+          if (seenBuckets.some((s) => isSameBucket(mb, s))) continue;
+          seenBuckets.push(mb);
+          items.push({ label: m.label, pct: m.remainingPercent, reset: m.resetCountdown });
+        }
+      }
+      listEl.hidden = items.length === 0;
+      const bucketKey = JSON.stringify(items);
+      if (bucketKey !== lastBucketKey) {
+        lastBucketKey = bucketKey;
+        listEl.innerHTML = items.map((it) => {
+          const c = colorForPercent(it.pct);
+          const barW = it.pct <= 0 ? 0 : Math.max(2, Math.min(100, it.pct));
+          return `
+            <div class="bucket-row">
+              <div class="bucket-top">
+                <span class="bucket-label">${escapeHtml(it.label)}</span>
+                <span class="bucket-right"><strong style="color:${c}">${it.pct}%</strong> · 重置 ${escapeHtml(it.reset || '--')}</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${barW}%;background:${barGradientForPercent(it.pct)}"></div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      renderAnalytics(q.analytics);
+      renderSparkline(chartRange === '7d' ? (q.history7d || q.history || []) : (q.history || []), chartRange);
+      renderFocus(state.focus);
+      renderTelemetry(state.telemetry);
+      renderCustomLines(state.customLines);
+
+      // Personas (keep stable DOM across 2s polls so clicks are never dropped)
+      const pGrid = document.getElementById('personaGrid');
+      const personas = p.personas || [];
+      const personaListKey = personas.map((item) => `${item.id}:${item.name}:${item.badge}:${item.tagline}`).join('|');
+      if (personaListKey !== lastPersonaListKey) {
+        lastPersonaListKey = personaListKey;
+        pGrid.innerHTML = personas.map((item) => `
+          <button class="persona-card" data-persona="${item.id}">
+            <div class="persona-top">
+              <span>${escapeHtml(item.name)}</span>
+              <span class="persona-tag">${escapeHtml(item.badge)}</span>
+            </div>
+            <div class="persona-desc">${escapeHtml(item.tagline)}</div>
+          </button>
+        `).join('');
+      }
+      pGrid.querySelectorAll('.persona-card').forEach((card) => {
+        card.classList.toggle('active', card.dataset.persona === p.personaId);
+      });
+
+      // Simulator active highlights
+      document.querySelectorAll('#simRow .sim-chip').forEach((btn) => {
+        const isLiveBtn = btn.dataset.live === '1';
+        const active = isLiveBtn ? !q.demoMode : (q.demoMode && q.demoPreset === btn.dataset.preset);
+        btn.classList.toggle('active', Boolean(active));
+      });
+
+      // Persistence shield controls
+      const pers = state.persistence || {};
+      const roleLabel = pers.hubRole === 'sidecar' ? 'Sidecar 实时托管中' : '独立 Hub 运行中';
+      document.getElementById('persistRoleMeta').textContent = roleLabel;
+      const btnOnly = document.getElementById('btnOnlyInAgy');
+      const onlyOn = pers.onlyInAntigravity !== false;
+      btnOnly.classList.toggle('on', onlyOn);
+      btnOnly.textContent = onlyOn ? '✓ 已开启' : '全局桌面';
+
+      const btnAuto = document.getElementById('btnAutoLaunch');
+      const autoOn = pers.autoLaunchDesktop !== false;
+      btnAuto.classList.toggle('on', autoOn);
+      btnAuto.textContent = autoOn ? '✓ 已开启' : '未开启';
+
+      const btnStart = document.getElementById('btnWinStartup');
+      const startOn = Boolean(pers.launchOnStartup);
+      btnStart.classList.toggle('on', startOn);
+      btnStart.textContent = startOn ? '✓ 已开启' : '未开启';
+
+      // Sync Settings Modal & sidecar polling cadence
+      syncSettingsModal(state);
+      scheduleSidecarPoll(state.settings?.widgetPollSec);
+
+      // Update favorite count badge & re-render gallery if favorites changed
+      const favList = Array.isArray(state.settings?.favoriteStickers) ? state.settings.favoriteStickers : [];
+      const btnFav = document.getElementById('btnTagFav');
+      if (btnFav) btnFav.textContent = `⭐ 收藏 ${favList.length}`;
+      const favKey = favList.join(',');
+      if (favKey !== lastFavKey) {
+        lastFavKey = favKey;
+        if (allStickers.length) renderGallery();
+      }
+
+      // Highlight current sticker in gallery
+      document.querySelectorAll('.sticker-tile').forEach((tile) => {
+        tile.classList.toggle('current', tile.dataset.id === mood.sticker);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderGallery() {
+      const q = document.getElementById('stickerSearch').value.trim().toLowerCase();
+      const currentSticker = currentState?.persona?.mood?.sticker;
+      const favSet = new Set(Array.isArray(currentState?.settings?.favoriteStickers) ? currentState.settings.favoriteStickers : []);
+      const filtered = allStickers.filter((s) => {
+        if (activeTag === 'fav') {
+          if (!favSet.has(s.id)) return false;
+        } else if (activeTag !== 'all' && s.tag !== activeTag) {
+          return false;
+        }
+        if (!q) return true;
+        return `${s.id} ${s.caption} ${s.keywords} ${s.scene}`.toLowerCase().includes(q);
+      });
+      if (filtered.length === 0) {
+        document.getElementById('stickerGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:12px;color:var(--text-dim)">' +
+          (activeTag === 'fav' ? '还没有收藏的表情，点任意表情右上角 ☆ 即可收藏 ✦' : '没有匹配该搜索词的表情喵～') + '</div>';
+        return;
+      }
+      document.getElementById('stickerGrid').innerHTML = filtered.map((s) => {
+        const isFav = favSet.has(s.id);
+        return `
+        <div class="sticker-tile ${s.id === currentSticker ? 'current' : ''}" data-id="${s.id}" title="${escapeHtml(s.caption + '：' + s.scene)}">
+          <button class="tile-fav-btn ${isFav ? 'fav' : ''}" data-fav-id="${s.id}" title="${isFav ? '取消收藏' : '收藏此表情'}">${isFav ? '★' : '☆'}</button>
+          <img src="${portraitSrc(s.file)}" loading="lazy" alt="${escapeHtml(s.caption)}" />
+          <span>${escapeHtml(s.caption.replace(/^(哈基米|Gemini娘)·/, ''))}</span>
+        </div>`;
+      }).join('');
+    }
+
+    async function loadState(refresh = false) {
+      const data = await apiJson('/api/state', { refresh }, { silentStale: true });
+      if (data.ok) renderState(data);
+      else if (refresh) showToast('同步状态失败：' + (data.error || '连接异常'));
+    }
+
+    async function loadStickers() {
+      const data = await apiJson('/api/stickers', {}, { silentStale: true });
+      if (!data.ok) return;
+      allStickers = data.stickers || [];
+      const btnAll = document.getElementById('btnTagAll');
+      if (btnAll && allStickers.length) btnAll.textContent = `全部 ${allStickers.length}`;
+      const btnBanana = document.getElementById('btnTagBanana');
+      if (btnBanana && allStickers.length) {
+        const cnt = allStickers.filter((s) => s.tag === 'banana').length;
+        btnBanana.textContent = `✨ 限定 ${cnt}`;
+      }
+      const clSel = document.getElementById('clSticker');
+      if (clSel && allStickers.length) {
+        clSel.innerHTML = allStickers.map((s) =>
+          `<option value="${escapeHtml(s.id)}">${escapeHtml(s.caption.replace(/^(哈基米|Gemini娘)·/, ''))}</option>`
+        ).join('');
+        clSel.value = 'starry_eyes';
+      }
+      renderGallery();
+    }
+
+    async function interact(action, extra = {}) {
+      rig?.interact(action);
+      const img = document.getElementById('spriteImg');
+      img.classList.add('squish');
+      setTimeout(() => img.classList.remove('squish'), 170);
+      spawnParticles(action === 'feed' ? ['🍪', '✦', '♥'] : action === 'wish' ? ['🌠', '✦', '✧'] : ['♥', '✦', '♪']);
+      const data = await apiJson('/api/interact', Object.assign({ action }, extra));
+      if (data.ok) {
+        await loadState(false);
+      }
+    }
+
+    // Event bindings
+    document.getElementById('avatarStage').addEventListener('click', () => interact('pet'));
+    document.querySelectorAll('.act-btn[data-act]').forEach((btn) => {
+      btn.addEventListener('click', () => interact(btn.dataset.act));
+    });
+    document.getElementById('btnRefresh').addEventListener('click', async () => {
+      showToast('正在刷新额度…');
+      await loadState(true);
+      showToast('额度已更新 ✦');
+    });
+    document.getElementById('btnLaunchDesktop').addEventListener('click', async () => {
+      const data = await apiJson('/api/desktop/launch', {});
+      showToast(data.ok ? '已唤醒桌面悬浮挂件 ✦' : (data.error || '启动失败'));
+    });
+
+    // Settings Modal open / close & live controls
+    const settingsModal = document.getElementById('settingsModal');
+    function openSettingsModal() {
+      if (currentState) syncSettingsModal(currentState);
+      settingsModal.classList.add('open');
+      settingsModal.setAttribute('aria-hidden', 'false');
+      loadDiagnostics();
+    }
+    function closeSettingsModal() {
+      settingsModal.classList.remove('open');
+      settingsModal.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('btnOpenSettings').addEventListener('click', openSettingsModal);
+    document.getElementById('btnCloseSettings').addEventListener('click', closeSettingsModal);
+    document.getElementById('btnDoneSettings').addEventListener('click', closeSettingsModal);
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeSettingsModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && settingsModal.classList.contains('open')) closeSettingsModal();
+    });
+
+    const RANGE_BINDINGS = [
+      { id: 'setQuotaPoll', badge: 'valQuotaPoll', key: 'quotaPollSec', parse: (v) => Number(v), label: (v) => `额度扫描间隔已设为 ${v} 秒 ✦` },
+      { id: 'setActivityPoll', badge: 'valActivityPoll', key: 'activityPollSec', parse: (v) => Number(v), label: (v) => `工作状态检测间隔已设为 ${v} 秒 ✦` },
+      { id: 'setWidgetPoll', badge: 'valWidgetPoll', key: 'widgetPollSec', parse: (v) => Number(v), label: (v) => `界面同步间隔已设为 ${v} 秒 ✦` },
+      { id: 'setIdleCozy', badge: 'valIdleCozy', key: 'idleCozyMin', parse: (v) => Number(v), label: (v) => Number(v) <= 0 ? '已关闭待机自动摸鱼切换' : `待机切换频率已设为 ${v} 分钟 ✦` },
+      { id: 'setWorkCare', badge: 'valWorkCare', key: 'workCareMin', parse: (v) => Number(v), label: (v) => Number(v) <= 0 ? '已关闭连续编码护肝提醒' : `护肝提醒阈值已设为 ${v} 分钟 ✦` },
+      { id: 'setScale', badge: 'valScale', key: 'scale', parse: (v) => Math.round(Number(v)) / 100, label: (v) => `桌面挂件缩放已同步为 ${v}% ✦` },
+      { id: 'setOpacity', badge: 'valOpacity', key: 'opacity', parse: (v) => Math.round(Number(v)) / 100, label: (v) => `悬浮窗透明度已同步为 ${v}% ✦` },
+      { id: 'setBubbleHold', badge: 'valBubbleHold', key: 'bubbleHoldSec', parse: (v) => Number(v), label: (v) => Number(v) <= 0 ? '气泡已设为常驻（点击气泡可收起）' : `气泡基础停留已设为 ${v} 秒 ✦` },
+      { id: 'setAlert5h', badge: 'valAlert5h', key: 'alertThreshold5h', parse: (v) => Number(v), label: (v) => Number(v) <= 0 ? '已关闭 5 小时额度自定义预警' : `5 小时预警线已设为 ${v}% 🔔` },
+      { id: 'setAlertWeekly', badge: 'valAlertWeekly', key: 'alertThresholdWeekly', parse: (v) => Number(v), label: (v) => Number(v) <= 0 ? '已关闭每周额度自定义预警' : `每周额度预警线已设为 ${v}% 🔔` },
+    ];
+    for (const bind of RANGE_BINDINGS) {
+      const input = document.getElementById(bind.id);
+      const badge = document.getElementById(bind.badge);
+      if (!input || !badge) continue;
+      input.addEventListener('pointerdown', () => { activeRangeInput = input; });
+      input.addEventListener('input', () => {
+        activeRangeInput = input;
+        const formatted = formatSettingBadge(bind.id, input.value);
+        badge.textContent = formatted.text;
+        badge.classList.toggle('muted', Boolean(formatted.muted));
+      });
+      input.addEventListener('change', async () => {
+        activeRangeInput = null;
+        await patchConfig({ [bind.key]: bind.parse(input.value) }, bind.label(input.value));
+      });
+    }
+    window.addEventListener('pointerup', () => { activeRangeInput = null; });
+
+    document.getElementById('pollPresets').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.preset-pill');
+      if (!btn) return;
+      const presets = {
+        fast: { quotaPollSec: 15, activityPollSec: 2, widgetPollSec: 1, msg: '已切换为「灵敏模式」(15s / 2s / 1s) ⚡' },
+        balanced: { quotaPollSec: 30, activityPollSec: 3, widgetPollSec: 2, msg: '已切换为「均衡模式」(30s / 3s / 2s) ✦' },
+        eco: { quotaPollSec: 90, activityPollSec: 8, widgetPollSec: 5, msg: '已切换为「省电模式」(90s / 8s / 5s) 🌿' },
+      };
+      const p = presets[btn.dataset.pollPreset];
+      if (!p) return;
+      await patchConfig({
+        quotaPollSec: p.quotaPollSec,
+        activityPollSec: p.activityPollSec,
+        widgetPollSec: p.widgetPollSec,
+      }, p.msg);
+    });
+
+    const TOGGLE_LABELS = {
+      showBubble: ['已开启表情变化弹出气泡 ✦', '已关闭悬浮窗气泡显示'],
+      use25DRig: ['已切换为 2.5D 动态骨骼模式 ✦', '已切换为静态贴纸模式'],
+      topmost: ['已开启悬浮窗始终置顶 📌', '已取消悬浮窗置顶'],
+      autoHideFullscreen: ['已开启全屏应用自动隐藏 📺', '已关闭全屏自动隐藏'],
+      onlyInAntigravity: ['已设为仅在反重力窗口内显示 🎯', '已切换为全局桌面悬浮'],
+      autoLaunchDesktop: ['已开启随反重力自动启动 🚀', '已关闭随反重力自动启动'],
+      notifyOnReset: ['已开启额度回血满档提醒 ✨', '已关闭额度回血提醒'],
+      soundEnabled: ['已开启星光轻提示音 🎵', '已静音提示音'],
+    };
+    document.querySelectorAll('#settingsModal .switch-btn[data-bool-key]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const key = btn.dataset.boolKey;
+        const nextVal = !btn.classList.contains('on');
+        const labels = TOGGLE_LABELS[key] || ['已开启 ✦', '已关闭'];
+        await patchConfig({ [key]: nextVal }, nextVal ? labels[0] : labels[1]);
+      });
+    });
+
+    document.getElementById('togWinStartup').addEventListener('click', async () => {
+      const cur = Boolean(currentState?.persistence?.launchOnStartup);
+      const data = await apiJson('/api/persistence/startup', { enabled: !cur });
+      await loadState(false);
+      showToast(data.ok
+        ? (data.enabled ? '已开启 Windows 登录开机自启 ✦' : '已取消 Windows 开机自启')
+        : (data.error || '设置开机自启失败'));
+    });
+
+    document.getElementById('btnResetPos').addEventListener('click', async () => {
+      await patchConfig({ resetPosition: true }, '已发送归位指令，桌面挂件回到右下角 ↘');
+    });
+
+    document.getElementById('btnResetDefaults').addEventListener('click', async () => {
+      localThemeLockUntil = 0;
+      try { localStorage.removeItem('gemini_chan_theme'); } catch {}
+      applyTheme('starry_blue');
+      await patchConfig({ resetDefaults: true }, '已恢复默认设置（羁绊好感度、收藏与人设已保留）✦');
+    });
+
+    // Tab Navigation
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Starry Theme Switcher
+    document.getElementById('themeGrid').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.theme-swatch');
+      if (!btn) return;
+      const tid = btn.dataset.themeId;
+      localThemeLockUntil = Date.now() + 2600;
+      try { localStorage.setItem('gemini_chan_theme', tid); } catch {}
+      applyTheme(tid);
+      const data = await patchConfig({ themeId: tid });
+      if (data && data.settings && data.settings.themeId === tid) {
+        showToast(`已切换皮肤「${btn.textContent.trim()}」并同步至桌面挂件 ✦`);
+      } else {
+        showToast(`网页已切换「${btn.textContent.trim()}」✦（重载插件后同步至桌面挂件）`);
+      }
+    });
+
+    // Quick Custom Say Bar
+    async function sendQuickSay() {
+      const inp = document.getElementById('quickSayInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      await interact('say', { text, durationMs: 11000 });
+      showToast('已同步到桌面挂件喊话 📣');
+    }
+    document.getElementById('btnQuickSay').addEventListener('click', sendQuickSay);
+    document.getElementById('quickSayInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendQuickSay();
+    });
+    document.getElementById('quickPhrases').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.quick-phrase');
+      if (!btn) return;
+      await interact('say', { text: btn.dataset.say, sticker: btn.dataset.sticker, durationMs: 11000 });
+    });
+
+    // Interactive Chart 24h / 7d Switch & Crosshair Hover
+    document.getElementById('chartRangeTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chart-range-btn');
+      if (!btn) return;
+      chartRange = btn.dataset.range === '7d' ? '7d' : '24h';
+      document.querySelectorAll('#chartRangeTabs .chart-range-btn').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      lastSparkKey = '';
+      const q = currentState?.quota || {};
+      renderSparkline(chartRange === '7d' ? (q.history7d || q.history || []) : (q.history || []), chartRange);
+    });
+    const sparkSvgEl = document.getElementById('sparkSvg');
+    const sparkTip = document.getElementById('sparkTooltip');
+    sparkSvgEl.addEventListener('mousemove', (e) => {
+      if (!lastSparkPoints.length) return;
+      const rect = sparkSvgEl.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      const idx = Math.round(relX * (lastSparkPoints.length - 1));
+      const pt = lastSparkPoints[idx];
+      if (!pt) return;
+      const ch = document.getElementById('sparkCrosshair');
+      const dot = document.getElementById('sparkHoverDot');
+      const tpDot = document.getElementById('sparkHoverTp');
+      if (ch) { ch.setAttribute('x1', pt.x.toFixed(1)); ch.setAttribute('x2', pt.x.toFixed(1)); ch.style.display = ''; }
+      if (dot) { dot.setAttribute('cx', pt.x.toFixed(1)); dot.setAttribute('cy', pt.y.toFixed(1)); dot.style.display = ''; }
+      if (tpDot) {
+        if (pt.ty !== null) { tpDot.setAttribute('cx', pt.x.toFixed(1)); tpDot.setAttribute('cy', pt.ty.toFixed(1)); tpDot.style.display = ''; }
+        else tpDot.style.display = 'none';
+      }
+      const d = new Date(pt.raw.ts);
+      const tLabel = chartRange === '7d'
+        ? `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`
+        : d.toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit' });
+      const tpStr = pt.raw.thirdParty != null ? ` · 3P ${pt.raw.thirdParty}%` : '';
+      sparkTip.textContent = `${tLabel} · Gemini ${pt.raw.gemini}%${tpStr}`;
+      sparkTip.style.left = relX > 0.58 ? '8px' : 'auto';
+      sparkTip.style.right = relX > 0.58 ? 'auto' : '8px';
+      sparkTip.classList.add('show');
+    });
+    sparkSvgEl.addEventListener('mouseleave', () => {
+      sparkTip.classList.remove('show');
+      ['sparkCrosshair', 'sparkHoverDot', 'sparkHoverTp'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+    });
+
+    // Pomodoro Focus Timer & Health Reminders
+    async function sendFocusAction(payload, msg) {
+      const data = await apiJson('/api/focus', payload);
+      if (data.ok) {
+        renderState(data);
+        if (msg) showToast(msg);
+      }
+    }
+    document.getElementById('focusPresetRow').addEventListener('click', (e) => {
+      const btn = e.target.closest('.preset-pill');
+      if (!btn) return;
+      document.getElementById('inpFocusMin').value = btn.dataset.fmin;
+      document.getElementById('inpBreakMin').value = btn.dataset.bmin;
+      document.querySelectorAll('#focusPresetRow .preset-pill').forEach((b) => b.classList.toggle('active', b === btn));
+      if (!currentState?.focus || currentState.focus.status === 'idle') {
+        document.getElementById('focusClock').textContent = `${String(btn.dataset.fmin).padStart(2, '0')}:00`;
+      }
+    });
+    document.getElementById('inpFocusMin').addEventListener('input', (e) => {
+      const v = Math.max(1, Math.min(120, Number(e.target.value || 25)));
+      if (!currentState?.focus || currentState.focus.status === 'idle') {
+        document.getElementById('focusClock').textContent = `${String(v).padStart(2, '0')}:00`;
+      }
+    });
+    document.getElementById('inpFocusGoal').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (!currentState?.focus || currentState.focus.status === 'idle')) {
+        document.getElementById('btnFocusPrimary').click();
+      }
+    });
+    document.getElementById('btnFocusPrimary').addEventListener('click', async () => {
+      const st = currentState?.focus?.status || 'idle';
+      if (st === 'focus' || st === 'break') {
+        await sendFocusAction({ action: 'pause' }, '番茄钟已暂停 ⏸');
+      } else if (st === 'paused') {
+        await sendFocusAction({ action: 'resume' }, '番茄钟已继续 ▶');
+      } else {
+        const focusMin = Number(document.getElementById('inpFocusMin').value || 25);
+        const breakMin = Number(document.getElementById('inpBreakMin').value || 5);
+        const label = document.getElementById('inpFocusGoal').value.trim();
+        await sendFocusAction({ action: 'start', focusMin, breakMin, label }, `🍅 ${focusMin} 分钟番茄专注开始！`);
+      }
+    });
+    document.getElementById('btnFocusSkip').addEventListener('click', () => sendFocusAction({ action: 'skip' }, '已切换至下一阶段 ⏭'));
+    document.getElementById('btnFocusStop').addEventListener('click', () => sendFocusAction({ action: 'stop' }, '已结束本轮番茄钟'));
+    document.getElementById('selWaterReminder').addEventListener('change', (e) => {
+      const v = Number(e.target.value || 0);
+      patchConfig({ waterReminderMin: v }, v > 0 ? `已开启每 ${v} 分钟喝水提醒 💧` : '已关闭喝水提醒');
+    });
+    document.getElementById('selStretchReminder').addEventListener('change', (e) => {
+      const v = Number(e.target.value || 0);
+      patchConfig({ stretchReminderMin: v }, v > 0 ? `已开启每 ${v} 分钟伸懒腰提醒 🧘` : '已关闭伸懒腰提醒');
+    });
+    document.getElementById('btnTestWater').addEventListener('click', () => {
+      playCrystalChime('water');
+      interact('say', { sticker: 'drink_water', badge: '喝水提醒', text: '吨吨吨喝水时间到！补充点水分，写起 Bug 都少了呢喵～', durationMs: 9000 });
+    });
+    document.getElementById('btnTestStretch').addEventListener('click', () => {
+      playCrystalChime('stretch');
+      interact('say', { sticker: 'stretch_yoga', badge: '起身伸懒腰', text: '站起来转转肩膀、伸个大懒腰再继续写代码喵！', durationMs: 9000 });
+    });
+
+    // Copy Today's Coding Report
+    document.getElementById('btnCopyReport').addEventListener('click', async () => {
+      const t = currentState?.telemetry || {};
+      const p = currentState?.persona || {};
+      const q = currentState?.quota || {};
+      const md = [
+        `## ✦ Gemini 娘今日编码战报 (${t.dayKey || ''})`,
+        `- ⏱ AI 协作时长：${t.codingMinutes || 0} 分钟`,
+        `- ✅ 完成任务：${t.tasksCompleted || 0} 次 ｜ 🏆 抓虫破障：${t.bugsFixed || 0} 次`,
+        `- 🍅 专注番茄：${t.pomodorosToday || 0} 个 (${t.focusMinutesToday || 0} 分钟)`,
+        `- ♥ 羁绊等级：Lv.${p.affection?.level || 1} ${p.affection?.title || ''}`,
+        `- ⚡ 当前剩余额度：5h ${q.gemini5h?.remainingPercent ?? '--'}% / 周 ${q.geminiWeekly?.remainingPercent ?? '--'}%`,
+      ].join('\n');
+      const copied = await copyTextSafe(md);
+      showToast(copied ? '今日编码战报已复制到剪贴板 📋' : '战报已生成（当前环境限制剪贴板访问）');
+    });
+
+    // Pin Current Expression & Custom Dialogue Workshop
+    document.getElementById('btnPinCurrent').addEventListener('click', async () => {
+      const curPin = currentState?.persona?.pinnedSticker;
+      if (curPin) {
+        await patchConfig({ pinnedSticker: null }, '已解除表情锁定，恢复自动表情切换 ✦');
+      } else {
+        const curSticker = currentState?.persona?.mood?.sticker || 'levitate';
+        await patchConfig({ pinnedSticker: curSticker }, `已锁定表情「${curSticker}」📌`);
+      }
+    });
+
+    async function addCustomLine() {
+      const text = document.getElementById('clText').value.trim();
+      if (!text) return showToast('请先输入自定义台词内容');
+      const category = document.getElementById('clCategory').value;
+      const sticker = document.getElementById('clSticker').value || 'starry_eyes';
+      const data = await apiJson('/api/custom-lines', { action: 'add', category, sticker, text });
+      if (data.ok) {
+        document.getElementById('clText').value = '';
+        if (currentState) currentState.customLines = data.customLines;
+        renderCustomLines(data.customLines);
+        showToast('已添加专属台词 ✍️');
+      }
+    }
+    document.getElementById('btnAddCustomLine').addEventListener('click', addCustomLine);
+    document.getElementById('clText').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addCustomLine();
+    });
+    document.getElementById('customLinesList').addEventListener('click', async (e) => {
+      const playBtn = e.target.closest('[data-cl-play]');
+      if (playBtn) {
+        const found = (currentState?.customLines || []).find((x) => x.id === playBtn.dataset.clPlay);
+        if (found) await interact('say', { text: found.text, sticker: found.sticker, badge: '专属台词' });
+        return;
+      }
+      const delBtn = e.target.closest('[data-cl-del]');
+      if (delBtn) {
+        const data = await apiJson('/api/custom-lines', { action: 'delete', id: delBtn.dataset.clDel });
+        if (data.ok) {
+          if (currentState) currentState.customLines = data.customLines;
+          renderCustomLines(data.customLines);
+          showToast('已删除自定义台词');
+        }
+      }
+    });
+    document.getElementById('btnExportLines').addEventListener('click', () => {
+      const lines = currentState?.customLines || [];
+      const blob = new Blob([JSON.stringify({ version: 1, customLines: lines }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gemini-chan-custom-lines.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(`已导出 ${lines.length} 条自定义台词 📤`);
+    });
+    document.getElementById('btnImportLines').addEventListener('click', () => document.getElementById('fileImportLines').click());
+    document.getElementById('fileImportLines').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const lines = Array.isArray(parsed) ? parsed : parsed?.customLines;
+        if (!Array.isArray(lines)) throw new Error('格式无效');
+        const data = await apiJson('/api/custom-lines', { action: 'import', lines });
+        if (data.ok) {
+          if (currentState) currentState.customLines = data.customLines;
+          renderCustomLines(data.customLines);
+          showToast(`已导入台词包（当前共 ${data.customLines.length} 条）✦`);
+        }
+      } catch {
+        showToast('台词包 JSON 解析失败');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    // Diagnostics & Full Backup Export / Import
+    document.getElementById('btnRunDiag').addEventListener('click', async () => {
+      await loadDiagnostics();
+      showToast('诊断信息已刷新 🩺');
+    });
+    document.getElementById('btnCopyDiag').addEventListener('click', async () => {
+      if (!lastDiagData) await loadDiagnostics();
+      const copied = await copyTextSafe(JSON.stringify(lastDiagData || {}, null, 2));
+      showToast(copied ? '连接诊断 JSON 已复制 📋' : '已准备好诊断数据');
+    });
+    document.getElementById('btnExportBackup').addEventListener('click', async () => {
+      const data = await apiJson('/api/backup/export', {});
+      if (!data.ok) {
+        if (!data.staleBackend) showToast('导出备份失败：' + (data.error || ''));
+        return;
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `gemini-chan-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('已导出全量配置与羁绊存档 📤');
+    });
+    document.getElementById('btnImportBackup').addEventListener('click', () => document.getElementById('fileImportBackup').click());
+    document.getElementById('fileImportBackup').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const data = await apiJson('/api/backup/import', parsed);
+        if (!data.ok) {
+          if (!data.staleBackend) showToast('备份恢复失败：' + (data.error || '导入失败'));
+          return;
+        }
+        renderState(data);
+        showToast('全量存档恢复成功，羁绊与设置已还原 ✦');
+      } catch (err) {
+        showToast('备份恢复失败：' + (err?.message || '文件格式错误'));
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnOnlyInAgy').addEventListener('click', async () => {
+      const cur = currentState?.persistence?.onlyInAntigravity !== false;
+      await patchConfig({ onlyInAntigravity: !cur }, !cur ? '已设为仅在反重力窗口内显示' : '已切换为全局桌面悬浮');
+    });
+
+    document.getElementById('btnAutoLaunch').addEventListener('click', async () => {
+      const cur = currentState?.persistence?.autoLaunchDesktop !== false;
+      await patchConfig({ autoLaunchDesktop: !cur }, !cur ? '已开启随反重力自动启动' : '已关闭随反重力自动启动');
+    });
+
+    document.getElementById('btnWinStartup').addEventListener('click', async () => {
+      const cur = Boolean(currentState?.persistence?.launchOnStartup);
+      const data = await apiJson('/api/persistence/startup', { enabled: !cur });
+      await loadState(false);
+      showToast(data.ok
+        ? (data.enabled ? '已开启 Windows 登录开机自启 ✦' : '已取消 Windows 开机自启')
+        : (data.error || '设置开机自启失败'));
+    });
+
+    document.getElementById('personaGrid').addEventListener('click', async (e) => {
+      const card = e.target.closest('.persona-card');
+      if (!card) return;
+      const data = await patchConfig({ personaId: card.dataset.persona });
+      if (data) {
+        spawnParticles(['✦', '♥', '✨']);
+        showToast(`已切换为「${data.persona?.personaName || ''}」`);
+      }
+    });
+
+    document.getElementById('simRow').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.sim-chip');
+      if (!btn) return;
+      const enabled = btn.dataset.live !== '1';
+      const data = await apiJson('/api/demo', { enabled, preset: btn.dataset.preset || 'abundant' });
+      if (data.ok) {
+        renderState(data);
+        showToast(enabled ? `演示模式：${btn.textContent.trim()}` : '已切回实时反重力额度模式');
+      }
+    });
+
+    document.querySelectorAll('.gallery-controls .sim-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTag = btn.dataset.tag;
+        document.querySelectorAll('.gallery-controls .sim-chip').forEach((b) => b.classList.toggle('active', b === btn));
+        renderGallery();
+      });
+    });
+    document.getElementById('stickerSearch').addEventListener('input', renderGallery);
+    document.getElementById('stickerGrid').addEventListener('click', async (e) => {
+      const favBtn = e.target.closest('.tile-fav-btn');
+      if (favBtn) {
+        e.stopPropagation();
+        await patchConfig({ toggleFavoriteSticker: favBtn.dataset.favId });
+        return;
+      }
+      const tile = e.target.closest('.sticker-tile');
+      if (!tile) return;
+      interact('sticker', { sticker: tile.dataset.id });
+    });
+
+    function updateCloudBubblePath() {
+      const wrap = document.getElementById('speechCloudWrap');
+      const svg = document.getElementById('cloudSvg');
+      const pathEl = document.getElementById('cloudPath');
+      if (!wrap || !svg || !pathEl) return;
+      const w = Math.max(160, Math.round(wrap.clientWidth));
+      const h = Math.max(94, Math.round(wrap.clientHeight));
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+      // Exact analytical outer-union of asymmetric overlapping circles (matching WPF cloud silhouette)
+      const rBase = Math.max(26, Math.min(h * 0.34, w * 0.145));
+      const sideR = rBase * 0.90;
+      const leftCx = sideR + 5, rightCx = w - sideR - 5;
+      const spanX = Math.max(40, rightCx - leftCx);
+      const nTop = Math.max(3, Math.min(5, Math.round(spanX / (rBase * 1.66))));
+      const nBot = nTop;
+      const scales = nTop === 3 ? [0.96, 1.12, 0.98]
+        : nTop === 4 ? [0.93, 1.10, 1.02, 0.94]
+        : [0.92, 1.08, 0.98, 1.05, 0.92];
+
+      const circles = [];
+      const topStart = leftCx + rBase * 0.72, topEnd = rightCx - rBase * 0.72;
+      for (let i = 0; i < nTop; i++) {
+        const t = nTop === 1 ? 0.5 : i / (nTop - 1);
+        const r = rBase * scales[i];
+        const arch = Math.sin(Math.PI * t) * 4.0;
+        const x = topStart + (topEnd - topStart) * t + (nTop === 3 && i === 1 ? -4 : 0);
+        circles.push({ x, y: r + 4.5 - arch * 0.5, r });
+      }
+      if (h > rBase * 4.1) {
+        circles.push({ x: rightCx - 1.5, y: h * 0.42, r: sideR * 0.96 });
+        circles.push({ x: rightCx, y: h * 0.66, r: sideR * 0.94 });
+      } else {
+        circles.push({ x: rightCx, y: h * 0.54, r: sideR });
+      }
+      const botStart = rightCx - rBase * 0.82, botEnd = leftCx + rBase * 0.82;
+      for (let i = 0; i < nBot; i++) {
+        const t = nBot === 1 ? 0.5 : i / (nBot - 1);
+        const r = rBase * (0.98 + 0.08 * Math.sin(Math.PI * t));
+        circles.push({ x: botStart + (botEnd - botStart) * t, y: h - r - 6.0 + Math.sin(Math.PI * t) * 1.5, r });
+      }
+      if (h > rBase * 4.1) {
+        circles.push({ x: leftCx, y: h * 0.66, r: sideR * 0.94 });
+        circles.push({ x: leftCx + 1.5, y: h * 0.42, r: sideR * 0.96 });
+      } else {
+        circles.push({ x: leftCx, y: h * 0.54, r: sideR });
+      }
+
+      const n = circles.length;
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 0; i < n; i++) {
+          const a = circles[i], b = circles[(i + 1) % n];
+          const d = Math.hypot(b.x - a.x, b.y - a.y);
+          const minSum = d * 1.12;
+          if (a.r + b.r < minSum) {
+            const add = (minSum - (a.r + b.r)) * 0.54;
+            a.r += add; b.r += add;
+          }
+        }
+      }
+
+      // Clamp vertical span strictly inside [2, h - 2] so cloud puffs never overlap adjacent UI rows
+      let minY = Infinity, maxY = -Infinity;
+      for (const c of circles) {
+        if (c.y - c.r < minY) minY = c.y - c.r;
+        if (c.y + c.r > maxY) maxY = c.y + c.r;
+      }
+      const spanY = Math.max(1, maxY - minY);
+      const availY = Math.max(40, h - 4);
+      if (spanY > availY) {
+        const s = availY / spanY;
+        const midY = (minY + maxY) * 0.5;
+        for (const c of circles) {
+          c.y = h * 0.5 + (c.y - midY) * s;
+          c.r *= s;
+        }
+      } else if (minY < 2) {
+        const dy = 2 - minY;
+        for (const c of circles) c.y += dy;
+      } else if (maxY > h - 2) {
+        const dy = (h - 2) - maxY;
+        for (const c of circles) c.y += dy;
+      }
+
+      // Compute outward circle-circle intersection cusps along the clockwise ring
+      const joins = [];
+      for (let i = 0; i < n; i++) {
+        const a = circles[i], b = circles[(i + 1) % n];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.max(0.001, Math.hypot(dx, dy));
+        const distA = (a.r * a.r - b.r * b.r + d * d) / (2 * d);
+        const hSq = Math.max(0, a.r * a.r - distA * distA);
+        const hh = Math.sqrt(hSq);
+        const mx = a.x + (distA * dx) / d, my = a.y + (distA * dy) / d;
+        // Outward normal for a clockwise ring in screen coordinates (Y down): (dy/d, -dx/d)
+        joins.push({ x: mx + (hh * dy) / d, y: my - (hh * dx) / d });
+      }
+
+      let dPath = `M ${joins[n - 1].x.toFixed(2)} ${joins[n - 1].y.toFixed(2)}`;
+      for (let i = 0; i < n; i++) {
+        const c = circles[i], p1 = joins[(i - 1 + n) % n], p2 = joins[i];
+        const a1 = Math.atan2(p1.y - c.y, p1.x - c.x);
+        const a2 = Math.atan2(p2.y - c.y, p2.x - c.x);
+        let sweep = a2 - a1;
+        while (sweep < 0) sweep += Math.PI * 2;
+        while (sweep >= Math.PI * 2) sweep -= Math.PI * 2;
+        const largeArc = sweep > Math.PI ? 1 : 0;
+        dPath += ` A ${c.r.toFixed(2)} ${c.r.toFixed(2)} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+      }
+      const closedPath = dPath + ' Z';
+      pathEl.setAttribute('d', closedPath);
+      const clipPathEl = document.getElementById('cloudClipPath');
+      if (clipPathEl) clipPathEl.setAttribute('d', closedPath);
+    }
+
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(updateCloudBubblePath).observe(document.getElementById('speechCloudWrap'));
+    }
+    window.addEventListener('resize', updateCloudBubblePath);
+    requestAnimationFrame(updateCloudBubblePath);
+
+    // Boot & live polling
+    (async () => {
+      try {
+        rig = await window.GeminiRig25D.create(rigHost, apiFetch);
+        syncRig();
+        rigButton.disabled = false;
+      } catch (error) { fallbackToSticker(error); }
+    })();
+    // Apply cached theme immediately on first paint before state arrives
+    try {
+      const cachedTheme = localStorage.getItem('gemini_chan_theme');
+      if (cachedTheme) applyTheme(cachedTheme);
+    } catch {}
+    loadStickers();
+    loadState(true);
+    scheduleSidecarPoll(2);
+    // Smooth 1s local tick for Pomodoro clock & running task elapsed counter
+    setInterval(() => {
+      if (document.hidden || !currentState) return;
+      const st = currentState.focus?.status;
+      if (st === 'focus' || st === 'break') renderFocus(currentState.focus);
+      if (currentState.telemetry?.activeTask?.runningCount > 0 && currentState.telemetry.activeTask.startedAt > 0) {
+        document.getElementById('activeTaskTimer').textContent =
+          formatClockMMSS(Date.now() - currentState.telemetry.activeTask.startedAt);
+      }
+    }, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) loadState(false); });
+  </script>
+</body>
+</html>

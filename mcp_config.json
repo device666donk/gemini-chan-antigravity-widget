@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gemini_chan_widget": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/scripts/mcp-server.mjs"]
+    }
+  }
+}

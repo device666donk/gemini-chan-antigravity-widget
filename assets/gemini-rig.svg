@@ -1,0 +1,1600 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- Shared 320-unit artwork. Each data-slot expands a symbol from defs. data-rim
+     draws the same contour behind the entire rig, never between moving parts. -->
+<defs>
+  <linearGradient id="hair" x2=".06" y2="1">
+    <stop offset="0" stop-color="#736AD5"/><stop offset=".46" stop-color="#988CF7"/><stop offset=".73" stop-color="#C49BFA"/><stop offset="1" stop-color="#FFB7F6"/>
+  </linearGradient>
+  <linearGradient id="locks" x2=".06" y2="1">
+    <stop offset="0" stop-color="#8175E4"/><stop offset=".44" stop-color="#9C93F8"/><stop offset=".73" stop-color="#C19BFA"/><stop offset="1" stop-color="#FFB4F1"/>
+  </linearGradient>
+  <linearGradient id="fringeSilk" x2=".02" y2="1">
+    <stop offset="0" stop-color="#9892FC"/><stop offset=".53" stop-color="#A79BFF"/><stop offset=".71" stop-color="#B199FC"/><stop offset=".85" stop-color="#CA9CF9"/><stop offset="1" stop-color="#E4A6F7"/>
+  </linearGradient>
+  <linearGradient id="crown" x2=".25" y2="1">
+    <stop offset="0" stop-color="#9188F3"/><stop offset=".52" stop-color="#A29EFD"/><stop offset="1" stop-color="#AC96F7"/>
+  </linearGradient>
+  <linearGradient id="curlShade" x2="0" y2="1">
+    <stop offset="0" stop-color="#5C51B3"/><stop offset=".6" stop-color="#8E6AD5"/><stop offset="1" stop-color="#E383DC"/>
+  </linearGradient>
+  <linearGradient id="faceLight" x2="0" y2="1">
+    <stop offset=".08" stop-color="#FDE3E2"/><stop offset=".48" stop-color="#FFF8F5"/><stop offset="1" stop-color="#FFEEEA"/>
+  </linearGradient>
+  <linearGradient id="edgeLight" x2="0" y2="1">
+    <stop offset="0" stop-color="#F0EAFF"/><stop offset="1" stop-color="#D4C8FF"/>
+  </linearGradient>
+  <linearGradient id="silk" x2=".25" y2="1">
+    <stop offset="0" stop-color="#534A9F"/><stop offset=".48" stop-color="#473E8F"/><stop offset="1" stop-color="#332D6A"/>
+  </linearGradient>
+  <linearGradient id="ribbonViolet" x2=".16" y2="1">
+    <stop offset="0" stop-color="#CE9FF5"/><stop offset="1" stop-color="#9369DC"/>
+  </linearGradient>
+  <linearGradient id="binding" x2=".2" y2="1">
+    <stop offset="0" stop-color="#FFF0B1"/><stop offset=".54" stop-color="#FFC48F"/><stop offset="1" stop-color="#EB9F93"/>
+  </linearGradient>
+  <linearGradient id="gold" x2=".28" y2="1">
+    <stop offset="0" stop-color="#FFF8D2"/><stop offset=".48" stop-color="#FBD674"/><stop offset="1" stop-color="#E8A63C"/>
+  </linearGradient>
+  <linearGradient id="prismTopL" x2=".2" y2="1">
+    <stop offset="0" stop-color="#FFF5B1"/><stop offset="1" stop-color="#FFFDF6"/>
+  </linearGradient>
+  <linearGradient id="prismTopR" x2=".9" y2=".22">
+    <stop offset="0" stop-color="#E594F3"/><stop offset="1" stop-color="#FAE3FF"/>
+  </linearGradient>
+  <linearGradient id="prismBotL" x2=".2" y2="1">
+    <stop offset="0" stop-color="#9393EF"/><stop offset="1" stop-color="#A2EDFF"/>
+  </linearGradient>
+  <linearGradient id="prismBotR" x2=".15" y2="1">
+    <stop offset="0" stop-color="#A56BEC"/><stop offset="1" stop-color="#F199E7"/>
+  </linearGradient>
+  <linearGradient id="petticoat" x2=".12" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#F6F2FF"/><stop offset="1" stop-color="#E2D9FA"/>
+  </linearGradient>
+  <linearGradient id="collarSilk" x2=".15" y2="1">
+    <stop offset="0" stop-color="#6052AD"/><stop offset=".52" stop-color="#4E4098"/><stop offset="1" stop-color="#3D317E"/>
+  </linearGradient>
+  <linearGradient id="pink" x2=".3" y2="1">
+    <stop offset="0" stop-color="#FFC0D8"/><stop offset="1" stop-color="#FF6EA2"/>
+  </linearGradient>
+  <linearGradient id="violet" x2="0" y2="1">
+    <stop offset="0" stop-color="#E4D4FF"/><stop offset="1" stop-color="#926ED8"/>
+  </linearGradient>
+  <linearGradient id="skin" x2=".2" y2="1">
+    <stop offset="0" stop-color="#FFF9F6"/><stop offset="1" stop-color="#FFE6DE"/>
+  </linearGradient>
+  <linearGradient id="roseEye" x2="0" y2="1">
+    <stop offset="0" stop-color="#6B144F"/><stop offset=".26" stop-color="#C82F82"/><stop offset=".58" stop-color="#FA67B8"/><stop offset=".85" stop-color="#FFB6E2"/><stop offset="1" stop-color="#FFE5F5"/>
+  </linearGradient>
+  <linearGradient id="honeyEye" x2="0" y2="1">
+    <stop offset="0" stop-color="#7B350C"/><stop offset=".26" stop-color="#D47914"/><stop offset=".58" stop-color="#FBB632"/><stop offset=".85" stop-color="#FFE27D"/><stop offset="1" stop-color="#FFF7CA"/>
+  </linearGradient>
+  <linearGradient id="earPink" x2=".25" y2="1">
+    <stop offset="0" stop-color="#FFD4E3"/><stop offset=".55" stop-color="#FFB1CC"/><stop offset="1" stop-color="#F289B3"/>
+  </linearGradient>
+  <linearGradient id="metal" x2=".3" y2="1">
+    <stop offset="0" stop-color="#FAF8FF"/><stop offset=".45" stop-color="#D5CBE8"/><stop offset="1" stop-color="#9A8EBA"/>
+  </linearGradient>
+  <linearGradient id="techBody" x2=".15" y2="1">
+    <stop offset="0" stop-color="#7668B8"/><stop offset=".5" stop-color="#564892"/><stop offset="1" stop-color="#392D6B"/>
+  </linearGradient>
+  <linearGradient id="screenDark" x2=".2" y2="1">
+    <stop offset="0" stop-color="#221949"/><stop offset=".55" stop-color="#34266A"/><stop offset="1" stop-color="#1A133B"/>
+  </linearGradient>
+  <linearGradient id="bobaCup" x2=".18" y2="1">
+    <stop offset="0" stop-color="#F4EAFF"/><stop offset=".35" stop-color="#DEC8FF"/><stop offset=".78" stop-color="#BA96F3"/><stop offset="1" stop-color="#956DD9"/>
+  </linearGradient>
+  <linearGradient id="coffeeGrad" x2=".2" y2="1">
+    <stop offset="0" stop-color="#C88255"/><stop offset=".6" stop-color="#9B5B38"/><stop offset="1" stop-color="#763F24"/>
+  </linearGradient>
+  <linearGradient id="ceramic" x2=".8" y2=".15">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFF5EE"/><stop offset="1" stop-color="#F0DFD8"/>
+  </linearGradient>
+  <linearGradient id="cookieGrad" x2=".25" y2="1">
+    <stop offset="0" stop-color="#FDE0A6"/><stop offset=".5" stop-color="#F3B76B"/><stop offset="1" stop-color="#D68C45"/>
+  </linearGradient>
+  <linearGradient id="emerald" x2=".15" y2="1">
+    <stop offset="0" stop-color="#C8FF7D"/><stop offset=".48" stop-color="#6FE04A"/><stop offset="1" stop-color="#39A536"/>
+  </linearGradient>
+  <linearGradient id="crimson" x2=".15" y2="1">
+    <stop offset="0" stop-color="#FF9797"/><stop offset=".5" stop-color="#FA525E"/><stop offset="1" stop-color="#C92843"/>
+  </linearGradient>
+  <linearGradient id="glassTint" x2=".2" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset=".5" stop-color="#DDF4FF" stop-opacity=".42"/><stop offset="1" stop-color="#B9E2FF" stop-opacity=".62"/>
+  </linearGradient>
+  <linearGradient id="kraft" x2=".2" y2="1">
+    <stop offset="0" stop-color="#F4D39D"/><stop offset=".55" stop-color="#DEB070"/><stop offset="1" stop-color="#C08C4E"/>
+  </linearGradient>
+  <linearGradient id="skyGlass" x2=".2" y2="1">
+    <stop offset="0" stop-color="#B8F3FF"/><stop offset=".55" stop-color="#66D4F8"/><stop offset="1" stop-color="#4A9AE2"/>
+  </linearGradient>
+  <linearGradient id="gemSpectrum" x2="1" y2="0">
+    <stop offset="0" stop-color="#60A5FA"/><stop offset=".52" stop-color="#C084FC"/><stop offset="1" stop-color="#F472B6"/>
+  </linearGradient>
+  <radialGradient id="flush">
+    <stop offset="0" stop-color="#FF788B" stop-opacity=".78"/><stop offset="1" stop-color="#FF97A4" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="halo">
+    <stop offset="0" stop-color="#FFF1FD" stop-opacity=".86"/><stop offset="1" stop-color="#AE89FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="bunShade">
+    <stop offset="0" stop-color="#C6BAFF"/><stop offset=".62" stop-color="#9689FB"/><stop offset="1" stop-color="#6F60D6"/>
+  </radialGradient>
+
+  <!-- A shared four-facet stone for the hairpin, collar and belt. -->
+  <g id="prism">
+    <path d="M0 0 L0 -19 L-6 -6 L-19 0Z" fill="url(#prismTopL)"/>
+    <path d="M0 0 L0 -18.8 L6 -6 L19 0Z" fill="url(#prismTopR)"/>
+    <path d="M0 0 L-19 0 L-6 6 L0 19Z" fill="url(#prismBotL)"/>
+    <path d="M0 0 L19 0 L6 6 L0 19Z" fill="url(#prismBotR)"/>
+    <path d="M0 0 L-6 -6 L-17 0Z M0 0 L6 -6 L17 0Z" fill="#FFFFFF" opacity=".96"/>
+    <path d="M0 0 L-6 6 L0 17Z" fill="#AAF4FC" opacity=".84"/>
+    <path d="M0 0 L6 6 L0 17Z" fill="#BD84F3" opacity=".62"/>
+    <path d="M0 -15 L-2.4 -4.5 L0 0 L2.4 -4.5Z M-15 0 L-4.5 -2.2 L0 0 L-4.5 2.2Z" fill="#FFFFFF" opacity=".72"/>
+    <path d="M-1.2 -4.8 L0 -.8 L4.8 .5 L.8 1 L-.7 4.8 L-1 1 L-4.6 0 L-1.4 -.8Z" fill="#FFFEFF" opacity=".98"/>
+  </g>
+  <g id="geminiStar">
+    <path d="M-1.3 -21 Q0 -24.5 1.4 -21 L8 -8 L21.3 -1.3 Q24.4 0 21.3 1.4 L8 8 L1.3 21.4 Q0 24.6 -1.35 21.4 L-8 8 L-21.3 1.3 Q-24.5 0 -21.3 -1.35 L-8 -8Z" fill="url(#binding)" stroke="#372048" stroke-width="2.2"/>
+    <use href="#prism"/>
+    <circle cx="-6" cy="-6" r="1.3" fill="#FFFFFF" opacity=".92"/>
+    <circle cx="6.2" cy="5.8" r="1" fill="#FFF7D6" opacity=".85"/>
+  </g>
+  <g id="geminiStarSoft">
+    <path d="M0 -23 L8 -8 L22 0 L8 8 L0 23 L-8 8 L-22 0 L-8 -8Z" fill="#FFF3D1" stroke="#D89081" stroke-width="2.8"/>
+    <g opacity=".76"><use href="#prism"/></g>
+  </g>
+  <g id="spark">
+    <path data-rim="10" d="M0 -11 Q1.4 -2.2 10 0 Q1.4 1.8 0 11 Q-1.4 1.8 -10 0 Q-1.4 -2.2 0 -11Z" stroke="#FFA63B" stroke-width="2" fill="url(#gold)"/>
+  </g>
+  <g id="tress">
+    <!-- Loose outside loops leave a little air between the falling waves. -->
+    <path data-rim="12" d="M88 129 C66 155 48 166 64 186 C42 172 56 149 76 138 C69 147 54 146 50 133 C64 140 74 118 88 129Z" fill="url(#locks)" stroke="#392556" stroke-width="2.8"/>
+    <path data-rim="12" d="M80 173 C71 190 38 173 43 199 C46 213 67 210 80 205 C57 221 31 208 33 189 C35 170 64 185 73 164Z" fill="url(#locks)" stroke="#36244F" stroke-width="2.8"/>
+    <path data-rim="14" d="M92 118 C80 134 93 157 65 172 C42 185 54 204 72 202 C55 211 27 206 27 229 C27 240 32 247 42 251 C37 242 37 229 54 225 C43 236 40 254 55 265 C68 275 84 270 87 264 C94 278 119 277 136 256 L156 236 L149 135Z" fill="url(#hair)" stroke="#36244F" stroke-width="3.1"/>
+    <path d="M83 156 C78 173 48 181 62 195 Q52 183 70 173Z M72 202 C95 195 98 165 98 148 C110 204 67 199 51 228 C55 220 63 212 79 205 Q52 207 55 192 Q58 202 72 202Z" fill="#7666CC" opacity=".77"/>
+    <path d="M99 146 C120 185 74 206 70 236 C67 252 79 265 90 264 C78 239 120 227 130 188 L125 142Z" fill="url(#curlShade)" opacity=".54"/>
+    <path d="M38 247 C18 215 52 219 75 205 C62 216 31 218 38 247Z M57 263 C36 243 65 214 83 209 C59 226 56 241 66 260 Q74 271 84 264 Q69 274 57 263Z" fill="#FFC2F9" opacity=".92"/>
+    <path d="M56 223 C69 211 98 205 98 173 M87 264 C67 244 105 224 111 197" stroke="#5D499F" stroke-width="1.8" opacity=".86"/>
+    <path d="M89 243 C83 257 94 267 102 265 Q96 256 108 240 C96 244 96 258 89 243Z" fill="#FFC1F6" opacity=".7"/>
+    <path d="M69 202 Q82 198 86 189 Q86 201 73 207 Q53 211 51 212Z" fill="#F0B6FF" opacity=".5"/>
+  </g>
+  <g id="bun">
+    <path data-rim="14" d="M82 98 C68 92 52 102 52 120 C51 141 72 152 92 142 C106 134 104 112 93 103 Q88 98 82 98Z" fill="url(#bunShade)" stroke="#38214E" stroke-width="3.2"/>
+    <path d="M55 129 C64 144 91 135 95 116 Q103 139 80 144 Q61 148 55 129Z" fill="#685BC3"/>
+    <path d="M96 116 C90 101 69 100 60 114 C49 132 77 145 88 130 C98 117 80 107 73 117 Q69 124 79 126" fill="#A39AF8" stroke="#59469E" stroke-width="1.7"/>
+    <path d="M83 113 Q70 116 80 126 Q68 125 73 117 Q76 112 83 113Z" fill="#7566D5"/>
+    <path d="M57 115 C60 102 74 99 84 104 Q74 103 65 112 Q61 117 57 115Z" fill="#ECE6FF" opacity=".88"/>
+    <path d="M62 127 Q70 137 83 132 Q74 139 62 127Z" fill="#F7C2FA" opacity=".62"/>
+    <ellipse cx="67" cy="116" rx="4.2" ry="3.2" transform="rotate(-24 67 116)" fill="#F3EEFF" opacity=".85"/>
+    <circle cx="74" cy="111" r="1.6" fill="#FFFFFF" opacity=".85"/>
+    <!-- Delicate starry gold hairband wrapping the bun base -->
+    <path d="M86 101 C96 109 98 127 91 141" stroke="#38214E" stroke-width="4.2"/>
+    <path d="M86 101 C96 109 98 127 91 141" stroke="url(#binding)" stroke-width="2.1"/>
+  </g>
+  <g id="ear">
+    <path data-rim="14" d="M86 109 C70 90 66 57 74 44 Q76 39 83 41 C100 45 135 61 145 75 L113 120Z" fill="url(#crown)" stroke="#352048" stroke-width="3.3"/>
+    <path d="M77 44 Q99 48 135 69 Q109 57 82 47Z" fill="#D5CEFF" opacity=".65"/>
+    <path d="M83 46 C74 46 67 73 84 100 Q89 109 100 114 L115 88 C103 72 94 57 83 46Z" fill="url(#earPink)"/>
+    <path d="M82 46 Q103 68 117 88" stroke="#65458F" stroke-width="1.7"/>
+    <path d="M82 47 C70 72 87 96 97 105 L90 110 Q71 88 74 61 Q75 51 82 47Z" fill="#EE7EAA" opacity=".52"/>
+    <path d="M86 56 Q95 68 103 79" stroke="#FFEBF3" stroke-width="1.8" opacity=".7"/>
+    <path d="M94 107 Q91 103 93 99 L86 98 Q85 94 88 90 L83 85 Q85 81 91 80 L90 73 Q94 72 101 75 L114 88 L104 108Z" fill="#FFFBF9" stroke="#DD8FB1" stroke-width="1.35"/>
+    <path d="M95 81 Q101 86 105 94 Q97 91 92 84Z" fill="#FFE6F0" opacity=".72"/>
+  </g>
+  <!-- Original cheek opening. Its lower edge joins the longer curls behind the arms. -->
+  <g id="temple">
+    <path data-rim="13" fill="url(#locks)" stroke="#36244F" stroke-width="2.8" d="M126 81 C101 92 82 123 87 148 Q89 164 102 168 C105 177 119 181 115 194 Q132 185 121 168 C106 147 112 113 139 95Z"/>
+    <path fill="#6D5DCE" opacity=".44" d="M105 138 C98 164 115 176 117 191 C127 184 125 177 114 162Z"/>
+    <path fill="url(#locks)" stroke="#4A3576" stroke-width="1.9" d="M124 96 C108 118 105 140 107 152 C109 161 116 166 121 166 C108 171 99 162 96 152 C92 141 96 127 104 115"/>
+    <path fill="#F7B7F6" opacity=".82" d="M106 172 C107 177 118 180 117 191 Q128 182 120 171 Q114 168 106 172Z"/>
+    <path fill="#F5B8F6" opacity=".68" d="M98 148 C100 160 110 164 117 164 C110 158 107 148 107 139Z"/>
+  </g>
+  <!-- Face-framing curls have separate roots so their tips can lag behind a turn. -->
+  <g id="ringlet">
+    <path data-rim="12" d="M94 151 C94 174 123 185 127 207 C132 229 120 241 107 239 C118 234 120 220 112 210 C98 193 83 180 86 155Z" fill="url(#locks)" stroke="#392452" stroke-width="2.8"/>
+    <path d="M89 167 C92 185 115 202 117 216 C116 204 103 185 89 167Z" fill="#6858BD" opacity=".62"/>
+    <path d="M122 204 Q132 228 112 238 Q130 226 122 204Z" fill="#FFD1F7" opacity=".76"/>
+  </g>
+  <g id="loopLock">
+    <path data-rim="12" d="M228 151 C232 183 191 192 192 214 C193 233 218 224 222 236 C222 242 217 250 203 246 C211 257 233 256 236 239 C240 219 221 211 206 215 C201 201 241 193 238 152Z" fill="url(#locks)" stroke="#382250" stroke-width="2.8"/>
+    <path d="M233 167 C229 191 193 200 209 221 Q205 205 226 191 Q237 180 236 165Z" fill="#7062CA" opacity=".56"/>
+    <path d="M206 215 C220 218 230 230 221 242 C224 228 216 228 207 226 Q207 222 206 215Z" fill="#B47ADB"/>
+    <path d="M214 217 C228 218 239 236 224 248 C243 238 232 213 214 217Z" fill="#FFB6F4" opacity=".86"/>
+  </g>
+  <g id="cheek">
+    <ellipse cx="123" cy="168" rx="19.5" ry="10.5" fill="url(#flush)"/>
+    <path d="M118.5 166.2 l-3.2 4.6 M124 166.2 l-3.2 4.6 M129.5 166.2 l-3.2 4.6" stroke="#FA7B8B" stroke-width="1.2" opacity=".82"/>
+    <ellipse cx="115" cy="166.5" rx="2.6" ry="1.4" transform="rotate(-14 115 166.5)" fill="#FFFFFF" opacity=".72"/>
+  </g>
+  <clipPath id="eyeCut"><path d="M-16.5 -4 Q-3 -22 14 -6 C20 10 11 15.5 0 15.5 Q-14.5 15.5 -16.5 -4Z"/></clipPath>
+  <clipPath id="halfCut"><path d="M-16 -4.5 H15 C15 19 -16 19 -16 -4.5Z"/></clipPath>
+  <g id="rose">
+    <ellipse cx="0.5" cy="1" rx="11.3" ry="13.3" fill="url(#roseEye)" stroke="#8F2863" stroke-width="1.45"/>
+    <path d="M-10.5 -2.5 Q0.5 -14.5 11.2 -2.5 Q11.2 -12.5 0.5 -13.2 Q-10.5 -12.5 -10.5 -2.5Z" fill="#5A1044" opacity=".56"/>
+    <ellipse cx="0.5" cy="0.2" rx="4.8" ry="6.1" fill="#6D164E" opacity=".82"/>
+    <ellipse cx="0.5" cy="0.5" rx="2.5" ry="3.2" fill="#4B0B36" opacity=".72"/>
+    <ellipse cx="0.5" cy="8.4" rx="7.6" ry="4.5" fill="#FFBCE5" opacity=".92"/>
+    <path d="M-7.8 6.2 Q0.5 14.2 8.4 7.2" stroke="#FFF0FA" stroke-width="1.65"/>
+    <path d="M-6 2.5 Q0.5 6.8 7 2.5" stroke="#FF9CD6" stroke-width="1.15" opacity=".75"/>
+    <circle cx="5.2" cy="-4.8" r="1.35" fill="#FFD6EE" opacity=".78"/>
+  </g>
+  <g id="honey">
+    <ellipse cx="0.5" cy="1" rx="11.3" ry="13.3" fill="url(#honeyEye)" stroke="#9A4E18" stroke-width="1.45"/>
+    <path d="M-10.5 -2.5 Q0.5 -14.5 11.2 -2.5 Q11.2 -12.5 0.5 -13.2 Q-10.5 -12.5 -10.5 -2.5Z" fill="#6B2B08" opacity=".52"/>
+    <ellipse cx="0.5" cy="0.2" rx="4.8" ry="6.1" fill="#823912" opacity=".78"/>
+    <ellipse cx="0.5" cy="0.5" rx="2.5" ry="3.2" fill="#5A2306" opacity=".68"/>
+    <ellipse cx="0.5" cy="8.4" rx="7.6" ry="4.5" fill="#FFE68E" opacity=".94"/>
+    <path d="M-7.8 6.2 Q0.5 14.2 8.4 7.2" stroke="#FFFBE0" stroke-width="1.65"/>
+    <path d="M-6 2.5 Q0.5 6.8 7 2.5" stroke="#FFD66E" stroke-width="1.15" opacity=".75"/>
+    <circle cx="5.2" cy="-4.8" r="1.35" fill="#FFF3C2" opacity=".82"/>
+  </g>
+  <g id="shine">
+    <ellipse cx="-4.3" cy="-5.3" rx="4.3" ry="3.7" transform="rotate(-14 -4.3 -5.3)" fill="#FFFFFF"/>
+    <circle cx="5.9" cy="3.1" r="2.3" fill="#FFFFFF" opacity=".96"/>
+    <circle cx="3.2" cy="-6.8" r="1.25" fill="#FFFFFF" opacity=".88"/>
+    <path d="M-5.4 2.4 Q-4.4 5 -2.4 5.2 Q-4.4 5.8 -5.4 8 Q-6.4 5.8 -8.4 5.2 Q-6.4 5 -5.4 2.4Z" fill="#FFFBF0"/>
+  </g>
+  <g id="wide">
+    <path d="M-16.5 -4 Q-3 -22 14 -6 C20 10 11 15.5 0 15.5 Q-14.5 15.5 -16.5 -4Z" fill="#FFFFFF"/>
+    <g clip-path="url(#eyeCut)">
+      <path d="M-18 -14 H18 V-5 Q0 -11 -18 -5Z" fill="#D4C7EC" opacity=".48"/>
+      <g data-bone="pupil" data-pivot="0 0">
+        <use data-slot="iris"/>
+        <g data-bone="shine" data-pivot="0 0"><use href="#shine"/></g>
+      </g>
+    </g>
+    <path d="M-14 5 C-15 -6 -6 -12 2 -12 C9 -12 14 -7 16 -4 C11 -18 -4 -20 -14 -12 L-21 -13 L-17.5 -6.5 L-20.8 -5.2 C-19.5 -0.8 -16.5 2.5 -14 5Z" fill="#36244F" stroke="#36244F" stroke-width="1.1"/>
+    <path d="M-11 -10.5 Q0 -14 10 -9.5" stroke="#8558A8" stroke-width="1.1" opacity=".52"/>
+    <path d="M-11.5 -16.5 Q0 -21.8 9.5 -16.2" stroke="#854E70" stroke-width="1.25" opacity=".76"/>
+    <path d="M-13 12.2 Q-4 16 7 14" stroke="#7A4C7D" stroke-width="1.05" opacity=".36"/>
+  </g>
+  <g id="star">
+    <path d="M-16.5 -4 Q-3 -22 14 -6 C20 10 11 15.5 0 15.5 Q-14.5 15.5 -16.5 -4Z" fill="#FFFFFF"/>
+    <g clip-path="url(#eyeCut)">
+      <path d="M-18 -14 H18 V-5 Q0 -11 -18 -5Z" fill="#D4C7EC" opacity=".46"/>
+      <g data-bone="pupil" data-pivot="0 0">
+        <use data-slot="iris"/>
+        <g data-bone="shine" data-pivot="0 0">
+          <path d="M0.5 -7.5 Q2 -1.2 8 0.2 Q2 1.6 0.5 7.8 Q-1 1.6 -7 0.2 Q-1 -1.2 0.5 -7.5Z" fill="#FFFDF4"/>
+          <ellipse cx="-5.2" cy="-5.8" rx="3.2" ry="2.7" transform="rotate(-14 -5.2 -5.8)" fill="#FFFFFF"/>
+          <circle cx="5.8" cy="4.2" r="2.1" fill="#FFFFFF" opacity=".95"/>
+          <circle cx="4.8" cy="-5.6" r="1.2" fill="#FFFFFF" opacity=".88"/>
+        </g>
+      </g>
+    </g>
+    <path d="M-14 5 C-15 -6 -6 -12 2 -12 C9 -12 14 -7 16 -4 C11 -18 -4 -20 -14 -12 L-21 -13 L-17.5 -6.5 L-20.8 -5.2 C-19.5 -0.8 -16.5 2.5 -14 5Z" fill="#36244F" stroke="#36244F" stroke-width="1.1"/>
+    <path d="M-11 -10.5 Q0 -14 10 -9.5" stroke="#8558A8" stroke-width="1.1" opacity=".52"/>
+    <path d="M-11.5 -16.5 Q0 -21.8 9.5 -16.2" stroke="#854E70" stroke-width="1.25" opacity=".76"/>
+    <path d="M-13 12.2 Q-4 16 7 14" stroke="#7A4C7D" stroke-width="1.05" opacity=".36"/>
+  </g>
+  <g id="half">
+    <g clip-path="url(#halfCut)">
+      <path d="M-16 -5 H15 Q15 14 0 14 Q-16 14 -16 -5Z" fill="#FFFFFF"/>
+      <g data-bone="pupil" data-pivot="0 0">
+        <g transform="translate(0 2.5) scale(.98 .94)"><use data-slot="iris"/></g>
+        <g data-bone="shine" data-pivot="0 0">
+          <ellipse cx="-4.2" cy="1.2" rx="2.9" ry="2.2" fill="#FFFFFF" opacity=".92"/>
+          <circle cx="5.2" cy="5.5" r="1.6" fill="#FFFFFF" opacity=".82"/>
+        </g>
+      </g>
+      <path d="M-16 -5 H15 V-0.5 H-16Z" fill="#36244F" opacity=".24"/>
+    </g>
+    <path d="M-19.5 -4.5 Q-2 -3.2 16.5 -4.2" stroke="#36244F" stroke-width="5.2"/>
+    <path d="M-19.5 -5.2 L-14.5 2.5 L-13.5 -4.5Z" fill="#36244F"/>
+    <path d="M-11 11.4 Q-1.5 13.8 7 12.2" stroke="#7A4C7D" stroke-width="1" opacity=".24"/>
+  </g>
+  <g id="tear">
+    <use href="#star"/>
+    <path d="M-15 6 Q-9 11 -1 10 Q-9 20 -16 14Z" fill="#B8EEFF" stroke="#7BA0DA" stroke-width="1.2"/>
+    <ellipse cx="-11" cy="11" rx="3" ry="1.8" fill="#FFFFFF"/>
+  </g>
+  <g id="weep"><use href="#half"/><use href="#drop" transform="translate(-11 18)"/></g>
+  <g id="happy">
+    <path d="M-15.5 3.5 C-11 -6.8 5 -7.8 13.5 2.5 C6 -2.5 -8 -2 -15.5 3.5Z" fill="#36244F" stroke="#36244F" stroke-width="2.4"/>
+    <path d="M-18 -1 L-14 2.5 M-16.5 -4 L-12.5 -1" stroke="#36244F" stroke-width="2.6"/>
+    <path d="M-10 -3 Q-1 -7 8 -2.5" stroke="#8558A8" stroke-width="1.2" opacity=".52"/>
+  </g>
+  <g id="squint"><path d="M-14.5 -2.5 L12.5 2" stroke="#36244F" stroke-width="5.6"/></g>
+  <g id="sleep"><path d="M-15.5 0 Q-2 8.5 11.5 -0.5" stroke="#36244F" stroke-width="4.8"/></g>
+  <g id="flat"><path d="M-14.5 2.5 L12 2" stroke="#36244F" stroke-width="5.2"/></g>
+  <g id="squeeze"><path d="M-12 -8 L10 1 L-12 8" stroke="#36244F" stroke-width="4.8"/></g>
+  <g id="spiral">
+    <circle r="15" fill="#FFFFFF" stroke="#36244F" stroke-width="3"/>
+    <path data-bone="spin" data-pivot="0 0" d="M0 0 C-2 -5 -9 2 -3 6 C7 12 14 -3 5 -9 Q-5 -16 -13 -4" stroke="#633D97" stroke-width="3.6"/>
+  </g>
+  <g id="joy">
+    <path d="M-10.5 -4.5 Q-2 -2 10.5 -4.5 Q11.5 10.5 0 10.5 Q-11 10.5 -10.5 -4.5Z" fill="#BE4761" stroke="#87374B" stroke-width="1.8"/>
+    <path d="M-8.5 4.2 Q-2.5 -3.5 8.5 2.5 Q7 10.2 -0.5 10.2 Q-7.2 10.2 -8.5 4.2Z" fill="#FFA4AC"/>
+    <ellipse cx="-2" cy="6.2" rx="3.8" ry="1.6" fill="#FFD1D6" opacity=".68"/>
+    <path d="M4.2 -3.6 L6.8 -0.4 L8.6 -4.0Z" fill="#FFFFFF" stroke="#87374B" stroke-width="1"/>
+  </g>
+  <g id="cat"><path d="M-10.5 -0.8 Q-6.2 4.8 0 0 Q6.2 4.8 10.5 -0.8" stroke="#9B3D52" stroke-width="2.1"/></g>
+  <g id="pout"><path d="M-4.2 2.2 Q0 -1.4 4.2 2.2" stroke="#C95965" stroke-width="2.1"/></g>
+  <g id="sip"><path d="M-7 -2 Q-6 2 -2 0 Q1 -2 2 1 Q6 3 7 -2" stroke="#BD495E" stroke-width="2.3"/></g>
+  <g id="waveMouth"><path d="M-10 1 Q-7 -3 -4 1 Q-2 3 1 0 Q3 -3 6 1 L10 0" stroke="#B04756" stroke-width="2"/></g>
+  <g id="tiny"><path d="M-3 1 L2.5 0.2" stroke="#B55B64" stroke-width="2"/></g>
+  <g id="grin">
+    <path d="M-10 0 Q0 2 12 -5 Q8 10 -6 5Z" fill="#FFFFFF" stroke="#9B4055" stroke-width="1.9"/>
+  </g>
+  <g id="panic">
+    <path d="M-12 4 Q-13 -7 -5 -5 Q0 -2 6 -5 Q13 -7 12 5 Q10 8 3 6 Q-6 5 -8 6Z" fill="#FF959C" stroke="#AD4051" stroke-width="2"/>
+  </g>
+  <g id="round"><ellipse rx="6" ry="7" fill="#FFAFB6" stroke="#A34257" stroke-width="2"/></g>
+
+  <!-- Arms extend from (0,0) towards (0,-40). Wrists and fingers keep their own scale. -->
+  <g id="arm">
+    <!-- Live2D open-root seamless royal-indigo sleeve: fill blends smoothly into bodice/shoulder capelet, outer edges only stroked -->
+    <path data-rim="13" d="M-6.6 1.6 C-8 -11.5 -9.5 -24.5 -10.8 -39.5 H10.8 C9.5 -24.5 8 -11.5 6.6 1.6 Q0 5.6 -6.6 1.6Z" fill="url(#silk)"/>
+    <path d="M-5.2 -6 Q-7.8 -20 -8.5 -35.5 Q-3.6 -24.5 2.6 -22.5 Q-4 -19.5 -5.2 -6Z" fill="#7768C7" opacity=".56"/>
+    <path d="M-7.1 -4.8 C-8.3 -15.5 -9.6 -26.5 -10.8 -39.5 M7.1 -4.8 C8.3 -15.5 9.6 -26.5 10.8 -39.5" stroke="#36244F" stroke-width="2.5"/>
+  </g>
+  <g id="sleeve">
+    <path data-rim="13" d="M-7.4 1.8 Q-14.5 -16 -10.8 -38.5 Q0 -43.5 10.8 -38.5 Q13.8 -15.5 7.2 0.8 Q1.5 5.4 -7.4 1.8Z" fill="url(#silk)"/>
+    <path d="M-7.5 -5.5 Q-11.5 -17 -9.2 -30.5 Q-4 -19 4 -17 Q-4 -15 -7.5 -5.5Z" fill="#7768C7" opacity=".56"/>
+    <path d="M-8.8 -3.6 Q-14.4 -18 -10.8 -38.5 M8.4 -4.6 Q13.5 -18.5 10.8 -38.5" stroke="#36244F" stroke-width="2.6"/>
+  </g>
+  <g id="elbow">
+    <path data-rim="12" d="M-5.6 2.4 C-14.2 -8.2 -17.2 -24 -10.4 -38.5 Q0 -43 9.2 -37.2 Q8.6 -30 2.8 -21 L5.4 -2.8 Q3.8 6 -5.6 2.4Z" fill="url(#silk)"/>
+    <path d="M-10.2 -14 Q-12.5 -24 -7.4 -31.5 Q-7.5 -22 -1.5 -18Z" fill="#7768C7" opacity=".54"/>
+    <path d="M-8.8 -2.8 C-15 -11.5 -17 -25 -10.4 -38.5 M5.1 -5.2 L2.8 -21 Q8.6 -30 9.2 -37.2" stroke="#36244F" stroke-width="2.6"/>
+  </g>
+  <!-- The lining follows the hand end of the flared sleeve. -->
+  <g id="cuff" transform="scale(1.36 1.28) translate(0 -7)">
+    <path data-rim="11" d="M-14 3 Q0 9 14 3 Q14 10 10.6 17 Q0 21 -10.6 17 Q-14 10 -14 3Z" fill="url(#silk)" stroke="#36244F" stroke-width="2.15"/>
+    <path d="M-12.2 8 Q-11.4 13 -10 15.6 Q0 19.1 10 15.6 Q11.4 13 12.2 8" stroke="url(#binding)" stroke-width="1.9"/>
+    <path data-rim="10" d="M-13.9 3 Q-13.6 -.8 -10.7 -2 Q0 1.4 10.7 -2 Q13.6 -.8 13.9 3 L13.2 7.7 Q0 15.3 -13.2 7.7Z" fill="url(#petticoat)" stroke="#36244F" stroke-width="1.75"/>
+    <path d="M-12.8 2.7 Q0 8.4 12.8 2.7 Q.5 11.4 -12.8 2.7Z" fill="#C1ADE3"/>
+  </g>
+  <g id="fist">
+    <path data-rim="14" d="M-15 3 C-17 -7 -11 -16 -3 -17 Q6 -20 10 -13 Q16 -11 14 -5 Q18 -2 15 4 Q17 10 10 13 C6 21 -12 19 -15 3Z" fill="url(#skin)" stroke="#36244F" stroke-width="3.4"/>
+    <path d="M-12 4 Q-9 14 2 14 Q-10 9 -12 4Z" fill="#FBCED0"/>
+    <path d="M4 -10 Q9 -11 12 -8 M5 -4 Q10 -5 13 -2 M6 2 Q10 1 13 4" stroke="#EFA6AA" stroke-width="1.8"/>
+  </g>
+  <g id="hipHand">
+    <path data-rim="13" d="M-13 0 C-13 -12 -4 -17 5 -13 Q12 -11 12 -3 Q16 1 12 7 C7 18 -13 17 -13 0Z" fill="url(#skin)" stroke="#36244F" stroke-width="3.5"/>
+    <path d="M4 -7 Q9 -6 10 -3 M4 -1 Q8 0 9 3" stroke="#EFA6AA" stroke-width="1.8"/>
+  </g>
+  <g id="paw">
+    <path data-rim="14" d="M-13 4 C-16 -8 -10 -19 -2 -19 C6 -20 12 -12 11 -2 Q17 -4 14 5 C11 19 -10 21 -13 4Z" fill="url(#skin)" stroke="#36244F" stroke-width="3.4"/>
+    <path d="M-10 4 Q-6 12 4 13 Q-8 16 -10 4Z" fill="#FBCED0"/>
+    <path d="M11 -2 L9 2" stroke="#EFA6AA" stroke-width="1.8"/>
+  </g>
+  <g id="type">
+    <path data-rim="14" d="M-19 2 C-17 -20 17 -20 19 2 Q20 14 9 11 Q3 17 -5 12 Q-20 17 -19 2Z" fill="url(#skin)" stroke="#36244F" stroke-width="3.6"/>
+    <path d="M-16 5 Q-14 12 -6 10 Q-15 8 -16 5Z" fill="#FFD5D3"/>
+    <path d="M-6 6 L-5 11 M8 6 L9 10" stroke="#EFA6AA" stroke-width="2"/>
+  </g>
+  <g id="open">
+    <path data-rim="14" d="M-9 12 C-14 9 -20 0 -16 -3 Q-13 -6 -9 -1 C-16 -12 -9 -18 -5 -12 L-2 -6 C-5 -21 6 -21 5 -11 L4 -6 C11 -19 19 -12 12 -4 L10 -1 C19 -8 22 1 14 7 Q5 20 -9 12Z" fill="url(#skin)" stroke="#36244F" stroke-width="3.3"/>
+    <ellipse cy="5" rx="6" ry="4.3" fill="#FFC5C8" opacity=".47"/>
+    <path d="M-8 1 Q-4 2 -4 7" stroke="#ECA5A6" stroke-width="1.6"/>
+  </g>
+  <g id="salute">
+    <path data-rim="14" d="M-12 6 Q-14 -29 -2 -28 Q10 -29 8 -9 Q18 -10 12 3 Q7 18 -12 6Z" fill="url(#skin)" stroke="#36244F" stroke-width="3.5"/>
+    <path d="M8 -8 L6 -4" stroke="#ECA5A6" stroke-width="1.8"/>
+  </g>
+  <g id="thumb">
+    <path data-rim="14" d="M-17 -7 C-15 -19 -24 -42 -12 -42 Q0 -44 0 -18 Q23 -19 18 -6 Q23 -1 18 4 Q22 12 15 15 Q15 25 -4 23 C-25 24 -26 2 -17 -7Z" fill="url(#skin)" stroke="#36244F"/>
+    <path d="M17 -6 H5 M18 4 H7 M15 14 H4" stroke="#F7B3AF" stroke-width="2.3"/>
+  </g>
+  <g id="pad">
+    <circle data-rim="14" r="31" fill="url(#ceramic)" stroke="#36244F"/>
+    <path d="M-24 -6 Q-18 -24 2 -26" stroke="#FFFFFF" stroke-width="3.2" opacity=".78"/>
+    <path d="M-16 11 C-13 0 -1 -10 6 -3 Q26 13 12 18 Q-16 24 -16 11Z" fill="url(#pink)" stroke="#D94B7F" stroke-width="2"/>
+    <ellipse cx="-3" cy="5" rx="6" ry="3.2" transform="rotate(-12 -3 5)" fill="#FFE0EC" opacity=".82"/>
+    <ellipse cx="-19" cy="-5" rx="5.2" ry="7.2" fill="url(#pink)" stroke="#D94B7F" stroke-width="1.4"/>
+    <ellipse cx="-7" cy="-16" rx="5.2" ry="7.2" fill="url(#pink)" stroke="#D94B7F" stroke-width="1.4"/>
+    <ellipse cx="7" cy="-16" rx="5.2" ry="7.2" fill="url(#pink)" stroke="#D94B7F" stroke-width="1.4"/>
+    <ellipse cx="19" cy="-5" rx="5.2" ry="7.2" fill="url(#pink)" stroke="#D94B7F" stroke-width="1.4"/>
+    <circle cx="-20.5" cy="-7.5" r="1.7" fill="#FFE8F2"/><circle cx="-8.5" cy="-18.5" r="1.7" fill="#FFE8F2"/>
+    <circle cx="5.5" cy="-18.5" r="1.7" fill="#FFE8F2"/><circle cx="17.5" cy="-7.5" r="1.7" fill="#FFE8F2"/>
+  </g>
+
+  <!-- Scene symbols share a common grip plane, in front of forearms, behind paws. -->
+  <g id="rays">
+    <path d="M-14 -14 L-5 -5 M-20 -2 L-10 2 M-4 -21 L1 -11" stroke="#FFFFFF" stroke-width="10"/>
+    <path d="M-14 -14 L-5 -5 M-20 -2 L-10 2 M-4 -21 L1 -11" stroke="#FFB315" stroke-width="5.6"/>
+    <path d="M-13 -13 L-7 -7 M-18 -1.5 L-12 1 M-3.5 -19 L0 -12.5" stroke="#FFF6C4" stroke-width="2"/>
+  </g>
+  <g id="heartShape">
+    <path data-rim="12" d="M0 28 C-78 -5 -31 -61 0 -29 C31 -61 78 -5 0 28Z" fill="url(#pink)" stroke="#61274E"/>
+    <path d="M-4 24 C-32 10 -46 -12 -38 -31 C-29 -12 -14 8 0 18 C14 8 28 -10 37 -27 C42 -8 24 14 0 25Z" fill="#E34D84" opacity=".32"/>
+    <ellipse cx="-21" cy="-25" rx="9.5" ry="5" transform="rotate(-24 -21 -25)" fill="#FFF2F8" opacity=".92"/>
+    <circle cx="-10" cy="-18" r="2.6" fill="#FFFFFF" opacity=".88"/>
+  </g>
+  <g id="drop">
+    <path d="M0 -11 Q12 6 0 7.5 Q-11.5 6 0 -11" fill="url(#skyGlass)" stroke="#4473BE" stroke-width="1.8"/>
+    <ellipse cx="-2.4" cy="0.5" rx="2.2" ry="3.2" transform="rotate(-14 -2.4 0.5)" fill="#FFFFFF" opacity=".94"/>
+    <circle cx="2.5" cy="4.2" r="1.2" fill="#E6FAFF" opacity=".9"/>
+  </g>
+  <g id="noteShape">
+    <path d="M-1 2 L-1 -14 L11 -9 L11 -5 L-1 -10" fill="url(#gold)" stroke="#C86D18" stroke-width="2"/>
+    <ellipse cx="-5" cy="4" rx="6.2" ry="4.2" transform="rotate(-16 -5 4)" fill="url(#gold)" stroke="#C86D18" stroke-width="2"/>
+    <ellipse cx="-6.8" cy="2.6" rx="2.2" ry="1.2" fill="#FFFDF0" opacity=".92"/>
+  </g>
+  <g id="fireball">
+    <path data-rim="14" d="M0 -42 C-1 -25 -34 -12 -18 13 Q-35 9 -29 -5 Q-43 34 0 36 Q42 33 28 -10 Q29 1 19 5 Q25 -17 0 -42" fill="#FF6E2B" stroke="#E03B2B"/>
+    <path d="M-4 -11 Q-20 9 -11 19 L-21 12 C-17 46 27 30 16 6 L10 17Z" fill="url(#gold)"/>
+    <path d="M0 3 Q-9 16 0 27 Q10 17 0 3Z" fill="#FFFDF0" opacity=".9"/>
+  </g>
+  <g id="ghost">
+    <path data-rim="12" d="M-10 32 C-11 17 19 27 18 -2 C18 -35 -30 -29 -17 2 Q-10 11 -10 32" fill="#FAF7FF" stroke="#7E48C6"/>
+    <path d="M-14 -16 Q-5 -25 8 -18" stroke="#FFFFFF" stroke-width="3.2" opacity=".88"/>
+    <ellipse cx="-10" cy="-2" rx="3.2" ry="1.8" fill="#FFB3D1" opacity=".68"/>
+    <ellipse cx="8" cy="-2" rx="3.2" ry="1.8" fill="#FFB3D1" opacity=".68"/>
+    <path d="M-11 -8 l5 2 M3 -7 l5 -2 M-5 1 Q0 -4 4 1" stroke="#6B37A6" stroke-width="2.4"/>
+  </g>
+  <g id="levitate">
+    <g data-bone="glint" data-pivot="44 139"><use href="#spark" transform="translate(44 139)"/></g>
+    <use href="#spark" transform="translate(273 163) scale(.69)"/>
+    <use href="#spark" transform="translate(49 238) scale(.6)"/>
+    <use href="#spark" transform="translate(273 237) scale(.76)"/>
+  </g>
+  <g id="working">
+    <!-- Anodized cosmic-purple mechanical keyboard with sculpted keycaps & Gemini RGB underglow -->
+    <path data-rim="14" d="M99 224 H221 L236 249 Q238 260 226 260 H94 Q82 260 84 249Z" fill="url(#techBody)" stroke="#36244F"/>
+    <path d="M92 254 H228" stroke="url(#gemSpectrum)" stroke-width="3.2" opacity=".95"/>
+    <path d="M101 221 H219 L233 248 H87Z" fill="url(#violet)" stroke="#36244F" stroke-width="3"/>
+    <path d="M104 224 H216" stroke="#FAF6FF" stroke-width="2.2" opacity=".85"/>
+    <path d="M98 231 H222 M93 239 H227 M114 223 L107 246 M129 223 L125 246 M145 223 L143 246 M160 223 V239 M175 223 L177 246 M191 223 L195 246 M206 223 L213 246" stroke="#614E94" stroke-width="2"/>
+    <path d="M103 226 H111" stroke="#FF8AB8" stroke-width="4.2"/>
+    <path d="M209 235 H221" stroke="#7CC4FA" stroke-width="4.2"/>
+    <path d="M101 235 H111 M131 235 H141 M181 235 H191 M116 243 H124 M134 243 H140 M148 243 H172 M180 243 H186 M196 243 H204" stroke="#F8F3FF" stroke-width="3.4"/>
+    <g data-bone="keyL" data-pivot="95 212"><use href="#rays" transform="translate(101 216)"/></g>
+    <g data-bone="keyR" data-pivot="225 212"><use href="#rays" transform="translate(219 216) scale(-1 1)"/></g>
+  </g>
+  <g id="quota_full">
+    <g transform="translate(0 13) rotate(-12 160 210)">
+      <rect x="202" y="196" width="12" height="27" rx="5" fill="url(#metal)" stroke="#214B37" stroke-width="3.2"/>
+      <path d="M207 201 V218" stroke="#FFFFFF" stroke-width="2.4" opacity=".82"/>
+      <rect data-rim="12" x="112" y="184" width="94" height="51" rx="9" fill="url(#emerald)" stroke="#214B37" stroke-width="4"/>
+      <rect x="118" y="190" width="82" height="39" rx="5.5" fill="#286B2F" stroke="#DCFF99" stroke-width="2"/>
+      <rect x="122" y="194" width="16" height="31" rx="3" fill="url(#emerald)"/>
+      <rect x="141" y="194" width="16" height="31" rx="3" fill="url(#emerald)"/>
+      <rect x="160" y="194" width="16" height="31" rx="3" fill="url(#emerald)"/>
+      <rect x="179" y="194" width="17" height="31" rx="3" fill="url(#emerald)"/>
+      <path d="M123 196 H172 M181 196 H190" stroke="#FFFFFF" stroke-width="3.8" opacity=".85"/>
+    </g>
+    <g data-bone="flash"><use href="#rays" transform="translate(100 207) scale(.83)"/><use href="#rays" transform="translate(225 198) scale(-.83 .83)"/></g>
+    <use href="#spark" transform="translate(234 228) scale(.82)"/>
+  </g>
+  <g id="quota_panic">
+    <rect x="199" y="216" width="12" height="25" rx="4.5" fill="url(#metal)" stroke="#531D38" stroke-width="3.2"/>
+    <rect x="113" y="203" width="91" height="48" rx="9" fill="url(#crimson)" stroke="#531D38" stroke-width="4"/>
+    <rect x="120" y="209" width="77" height="36" rx="5" fill="#FFF4F0" stroke="#9B1F3C" stroke-width="2"/>
+    <path d="M123 212 H188" stroke="#FFFFFF" stroke-width="2.6" opacity=".85"/>
+    <g data-bone="flash">
+      <rect x="127" y="214" width="14" height="26" rx="3" fill="url(#crimson)"/>
+      <path d="M131 217 V224" stroke="#FFD6D6" stroke-width="2.2"/>
+      <path d="M164 216 V228 M164 235 V236 M95 191 l8 10 M84 205 l12 5 M225 191 l-8 10 M236 205 l-12 5" stroke="#FF3B57" stroke-width="5"/>
+    </g>
+    <g data-bone="drip"><use href="#drop" transform="translate(99 126)"/><use href="#drop" transform="translate(217 149)"/><use href="#drop" transform="translate(261 128) rotate(60)"/><use href="#drop" transform="translate(56 126) rotate(-60)"/></g>
+  </g>
+  <g id="pat_purr">
+    <g data-bone="pat" data-pivot="145 62">
+      <path data-rim="13" d="M72 30 L96 14 L132 42 C148 37 170 43 181 51 C186 55 182 59 173 58 L161 56 C176 62 169 68 154 66 C142 68 124 67 111 63Z" fill="url(#skin)" stroke="#683549" stroke-width="2.9"/>
+      <path d="M80 32 L113 60 Q124 65 153 63" stroke="#F8B9AB" stroke-width="3.6" opacity=".88"/>
+      <path d="M148 44 Q162 46 173 52" stroke="#FFFFFF" stroke-width="2.2" opacity=".68"/>
+    </g>
+    <g data-bone="drift"><use href="#heartShape" transform="translate(54 112) rotate(-21) scale(.29)"/><use href="#heartShape" transform="translate(243 59) rotate(18) scale(.25)"/><use href="#noteShape" transform="translate(276 119) rotate(12)"/></g>
+  </g>
+  <g id="love"><use href="#heartShape" transform="translate(160 230) scale(1.22)"/><g data-bone="drift"><use href="#heartShape" transform="translate(55 127) rotate(-30) scale(.3)"/><use href="#heartShape" transform="translate(68 97) scale(.17)"/></g></g>
+  <g id="blush"><g data-bone="flash"><path data-rim="13" d="M59 161 l14 -4 M62 178 l15 -6 M69 194 l13 -9 M261 161 l-14 -4 M258 178 l-15 -6 M251 194 l-13 -9" stroke="#F66193" stroke-width="7"/></g></g>
+  <g id="smug_cat"><g data-bone="drift"><use href="#spark" transform="translate(60 83)"/><use href="#spark" transform="translate(47 103) scale(.47)"/><use href="#spark" transform="translate(261 92) scale(.76)"/><use href="#spark" transform="translate(277 109) scale(.44)"/></g></g>
+  <g id="nice"><use href="#spark" transform="translate(65 167) scale(1.34)"/><use href="#spark" transform="translate(53 194) scale(.81)"/></g>
+  <g id="roger"><use href="#rays" transform="translate(75 105) rotate(11)"/></g>
+  <g id="boba">
+    <path d="M135 202 Q138 182 160 183 Q182 182 185 202Z" fill="url(#glassTint)" stroke="#5A397E" stroke-width="2.6"/>
+    <path d="M140 198 Q144 189 152 187 M169 187 Q177 190 179 197" stroke="#FFFFFF" stroke-width="2.8" opacity=".92"/>
+    <ellipse cx="156" cy="186" rx="6.5" ry="2.2" fill="#E3D2FA" stroke="#7A56A6" stroke-width="1.3"/>
+    <g data-bone="straw" data-pivot="154 203">
+      <path d="M154 203 L158 173" stroke="#8C4E7D" stroke-width="7.2"/>
+      <path d="M154 203 L158 173" stroke="#FFF7FB" stroke-width="4.2"/>
+      <path d="M154.5 198 L156.2 194 M155.8 190 L157.4 186 M156.9 182 L158.1 178" stroke="#FF82B0" stroke-width="3.2"/>
+    </g>
+    <path data-rim="14" d="M133 201 H187 L181.5 253 Q160 264 138.5 253Z" fill="url(#bobaCup)" stroke="#36244F"/>
+    <ellipse cx="160" cy="211" rx="23.5" ry="4.5" fill="#F8EEFF" stroke="#B792EB" stroke-width="1.3" opacity=".88"/>
+    <rect x="130" y="199.5" width="60" height="7.5" rx="3.8" fill="#FFF7FD" stroke="#543262" stroke-width="2.4"/>
+    <path d="M136 202.5 H184" stroke="#FFFFFF" stroke-width="1.8" opacity=".9"/>
+    <path d="M141 214 L143.5 244 M176 216 L174.5 232" stroke="#FFFFFF" stroke-width="3" opacity=".68"/>
+    <path d="M144 251 Q160 257 176 251" stroke="#FFF5FD" stroke-width="2.4" opacity=".82"/>
+    <circle cx="147" cy="247" r="4" fill="#4C2B54"/><circle cx="145.6" cy="245.5" r="1.2" fill="#D5B8E8"/>
+    <circle cx="157" cy="249" r="4.2" fill="#4C2B54"/><circle cx="155.6" cy="247.4" r="1.2" fill="#D5B8E8"/>
+    <circle cx="167" cy="248" r="4" fill="#4C2B54"/><circle cx="165.6" cy="246.5" r="1.2" fill="#D5B8E8"/>
+    <circle cx="174.5" cy="243" r="3.8" fill="#4C2B54"/><circle cx="173.2" cy="241.6" r="1.1" fill="#D5B8E8"/>
+    <circle cx="151.5" cy="238" r="3.9" fill="#4C2B54"/><circle cx="150.2" cy="236.5" r="1.1" fill="#D5B8E8"/>
+    <circle cx="162.5" cy="238.5" r="4" fill="#4C2B54"/><circle cx="161.1" cy="237" r="1.2" fill="#D5B8E8"/>
+    <circle cx="172" cy="234" r="3.6" fill="#4C2B54"/><circle cx="170.8" cy="232.8" r="1" fill="#D5B8E8"/>
+    <circle cx="157" cy="229" r="3.6" fill="#4C2B54"/><circle cx="155.8" cy="227.7" r="1" fill="#D5B8E8"/>
+    <use href="#heartShape" transform="translate(96 172) scale(.14)"/>
+  </g>
+  <g id="coffee">
+    <path d="M181 210 Q213 202 203 225 Q200 233 182 232" fill="none" stroke="#36244F" stroke-width="6.2"/>
+    <path d="M182 210 Q210 203 201 224 Q198 231 182 231" fill="none" stroke="#FFF6F0" stroke-width="2.4"/>
+    <rect data-rim="14" x="125" y="199" width="70" height="58" rx="14" fill="url(#ceramic)" stroke="#36244F"/>
+    <path d="M132 210 V244" stroke="#FFFFFF" stroke-width="4" opacity=".82"/>
+    <path d="M128 249 Q160 256 192 249" stroke="#E4CFC7" stroke-width="2.8" opacity=".75"/>
+    <ellipse cx="160" cy="201" rx="34" ry="7.2" fill="url(#coffeeGrad)" stroke="#36244F" stroke-width="2.7"/>
+    <path d="M140 201.5 Q148 198 158 199.5 Q168 198 178 201.5" stroke="#FFE9CC" stroke-width="2.2" opacity=".9"/>
+    <path d="M160 204.5 C154 201.5 155 198 160 200.2 C165 198 166 201.5 160 204.5Z" fill="#FFF7EB"/>
+    <path d="M150.5 230 Q160 212 169.5 230 Q171 238 162 235 Q145 238 150.5 230" fill="#9A78C8"/>
+    <ellipse cx="158" cy="227" rx="3.4" ry="1.8" fill="#D4BEFA" opacity=".68"/>
+    <circle cx="148.5" cy="221" r="2.8" fill="#9A78C8"/><circle cx="155" cy="215" r="2.8" fill="#9A78C8"/>
+    <circle cx="165" cy="215" r="2.8" fill="#9A78C8"/><circle cx="171.5" cy="221" r="2.8" fill="#9A78C8"/>
+    <g data-bone="drift"><path d="M148 195 q5 -5 0 -9 t2 -9 M160 192 q4 -4 0 -8 t2 -7 M172 195 q-5 -5 0 -9 t-1 -7" stroke="#FFFFFF" stroke-width="2.8" opacity=".88"/></g>
+  </g>
+  <g id="snack">
+    <circle data-rim="14" cx="160" cy="224" r="39" fill="url(#cookieGrad)" stroke="#64324B" stroke-width="4"/>
+    <circle cx="160" cy="224" r="34" stroke="#E8A458" stroke-width="2.2" opacity=".65"/>
+    <path d="M126 221 Q136 187 169 190" stroke="#FFF2C6" stroke-width="4.2" opacity=".88"/>
+    <circle cx="143" cy="214" r="5.4" fill="#6F3828"/><circle cx="141.3" cy="212.2" r="1.5" fill="#B57960"/>
+    <circle cx="161" cy="199" r="5.2" fill="#6F3828"/><circle cx="159.4" cy="197.4" r="1.4" fill="#B57960"/>
+    <circle cx="178" cy="210" r="5.6" fill="#6F3828"/><circle cx="176.2" cy="208.2" r="1.5" fill="#B57960"/>
+    <circle cx="160" cy="223" r="5.8" fill="#6F3828"/><circle cx="158.2" cy="221.1" r="1.6" fill="#B57960"/>
+    <circle cx="142" cy="239" r="5.1" fill="#6F3828"/><circle cx="140.4" cy="237.4" r="1.4" fill="#B57960"/>
+    <circle cx="175" cy="238" r="5.3" fill="#6F3828"/><circle cx="173.4" cy="236.4" r="1.4" fill="#B57960"/>
+    <circle cx="159" cy="250" r="4.8" fill="#6F3828"/><circle cx="157.5" cy="248.5" r="1.3" fill="#B57960"/>
+    <circle cx="151" cy="208" r="1.4" fill="#C47738"/><circle cx="170" cy="226" r="1.5" fill="#C47738"/><circle cx="149" cy="231" r="1.3" fill="#C47738"/>
+    <use href="#rays" transform="translate(111 210)"/><use href="#rays" transform="translate(209 210) scale(-1 1)"/>
+  </g>
+  <g id="phonesPiece">
+    <rect x="72" y="130" width="32" height="51" rx="15" fill="url(#techBody)" stroke="#36244F" stroke-width="3.8"/>
+    <rect x="77" y="135" width="12" height="41" rx="6" fill="url(#gold)" stroke="#36244F" stroke-width="2"/>
+    <path d="M81 141 V168" stroke="#FFFCE8" stroke-width="2" opacity=".82"/>
+    <ellipse cx="93" cy="156" rx="11.5" ry="19.5" fill="url(#violet)" stroke="#36244F" stroke-width="2.6"/>
+    <ellipse cx="90" cy="148" rx="4" ry="8" fill="#FFFFFF" opacity=".45"/>
+    <use href="#spark" transform="translate(94 156) scale(.42)"/>
+  </g>
+  <g id="headphones">
+    <path d="M78 151 C64 24 256 24 242 151" stroke="#36244F" stroke-width="13"/>
+    <path d="M78 149 C64 23 256 23 242 149" stroke="#A781F2" stroke-width="7"/>
+    <path d="M98 76 C132 45 188 45 222 76" stroke="#EFE6FF" stroke-width="2.6" opacity=".78"/>
+    <use href="#phonesPiece"/><use href="#phonesPiece" transform="translate(320 0) scale(-1 1)"/>
+    <g data-bone="drift"><use href="#noteShape" transform="translate(58 135) rotate(-18)"/><use href="#noteShape" transform="translate(263 89) rotate(23)"/><use href="#noteShape" transform="translate(262 176) rotate(-12)"/></g>
+  </g>
+  <g id="magic_star">
+    <g data-bone="wand" data-pivot="101 212">
+      <path d="M105 229 L82 151" stroke="#642E4F" stroke-width="9.5"/>
+      <path d="M105 229 L82 151" stroke="url(#gold)" stroke-width="5.2"/>
+      <path d="M102 222 L85 162" stroke="#FFFCE0" stroke-width="1.6" opacity=".78"/>
+      <path d="M87 170 Q76 168 74 176 Q82 179 88 173 Q95 180 101 174 Q99 167 89 170Z" fill="url(#pink)" stroke="#5A274A" stroke-width="2"/>
+      <circle cx="88" cy="171" r="3" fill="#FFF3C4" stroke="#5A274A" stroke-width="1.5"/>
+      <use href="#geminiStar" transform="translate(82 152) rotate(-15) scale(1.12)"/>
+      <use href="#spark" transform="translate(55 125) scale(.65)"/><use href="#spark" transform="translate(61 178) scale(.74)"/>
+    </g>
+  </g>
+  <g id="wish">
+    <use href="#magic_star"/>
+    <g data-bone="drift">
+      <path d="M212 43 Q241 19 270 35" stroke="#FFAD5C" stroke-width="7.5"/>
+      <path d="M219 48 Q242 28 265 43" stroke="#C58FF2" stroke-width="5.8"/>
+      <path d="M216 42 Q240 24 264 36" stroke="#FFF8D8" stroke-width="2.4" opacity=".9"/>
+      <circle cx="249" cy="24" r="2.2" fill="#FFF6C4"/><circle cx="272" cy="46" r="2" fill="#D8B4FE"/>
+      <use href="#spark" transform="translate(213 43) rotate(15) scale(1.65)"/>
+    </g>
+  </g>
+
+  <g id="bug">
+    <path data-rim="13" d="M72 238 H211 Q218 238 218 246 V253 Q218 261 208 261 H74Z" fill="url(#techBody)" stroke="#36244F"/>
+    <path d="M162 245 H212" stroke="#C9AEFF" stroke-width="3.6"/>
+    <circle cx="206" cy="253" r="2.2" fill="#67E8F9"/>
+    <path data-rim="14" d="M51 196 Q49 187 59 187 H144 Q152 187 154 196 L166 252 Q167 261 158 261 H73 Q63 261 62 252Z" fill="url(#violet)" stroke="#36244F" stroke-width="4"/>
+    <path d="M61 193 H144 M157 248 L147 200" stroke="#F8F2FF" stroke-width="2.8" opacity=".88"/>
+    <path d="M94 220 L92 208 L103 213 L113 213 L122 208 Q131 233 108 232 Q95 231 94 220" fill="#F8F0FF" stroke="#8565C8" stroke-width="1.4"/>
+    <g data-bone="drift">
+      <circle cx="80" cy="181" r="12.5" fill="url(#crimson)" stroke="#36244F" stroke-width="2.8"/>
+      <path d="M71 174 Q80 166 89 174Z" fill="#36244F"/>
+      <ellipse cx="75.5" cy="179" rx="3" ry="5" transform="rotate(-16 75.5 179)" fill="#FFFFFF" opacity=".45"/>
+      <path d="M80 171 V193 M86 169 l4 -6 M75 169 l-3 -6" stroke="#36244F" stroke-width="2.4"/>
+      <circle cx="74.5" cy="182" r="2.1" fill="#36244F"/><circle cx="85.5" cy="182" r="2.1" fill="#36244F"/>
+      <circle cx="76" cy="188" r="1.7" fill="#36244F"/><circle cx="84.5" cy="188" r="1.7" fill="#36244F"/>
+    </g>
+    <use href="#rays" transform="translate(74 157) rotate(22) scale(.73)"/>
+    <path data-rim="11" d="M62 76 l-6 -24 M71 72 l-6 -24 M80 68 l-6 -24" stroke="#673CA7" stroke-width="5"/>
+  </g>
+  <g id="fix">
+    <path data-rim="12" d="M187 230 L217 178 C205 154 222 144 233 147 L223 164 L236 172 L247 155 Q260 185 232 188 L201 238 Q183 245 187 230Z" fill="url(#metal)" stroke="#36244F" stroke-width="4"/>
+    <path d="M196 229 L221 185" stroke="#8578A6" stroke-width="4.4"/>
+    <path d="M194 225 L218 183" stroke="#FFFFFF" stroke-width="2" opacity=".82"/>
+    <circle cx="195" cy="233" r="3" fill="#7D709E" stroke="#36244F" stroke-width="1.4"/>
+    <use href="#spark" transform="translate(252 201)"/><use href="#spark" transform="translate(208 162) scale(.64)"/>
+  </g>
+  <g id="inspect">
+    <g data-bone="lens" data-pivot="112 205">
+      <path d="M112 215 L106 180" stroke="#36244F" stroke-width="14"/>
+      <path d="M112 214 L106 181" stroke="url(#techBody)" stroke-width="7.5"/>
+      <path d="M107 187 L106 181" stroke="url(#gold)" stroke-width="10"/>
+      <circle cx="111" cy="149" r="37" stroke="#36244F" stroke-width="13.5"/>
+      <circle cx="111" cy="149" r="37" stroke="url(#gold)" stroke-width="6.5"/>
+      <circle cx="111" cy="149" r="32" fill="url(#glassTint)"/>
+      <path d="M90 138 Q97 125 111 123 M117 124 h2" stroke="#FFFFFF" stroke-width="4.8" opacity=".9"/>
+      <path d="M126 170 Q135 162 136 150" stroke="#FFFFFF" stroke-width="2.4" opacity=".55"/>
+    </g>
+    <use href="#rays" transform="translate(72 126)"/>
+  </g>
+  <g id="party" transform="translate(8 6)">
+    <path d="M136 236 L159 187 L195 217Z" fill="url(#pink)" stroke="#36244F"/>
+    <path d="M147 222 L154 202 L178 221 L166 225Z" fill="#FFF7FB"/>
+    <path d="M141 230 L166 225" stroke="url(#gold)" stroke-width="4"/>
+    <ellipse cx="177" cy="201" rx="24" ry="6" transform="rotate(39 177 201)" fill="#782863" stroke="#36244F"/>
+    <g data-bone="confetti">
+      <path data-rim="11" d="M194 187 q24 -24 11 -46 M216 169 l13 -22 M239 140 l11 -16" stroke="#BD87FF" stroke-width="6"/>
+      <path data-rim="12" d="M218 183 q28 -26 51 -14 M245 112 l6 -12 M264 143 l14 -6" stroke="#FF6C85" stroke-width="7"/>
+      <path data-rim="11" d="M223 196 q25 -15 35 7 M235 129 l-8 -13 M256 154 l11 -6" stroke="#FFCA47" stroke-width="5"/>
+      <circle cx="209" cy="144" r="3.2" fill="#67E8F9"/><circle cx="252" cy="176" r="3" fill="#A7F3D0"/>
+      <use href="#spark" transform="translate(202 171)"/>
+    </g>
+  </g>
+  <g id="tick"><path d="M-16 0 L-4 12 L17 -15" stroke="#53A845" stroke-width="9.5"/><path d="M-14 -1 L-4 9 L15 -14" stroke="#B7FF8A" stroke-width="2.6" opacity=".82"/></g>
+  <g id="cross"><path d="M-13 -13 L13 13 M-13 13 L13 -13" stroke="#FA5254" stroke-width="10"/><path d="M-11 -11 L11 11 M-11 11 L11 -11" stroke="#FFC4C4" stroke-width="2.4" opacity=".68"/></g>
+  <g id="passed">
+    <path d="M101 232 L88 180" stroke="#36244F" stroke-width="12.5"/>
+    <path d="M101 232 L88 180" stroke="url(#kraft)" stroke-width="6"/>
+    <path d="M93 200 L90 189" stroke="url(#gold)" stroke-width="9"/>
+    <circle data-rim="14" cx="83" cy="166" r="35" fill="url(#ceramic)" stroke="#36244F" stroke-width="4"/>
+    <circle cx="83" cy="166" r="29" stroke="#6EC458" stroke-width="3.4"/>
+    <path d="M62 152 Q72 138 92 140" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+    <use href="#tick" transform="translate(83 166)"/>
+    <use href="#rays" transform="translate(67 122)"/>
+  </g>
+  <g id="pillow">
+    <path data-rim="12" d="M54 258 C58 217 102 198 160 213 C220 196 256 221 266 258 Q267 273 249 272 Q203 273 160 269 Q119 273 70 272 Q53 272 54 258Z" fill="url(#violet)" stroke="#36244F"/>
+    <path d="M68 246 Q92 208 156 228 Q217 207 248 241 Q213 217 156 244 Q101 222 68 246" fill="#F2E6FF"/>
+    <path d="M72 263 Q115 267 160 263 Q205 267 248 263" stroke="#7A5BC4" stroke-width="2" opacity=".55"/>
+    <circle cx="96" cy="244" r="2" fill="#FFF7D6" opacity=".75"/><circle cx="224" cy="244" r="2" fill="#FFF7D6" opacity=".75"/>
+  </g>
+  <g id="night">
+    <use href="#pillow"/>
+    <path data-rim="12" d="M80 38 C50 28 39 77 73 80 Q94 82 96 61 Q67 69 80 38Z" fill="url(#gold)" stroke="#895439"/>
+    <path d="M57 52 Q53 66 67 74" stroke="#FFFCE8" stroke-width="2.6" opacity=".82"/>
+    <use href="#spark" transform="translate(97 43) scale(.55)"/>
+    <g data-bone="drift"><path data-rim="12" d="M231 75 h13 l-13 14 h14 M250 52 h18 l-17 18 h18" stroke="#533B78" stroke-width="5"/></g>
+  </g>
+  <g id="spent">
+    <use href="#pillow"/>
+    <g data-bone="drift"><use href="#ghost" transform="translate(218 49) rotate(17)"/><path d="M59 96 l-10 5 9 4 -7 5 8 6 M74 84 l-9 5 7 5 -6 4 7 6" stroke="#7652C1"/></g>
+    <path d="M158 191 v15" stroke="#78BCFF" stroke-width="6"/>
+  </g>
+  <g id="fan">
+    <circle r="18.5" fill="#1C1636" stroke="#342348" stroke-width="2.6"/>
+    <circle r="15.5" stroke="#5D4D88" stroke-width="1.4" opacity=".65"/>
+    <g data-bone="fanSpin" data-pivot="0 0">
+      <path d="M0 0 Q-14 -2 -6 -14 M0 0 Q-3 14 -14 6 M0 0 Q15 4 6 14 M0 0 Q3 -14 14 -6 M0 0 Q-11 9 -14 -2 M0 0 Q11 -9 14 2" stroke="#7A6EA0" stroke-width="4.6"/>
+    </g>
+    <circle r="5.5" fill="url(#metal)" stroke="#36244F" stroke-width="1.6"/>
+    <circle cx="-1.5" cy="-1.5" r="1.5" fill="#FFFFFF"/>
+  </g>
+  <g id="oom">
+    <rect data-rim="14" x="98" y="200" width="124" height="58" rx="7" fill="url(#techBody)" stroke="#302642" stroke-width="4"/>
+    <path d="M104 204 H216" stroke="#A999D4" stroke-width="2" opacity=".7"/>
+    <path d="M113 254 H153" stroke="url(#gold)" stroke-width="5.2"/>
+    <path d="M119 252 V256 M127 252 V256 M135 252 V256 M143 252 V256" stroke="#8C591A" stroke-width="1.5"/>
+    <circle cx="211" cy="209" r="2.8" fill="#FF4B6B"/>
+    <path d="M161 253 H208" stroke="#42356B" stroke-width="2.4"/>
+    <use href="#fan" data-side="L" transform="translate(133 226)"/><use href="#fan" data-side="R" transform="translate(185 226)"/>
+    <g data-bone="drift"><use href="#ghost" transform="translate(249 92) scale(.88)"/><use href="#ghost" transform="translate(76 179) rotate(-35) scale(.64)"/></g>
+  </g>
+  <g id="awkward"><g data-bone="drip"><use href="#drop" transform="translate(213 131)"/><use href="#drop" transform="translate(200 172) scale(.6)"/></g><path d="M66 89 q-25 -17 -14 10 l7 6 M47 114 q-23 0 -9 10 l9 2" stroke="#594279" stroke-width="5"/></g>
+  <g id="bye"><use href="#rays" transform="translate(253 147) scale(-1 1)"/></g>
+  <g id="card">
+    <rect x="-25" y="-32" width="50" height="64" rx="6" fill="url(#ceramic)" stroke="#36244F" stroke-width="3.2"/>
+    <rect x="-21" y="-28" width="42" height="8" rx="3" fill="#EAE0FF"/>
+    <path d="M-16 8 h32 M-16 16 h25 M-16 23 h30" stroke="#B4A6CD" stroke-width="2.6"/>
+  </g>
+  <g id="compare">
+    <use href="#card" transform="translate(117 220) rotate(-6)"/><use href="#cross" transform="translate(116 207) scale(.67)"/>
+    <use href="#card" transform="translate(203 220) rotate(6)"/><use href="#tick" transform="translate(204 207) scale(.66)"/>
+  </g>
+  <g id="disconnect">
+    <path d="M69 239 Q94 214 115 223 M251 239 Q226 214 205 223" stroke="#3E3068" stroke-width="10"/>
+    <path d="M72 237 Q93 216 112 222 M248 237 Q227 216 208 222" stroke="#7E6DB8" stroke-width="3" opacity=".68"/>
+    <path d="M130 214 h18 M130 230 h18" stroke="#52314C" stroke-width="9.5"/>
+    <path d="M130 214 h18 M130 230 h18" stroke="url(#gold)" stroke-width="4.4"/>
+    <rect x="95" y="201" width="38" height="43" rx="11" fill="url(#violet)" stroke="#36244F"/>
+    <path d="M101 206 H125 M104 213 V232 M111 213 V232" stroke="#F8F2FF" stroke-width="2.2" opacity=".75"/>
+    <rect x="176" y="201" width="39" height="43" rx="13" fill="url(#violet)" stroke="#36244F"/>
+    <path d="M188 206 H208" stroke="#F8F2FF" stroke-width="2.2" opacity=".75"/>
+    <ellipse cx="185" cy="222" rx="10" ry="20" fill="#CAB7F4" stroke="#36244F"/>
+    <path d="M184 215 v2 M184 227 v2" stroke="#4E3968" stroke-width="5"/>
+    <g data-bone="flash">
+      <path d="M164 202 l-10 18 h11 l-9 19" stroke="#FF9914" stroke-width="6"/>
+      <path d="M164 202 l-10 18 h11 l-9 19" stroke="#FFF8C8" stroke-width="2.4"/>
+    </g>
+  </g>
+  <g id="diverged">
+    <path data-rim="14" d="M149 191 h22 v24 l18 28 q4 7 -5 7 h-48 q-10 0 -5 -8 l18 -28Z" fill="url(#glassTint)" stroke="#36244F"/>
+    <rect x="145" y="187" width="30" height="7" rx="3.5" fill="#F8F4FF" stroke="#36244F" stroke-width="2.6"/>
+    <path d="M148 225 h24 l12 19 q3 4 -4 4 h-40 q-7 0 -4 -4Z" fill="#FF9238"/>
+    <ellipse cx="160" cy="225" rx="12" ry="3.2" fill="#FFD48A"/>
+    <circle cx="152" cy="238" r="2.8" fill="#FFF7B2"/><circle cx="165" cy="232" r="2.3" fill="#FFF7B2"/><circle cx="160" cy="242" r="1.8" fill="#FFF7B2"/>
+    <path d="M153 197 V215 L142 234" stroke="#FFFFFF" stroke-width="2.8" opacity=".78"/>
+    <g data-bone="flash"><use href="#fireball" transform="translate(159 179) scale(.53)"/></g>
+  </g>
+  <g id="dizzy">
+    <g data-bone="drift"><path data-rim="10" d="M76 84 Q23 58 91 36 M184 35 Q260 12 251 61" stroke="#EDA530" stroke-width="4"/>
+    <use href="#spark" transform="translate(75 79) scale(1.5)"/><use href="#spark" transform="translate(248 48) scale(1.6)"/></g>
+  </g>
+  <g id="doubt"><path data-rim="19" d="M226 79 h.1 M243 79 h.1 M260 79 h.1" stroke="#7150B6" stroke-width="10"/></g>
+  <g id="chart">
+    <rect data-rim="14" x="98" y="195" width="124" height="65" rx="8" fill="url(#ceramic)" stroke="#36244F" stroke-width="3.6"/>
+    <path d="M108 210 H212 M108 222 H212 M108 234 H212 M108 247 H212" stroke="#E8E0F4" stroke-width="1.4"/>
+    <circle cx="107" cy="202" r="2" fill="#FF7999"/><circle cx="114" cy="202" r="2" fill="#FBD674"/><circle cx="121" cy="202" r="2" fill="#68D391"/>
+  </g>
+  <g id="down">
+    <use href="#chart"/>
+    <path d="M126 246 v-24 M143 246 v-18 M160 246 v-13 M177 246 v-7" stroke="#BA88D0" stroke-width="10"/>
+    <path d="M123 207 L146 217 L160 211 L196 236 M182 236 H196 V223" stroke="#F84E70" stroke-width="5"/>
+  </g>
+  <g id="empty">
+    <path d="M85 232 Q77 171 108 181 Q148 182 144 241 Q127 229 85 232Z" stroke="#36244F" fill="url(#violet)"/>
+    <path d="M92 189 Q106 184 128 190" stroke="#F6EEFF" stroke-width="2.4" opacity=".75"/>
+    <ellipse cx="113" cy="236" rx="30" ry="8" stroke="#36244F" fill="#654B85"/>
+    <path d="M108 235 l-12 20" stroke="#FAB147" stroke-width="5"/>
+    <circle cx="95" cy="256" r="4" fill="url(#gold)" stroke="#8F571B" stroke-width="1.5"/>
+    <path d="M74 188 Q66 194 70 205 M64 182 Q55 192 59 207" stroke="#514164"/>
+  </g>
+  <g id="fire">
+    <g data-bone="flame" data-pivot="157 174">
+      <path data-rim="11" d="M156 174 C128 173 103 141 66 155 L79 162 Q57 159 44 177 L60 175 Q46 184 54 201 L69 191 Q83 205 109 196 L98 190 C122 194 134 175 156 174Z" fill="#FF7C32" stroke="#E44336" stroke-width="3"/>
+      <path d="M145 175 Q109 162 86 166 L94 171 Q73 166 61 181 L74 178 Q68 182 68 189 Q83 180 97 185 L92 181 Q118 186 145 175Z" fill="#FFE15D"/>
+      <path d="M133 175 Q106 169 91 174 Q107 181 133 175Z" fill="#FFFDF0" opacity=".88"/>
+      <path d="M69 142 L62 136 M50 154 L44 152 M86 209 L80 214" stroke="#FF9B36" stroke-width="5"/>
+    </g>
+  </g>
+  <g id="flower">
+    <path d="M-11 6 Q-23 -2 -12 -10 Q-8 -19 1 -13 Q13 -18 14 -6 Q20 9 4 14Z" fill="url(#pink)" stroke="#592D56" stroke-width="2.6"/>
+    <path d="M-8 6 Q-3 -9 11 -10 M-5 1 Q2 -5 6 2 Q1 6 -3 2" stroke="#D14474" stroke-width="2.2"/>
+    <path d="M-9 -9 Q-4 -14 2 -11" stroke="#FFF0F7" stroke-width="2" opacity=".8"/>
+  </g>
+  <g id="flowers" transform="translate(34 10)">
+    <path data-rim="14" d="M149 247 L153 183 L196 201 L237 197 L167 253Z" fill="url(#kraft)" stroke="#36244F"/>
+    <path d="M155 189 L194 205 L229 201 L195 213Z" fill="#FFF9F2" stroke="#D6B99B" stroke-width="1.6"/>
+    <path d="M178 205 Q140 185 159 172 Q183 178 178 205 M192 208 Q216 174 238 182 Q231 202 192 208" fill="#7AC054" stroke="#463554"/>
+    <path d="M161 180 L175 198 M228 186 L202 202" stroke="#B7E88B" stroke-width="1.8" opacity=".75"/>
+    <use href="#flower" transform="translate(205 167)"/><use href="#flower" transform="translate(183 181)"/><use href="#flower" transform="translate(216 187)"/>
+    <circle cx="171" cy="171" r="2.6" fill="#FFFFFF"/><circle cx="195" cy="158" r="2.4" fill="#FFFFFF"/><circle cx="229" cy="174" r="2.6" fill="#FFFFFF"/>
+    <path data-rim="14" d="M167 226 Q152 207 139 223 Q137 239 161 235 L150 249 L163 249 L171 236 L179 249 L191 244 L177 234 Q204 236 193 218 Q183 208 167 226Z" fill="url(#pink)" stroke="#532447"/>
+    <path d="M146 223 Q152 217 160 225 M175 225 Q184 217 189 223" stroke="#FFE6F1" stroke-width="2" opacity=".75"/>
+    <circle cx="167" cy="229" r="8" fill="#FFA2BE" stroke="#532447" stroke-width="3"/>
+    <circle cx="164.5" cy="226.5" r="2.2" fill="#FFF2F8"/>
+  </g>
+  <g id="gain">
+    <use href="#chart"/>
+    <path d="M134 246 v-6 M151 246 v-13 M168 246 v-20 M185 246 v-29" stroke="#76BD4E" stroke-width="10"/>
+    <path d="M120 234 Q165 226 187 206 H171 M187 206 V220" stroke="#468C44" stroke-width="5"/>
+  </g>
+  <g id="hide"><rect data-rim="14" x="48" y="53" width="62" height="211" rx="9" fill="url(#violet)" stroke="#58417A"/><path d="M54 59 H104" stroke="#F8F2FF" stroke-width="2.4" opacity=".72"/><path d="M57 127 L100 88 M58 153 L100 115 M58 218 L100 179" stroke="#FFFFFF" opacity=".28" stroke-width="12"/><use href="#rays" transform="translate(239 179) scale(-1 1)"/></g>
+  <g id="hug"><use href="#rays" transform="translate(71 95)"/><use href="#rays" transform="translate(249 95) scale(-1 1)"/><use href="#heartShape" transform="translate(160 218) scale(.44)"/></g>
+  <g id="launch">
+    <g transform="translate(202 209) rotate(46) scale(.94)">
+      <use href="#fireball" transform="translate(0 58) rotate(180) scale(.52 .72)"/>
+      <path d="M-16 4 Q-37 14 -32 39 L0 31 L32 39 Q37 14 16 4" fill="url(#pink)" stroke="#36244F"/>
+      <path d="M0 -69 Q-39 -32 -16 37 H16 Q39 -32 0 -69" fill="url(#ceramic)" stroke="#36244F"/>
+      <path d="M-10 -34 Q-20 -6 -10 28" stroke="#FFFFFF" stroke-width="3.6" opacity=".82"/>
+      <path d="M0 -69 Q-16 -54 -18 -35 H18 Q16 -54 0 -69Z" fill="url(#pink)" stroke="#36244F"/>
+      <path d="M-5 -58 Q-11 -49 -12 -39" stroke="#FFEBF3" stroke-width="2.4" opacity=".8"/>
+      <path d="M-15 28 H15" stroke="url(#gold)" stroke-width="4.5"/>
+      <circle cy="-10" r="14" fill="url(#gold)" stroke="#36244F" stroke-width="3"/>
+      <circle cy="-10" r="9.5" fill="url(#skyGlass)" stroke="#36244F" stroke-width="2"/>
+      <ellipse cx="-3" cy="-13.5" rx="3.2" ry="2.1" transform="rotate(-28 -3 -13.5)" fill="#FFFFFF" opacity=".92"/>
+      <path d="M0 16 V36" stroke="#36244F" stroke-width="3.2"/>
+    </g>
+  </g>
+
+  <g id="lightbulb">
+    <g data-bone="glint" data-pivot="69 79"><circle cx="69" cy="79" r="35" fill="url(#halo)"/>
+    <path data-rim="12" d="M65 101 Q59 95 53 84 C39 50 93 47 86 80 Q81 93 81 100Z" fill="url(#gold)" stroke="#673B58"/>
+    <path d="M56 67 Q59 57 70 55" stroke="#FFFFFF" stroke-width="3.2" opacity=".88"/>
+    <path d="M70 98 L65 78 Q70 73 75 78 L75 98" stroke="#FFF9D6" stroke-width="2.6"/>
+    <path d="M64 98 H83 Q85 118 69 111Z" fill="url(#metal)" stroke="#36244F"/>
+    <path d="M66 103 H81 M67 108 H80" stroke="#7B6F99" stroke-width="1.8"/>
+    <use href="#rays" transform="translate(49 56)"/></g>
+  </g>
+  <g id="lost"><path data-rim="11" d="M74 99 Q46 77 82 75 C107 80 74 40 47 54 C21 67 94 87 90 59 C86 33 30 39 40 68 C53 87 96 39 69 39 C31 39 36 90 67 80 L56 94 L67 92 L63 101" stroke="#36244F" stroke-width="4"/></g>
+  <g id="morning"><g data-bone="glint" data-pivot="65 61">
+    <circle cx="65" cy="61" r="24" fill="url(#halo)"/>
+    <circle data-rim="12" cx="65" cy="61" r="15" fill="url(#gold)" stroke="#E78C37"/>
+    <ellipse cx="60" cy="56" rx="4.5" ry="3" transform="rotate(-24 60 56)" fill="#FFFDF0" opacity=".86"/>
+    <path d="M65 33 v6 M65 83 v6 M37 61 h6 M87 61 h6 M45 41 l4 4 M81 77 l4 4 M45 81 l4 -4 M81 45 l4 -4" stroke="#FFAB2F" stroke-width="5"/>
+  </g></g>
+  <g id="nope"><use href="#cross" transform="translate(93 217) scale(1.43)"/><use href="#rays" transform="translate(69 190) scale(.75)"/></g>
+  <g id="note">
+    <path data-rim="14" d="M99 229 H221 L239 253 Q241 261 232 261 H88 Q79 261 81 253Z" fill="url(#techBody)" stroke="#36244F"/>
+    <path d="M160 254 L167 264 L161 261 L156 265Z" fill="#FF79B0" stroke="#54274A" stroke-width="1.6"/>
+    <path data-rim="14" d="M101 223 Q125 213 160 226 Q194 212 219 223 L237 252 Q187 245 160 254 Q132 246 83 252Z" fill="url(#ceramic)" stroke="#36244F"/>
+    <path d="M160 226 V253 M102 232 H146 M98 239 H145 M96 246 H144 M174 232 H214 M175 239 H218 M177 246 H221" stroke="#C5B0DF" stroke-width="1.8"/>
+    <g data-bone="pencil" data-pivot="131 217">
+      <path d="M110 188 L120 181 L152 235 L152 245 L143 240Z" fill="url(#gold)" stroke="#36244F" stroke-width="2.8"/>
+      <path d="M143 239 L152 234 L152 245Z" fill="#FFE6C9" stroke="#36244F" stroke-width="1.8"/>
+      <path d="M149 242 L152 245" stroke="#36244F" stroke-width="3.6"/>
+      <path d="M112 191 L121 186" stroke="#FF7CA8" stroke-width="6"/>
+      <path d="M116 196 L124 191" stroke="url(#metal)" stroke-width="3.8"/>
+    </g>
+  </g>
+  <g id="oops"><g data-bone="drip"><use href="#drop" transform="translate(119 178)"/><use href="#drop" transform="translate(201 178)"/><use href="#drop" transform="translate(113 195) scale(.7)"/><use href="#drop" transform="translate(207 195) scale(.7)"/></g></g>
+  <g id="push"><g data-bone="flash"><use href="#fireball" transform="translate(65 158) scale(.57 .9)"/><use href="#fireball" transform="translate(255 158) scale(-.57 .9)"/></g></g>
+  <g id="queue">
+    <g transform="translate(244 219) rotate(9)">
+      <path d="M-15 -22 V21 M15 -22 V21" stroke="#7A5226" stroke-width="3.6"/>
+      <path d="M-15 -22 V21 M15 -22 V21" stroke="url(#gold)" stroke-width="1.8"/>
+      <path data-rim="12" d="M-14 -24 Q-14 -5 -2 0 Q-14 8 -14 22 H14 Q14 8 2 0 Q14 -9 14 -24Z" fill="url(#glassTint)" stroke="#36244F"/>
+      <path d="M-9 -14 H9 L0 -3Z M-11 20 H11 L0 7Z" fill="url(#gold)"/>
+      <path d="M0 -3 V8" stroke="#FFE082" stroke-width="1.6"/>
+      <path d="M-9 -19 Q-9 -10 -4 -6 M-9 17 Q-9 11 -5 8" stroke="#FFFFFF" stroke-width="2" opacity=".88"/>
+      <path d="M-18 -24 H18 M-18 23 H18" stroke="#36244F" stroke-width="11"/>
+      <path d="M-18 -24 H18 M-18 23 H18" stroke="url(#gold)" stroke-width="5.2"/>
+      <path d="M-14 -25.5 H14 M-14 21.5 H14" stroke="#FFFCE8" stroke-width="1.4" opacity=".8"/>
+    </g>
+  </g>
+  <g id="rain">
+    <path data-rim="12" d="M210 68 Q190 50 214 43 Q223 24 238 36 Q261 18 270 42 Q293 44 286 62 Q277 75 256 66 Q239 74 229 66Z" fill="url(#silk)" stroke="#36244F"/>
+    <path d="M216 46 Q226 32 239 39 Q254 27 265 42" stroke="#9B8AE0" stroke-width="2.4" opacity=".68"/>
+    <g data-bone="drip"><use href="#drop" transform="translate(218 82) scale(.6)"/><use href="#drop" transform="translate(239 102) scale(.67)"/><use href="#drop" transform="translate(255 82) scale(.8)"/><use href="#drop" transform="translate(273 106) scale(.59)"/></g>
+  </g>
+  <g id="rerun">
+    <rect data-rim="14" x="98" y="228" width="124" height="30" rx="10" fill="url(#techBody)" stroke="#36244F"/>
+    <path d="M104 232 H216" stroke="#C5B0FF" stroke-width="2" opacity=".65"/>
+    <g data-bone="button" data-pivot="160 246">
+      <path d="M117 222 H203 V234 C202 258 118 258 117 234Z" fill="#5C36A8" stroke="#36244F"/>
+      <ellipse cx="160" cy="222" rx="43" ry="19" fill="url(#violet)" stroke="#36244F"/>
+      <path d="M132 212 Q160 202 188 212" stroke="#FFFFFF" stroke-width="2.6" opacity=".68"/>
+      <path d="M139 222 Q151 207 178 217 L169 217 M181 224 Q170 238 142 227 L152 227" stroke="#FFFFFF" stroke-width="4"/>
+    </g>
+  </g>
+  <g id="sample">
+    <g transform="translate(96 207) rotate(-18)">
+      <rect x="-13" y="-42" width="26" height="69" rx="12" fill="url(#glassTint)" stroke="#36244F"/>
+      <rect x="-17" y="-44" width="34" height="11" rx="5" fill="#F8F4FF" stroke="#36244F"/>
+      <path d="M-9 -14 H9 V14 Q0 30 -9 14Z" fill="#54DEC8"/>
+      <ellipse cx="0" cy="-14" rx="9" ry="2.6" fill="#BDFBF0"/>
+      <circle cx="-3" cy="6" r="2.2" fill="#E8FFFB"/><circle cx="3.5" cy="-2" r="1.8" fill="#E8FFFB"/>
+      <path d="M-7 -30 V12" stroke="#FFFFFF" stroke-width="2.8" opacity=".82"/>
+      <path d="M2 -28 h7 M4 -21 h5 M2 -14 h7" stroke="#539E9A" stroke-width="1.8"/>
+      <g data-bone="drift"><circle cx="-16" cy="-56" r="5" fill="#B5F5EE" stroke="#55B1B3"/><circle cx="-17.5" cy="-57.5" r="1.5" fill="#FFFFFF"/><circle cy="-66" r="3.2" fill="#68E3CE"/></g>
+    </g>
+  </g>
+  <g id="ship">
+    <path data-rim="14" d="M102 209 L117 191 H203 L218 209 V259 H102Z" fill="url(#kraft)" stroke="#36244F"/>
+    <path d="M104 209 L118 193 H202 L216 209Z" fill="#F8DFB2" opacity=".75"/>
+    <path d="M153 192 H167 V224 H153Z" fill="#FFF1BD" stroke="#C5985A" stroke-width="1.5"/>
+    <path d="M102 209 H218" stroke="#36244F"/>
+    <rect x="112" y="232" width="26" height="17" rx="2.5" fill="#FFFDF8" stroke="#8C6639" stroke-width="1.5"/>
+    <path d="M116 237 H134 M116 242 H129 M116 246 H132" stroke="#7E6B58" stroke-width="1.6"/>
+    <use href="#heartShape" transform="translate(189 235) scale(.29)"/>
+  </g>
+  <g id="shock"><use href="#rays" transform="translate(75 149)"/><use href="#rays" transform="translate(245 149) scale(-1 1)"/><path data-rim="17" d="M244 51 l-6 25 M235 90 v1" stroke="#FF9547" stroke-width="10"/></g>
+  <g id="squish" transform="translate(15 5)">
+    <path d="M131 233 L209 182" stroke="#39203D" stroke-width="16"/>
+    <path d="M131 233 L209 182" stroke="url(#gold)" stroke-width="9"/>
+    <path d="M136 227 L198 186" stroke="#FFFCE6" stroke-width="2.2" opacity=".78"/>
+    <g transform="translate(216 182) rotate(-37)">
+      <rect x="-23" y="-33" width="46" height="67" rx="12" fill="url(#pink)" stroke="#36244F"/>
+      <path d="M-16 -26 V-9" stroke="#FFEBF3" stroke-width="3.2" opacity=".78"/>
+      <path d="M-21 0 H21" stroke="url(#gold)" stroke-width="14"/>
+      <path d="M-19 -4 H19 M-19 4 H19" stroke="#E09428" stroke-width="1.4" opacity=".65"/>
+      <ellipse cy="24" rx="21" ry="12" fill="#EE6EA8" stroke="#36244F"/>
+      <use href="#spark" transform="translate(0 24) scale(.75)"/>
+    </g>
+    <ellipse data-rim="10" cx="235" cy="249" rx="15" ry="8" fill="#483665"/><path d="M226 247 l6 5 M232 247 l-6 5 M238 247 l6 5 M244 247 l-6 5" stroke="#FFFFFF" stroke-width="1.6"/>
+  </g>
+  <g id="stop"><use href="#rays" transform="translate(76 174)"/></g>
+  <g id="think"><g data-bone="drift"><path data-rim="16" d="M235 74 C236 50 270 57 259 75 Q245 84 246 92 M246 104 v1" stroke="#36244F" stroke-width="10"/><path d="M235 74 C236 50 270 57 259 75 Q245 84 246 92 M246 104 v1" stroke="#C5B3FF" stroke-width="4.4"/></g></g>
+  <g id="timeout">
+    <path d="M136 254 L131 262 M184 254 L189 262" stroke="#36244F" stroke-width="6.5"/>
+    <path d="M136 254 L131 262 M184 254 L189 262" stroke="url(#gold)" stroke-width="2.8"/>
+    <path d="M160 198 V189 M154 190 H166" stroke="#36244F" stroke-width="4.4"/>
+    <circle cx="138" cy="201" r="13.5" fill="url(#pink)" stroke="#36244F"/>
+    <path d="M131 195 Q136 190 143 193" stroke="#FFF0F7" stroke-width="2.4" opacity=".85"/>
+    <circle cx="182" cy="201" r="13.5" fill="url(#pink)" stroke="#36244F"/>
+    <path d="M176 193 Q182 190 188 195" stroke="#FFF0F7" stroke-width="2.4" opacity=".85"/>
+    <circle data-rim="14" cx="160" cy="229" r="32" fill="url(#pink)" stroke="#36244F"/>
+    <circle cx="160" cy="229" r="25.5" fill="url(#ceramic)" stroke="#8F475A" stroke-width="2.2"/>
+    <path d="M144 215 Q154 206 169 208" stroke="#FFFFFF" stroke-width="2.6" opacity=".85"/>
+    <path d="M160 208 v3 M160 247 v3 M139 229 h3 M178 229 h3 M146 215 l2 2 M174 215 l-2 2 M146 243 l2 -2 M174 243 l-2 -2" stroke="#5E3C56" stroke-width="2.2"/>
+    <path d="M160 229 l-11 -3" stroke="#8F475A" stroke-width="3.2"/>
+    <path data-bone="clock" data-pivot="160 229" d="M160 229 l8 -14" stroke="#36244F" stroke-width="4"/>
+    <circle cx="160" cy="229" r="3.4" fill="url(#gold)" stroke="#36244F" stroke-width="1.5"/>
+    <use href="#drop" transform="translate(204 142)"/>
+  </g>
+  <g id="peek_code">
+    <circle cx="130" cy="151" r="21" fill="url(#glassTint)" opacity=".42"/>
+    <circle cx="190" cy="151" r="21" fill="url(#glassTint)" opacity=".42"/>
+    <path d="M151 150 Q160 144 169 150 M109 148 L95 143 M211 148 L225 143" stroke="#36244F" stroke-width="4.8"/>
+    <path d="M151 150 Q160 144 169 150 M109 148 L95 143 M211 148 L225 143" stroke="url(#gold)" stroke-width="2.4"/>
+    <circle cx="130" cy="151" r="21" stroke="#36244F" stroke-width="5"/>
+    <circle cx="190" cy="151" r="21" stroke="#36244F" stroke-width="5"/>
+    <circle cx="130" cy="151" r="21" stroke="url(#gold)" stroke-width="2.5"/>
+    <circle cx="190" cy="151" r="21" stroke="url(#gold)" stroke-width="2.5"/>
+    <ellipse cx="151.5" cy="154" rx="2.2" ry="3.4" fill="#FFF7D6" stroke="#8C591A" stroke-width="1.1"/>
+    <ellipse cx="168.5" cy="154" rx="2.2" ry="3.4" fill="#FFF7D6" stroke="#8C591A" stroke-width="1.1"/>
+    <g data-bone="glint" data-pivot="160 151">
+      <path d="M118 144 L128 135 M121 153 L137 139 M178 144 L188 135 M181 153 L197 139" stroke="#FFFFFF" stroke-width="3.2" opacity=".88"/>
+    </g>
+    <g data-bone="drift">
+      <path data-rim="10" d="M48 64 L38 74 L48 84 M60 61 L54 87 M66 64 L76 74 L66 84" stroke="url(#gemSpectrum)" stroke-width="4.6"/>
+    </g>
+  </g>
+  <g id="starry_eyes">
+    <g data-bone="glint" data-pivot="58 118"><use href="#spark" transform="translate(58 118) scale(1.65)"/></g>
+    <g data-bone="drift">
+      <use href="#spark" transform="translate(263 108) scale(1.55)"/>
+      <use href="#spark" transform="translate(48 188) scale(.85)"/>
+      <use href="#spark" transform="translate(274 182) scale(.92)"/>
+      <use href="#spark" transform="translate(160 32) scale(.78)"/>
+    </g>
+  </g>
+  <g id="pout_sulky">
+    <g data-bone="flash" data-pivot="244 74">
+      <path data-rim="11" d="M232 64 Q241 72 232 80 M256 64 Q247 72 256 80 M236 60 Q244 69 252 60 M236 84 Q244 75 252 84" stroke="#FF5478" stroke-width="5.2"/>
+    </g>
+    <g data-bone="drift">
+      <path d="M58 148 Q45 138 52 126 M69 162 Q52 158 55 147" stroke="#FF85A1" stroke-width="4.2"/>
+      <path d="M262 148 Q275 138 268 126 M251 162 Q268 158 265 147" stroke="#FF85A1" stroke-width="4.2"/>
+    </g>
+  </g>
+  <g id="clap">
+    <g data-bone="flash" data-pivot="160 202">
+      <use href="#rays" transform="translate(132 194) scale(.78)"/>
+      <use href="#rays" transform="translate(188 194) scale(-.78 .78)"/>
+    </g>
+    <g data-bone="confetti">
+      <use href="#heartShape" transform="translate(62 126) rotate(-22) scale(.32)"/>
+      <use href="#heartShape" transform="translate(258 122) rotate(20) scale(.3)"/>
+      <use href="#spark" transform="translate(78 78) scale(.95)"/>
+      <use href="#spark" transform="translate(242 74) scale(1.05)"/>
+      <use href="#noteShape" transform="translate(52 178) rotate(-14)"/>
+    </g>
+  </g>
+  <g id="gaming">
+    <!-- L/R shoulder bumpers -->
+    <path d="M97 199 Q106 192 122 195 M198 195 Q214 192 223 199" stroke="#36244F" stroke-width="7.5"/>
+    <path d="M99 198 Q108 193 121 195 M199 195 Q212 193 221 198" stroke="url(#metal)" stroke-width="3.2"/>
+    <!-- Sculpted cosmic-violet handheld shell -->
+    <rect data-rim="14" x="84" y="198" width="152" height="60" rx="22" fill="url(#violet)" stroke="#36244F" stroke-width="4"/>
+    <path d="M104 203 H216" stroke="#FAF6FF" stroke-width="2.4" opacity=".78"/>
+    <path d="M104 253 H216" stroke="#7054B8" stroke-width="2.2" opacity=".65"/>
+    <!-- OLED screen bezel & starry gameplay HUD -->
+    <rect x="130" y="205" width="60" height="46" rx="8" fill="#1C1438" stroke="#36244F" stroke-width="3"/>
+    <g data-bone="flash">
+      <rect x="134" y="209" width="52" height="38" rx="4.5" fill="url(#screenDark)"/>
+      <use href="#spark" transform="translate(160 228) scale(.92)"/>
+      <path d="M139 216 h10 M139 222 h6 M172 240 h9" stroke="#67E8F9" stroke-width="2.4"/>
+      <circle cx="144" cy="238" r="1.8" fill="#FF79B0"/><circle cx="177" cy="217" r="1.6" fill="#FBD674"/>
+    </g>
+    <!-- Diagonal OLED glass glare -->
+    <path d="M137 224 L152 211 M141 232 L162 212" stroke="#FFFFFF" stroke-width="2" opacity=".28"/>
+    <!-- Sculpted D-pad, ABXY jewel buttons, speaker dots & green power LED -->
+    <path d="M117 219 v18 M108 228 h18" stroke="#36244F" stroke-width="6.4"/>
+    <path d="M117 219 v18 M108 228 h18" stroke="#F8F3FF" stroke-width="2.8"/>
+    <circle cx="117" cy="228" r="2" fill="#B79DF2"/>
+    <circle cx="203" cy="220" r="3.9" fill="#FF79B0" stroke="#36244F" stroke-width="1.7"/><circle cx="201.9" cy="218.8" r="1.1" fill="#FFF0F7"/>
+    <circle cx="211" cy="228" r="3.9" fill="#FBD674" stroke="#36244F" stroke-width="1.7"/><circle cx="209.9" cy="226.8" r="1.1" fill="#FFFDF0"/>
+    <circle cx="195" cy="228" r="3.9" fill="#67E8F9" stroke="#36244F" stroke-width="1.7"/><circle cx="193.9" cy="226.8" r="1.1" fill="#F0FDFF"/>
+    <circle cx="203" cy="236" r="3.9" fill="#86EFAC" stroke="#36244F" stroke-width="1.7"/><circle cx="201.9" cy="234.8" r="1.1" fill="#F0FFF4"/>
+    <circle cx="195" cy="246" r="1.8" fill="#4ADE80"/>
+    <circle cx="122" cy="245" r="1.2" fill="#5D4494"/><circle cx="126" cy="245" r="1.2" fill="#5D4494"/>
+  </g>
+  <g id="stretch">
+    <g data-bone="drift">
+      <path data-rim="10" d="M34 128 Q24 98 48 80 M286 128 Q296 98 272 80" stroke="#B794F6" stroke-width="4.5"/>
+      <use href="#spark" transform="translate(46 66) scale(.95)"/>
+      <use href="#spark" transform="translate(274 66) scale(.95)"/>
+      <use href="#noteShape" transform="translate(268 152) rotate(14)"/>
+    </g>
+    <g data-bone="glint" data-pivot="160 40">
+      <use href="#spark" transform="translate(160 36) scale(.85)"/>
+    </g>
+  </g>
+  <g id="nap_bubble">
+    <use href="#pillow"/>
+    <g data-bone="snotBubble" data-pivot="160 174">
+      <circle cx="171" cy="176" r="14.5" fill="url(#glassTint)" stroke="#7BAFE8" stroke-width="2.4"/>
+      <path d="M161 182 Q168 189 179 184" stroke="#E0B8FF" stroke-width="2" opacity=".72"/>
+      <ellipse cx="166.5" cy="170.5" rx="4.6" ry="3.1" transform="rotate(-26 166.5 170.5)" fill="#FFFFFF" opacity=".95"/>
+      <circle cx="176" cy="182" r="1.6" fill="#FFFFFF" opacity=".88"/>
+    </g>
+    <g data-bone="drift">
+      <path data-rim="11" d="M224 84 h12 l-12 13 h13 M244 60 h17 l-16 17 h17" stroke="#6E56B8" stroke-width="4.6"/>
+      <use href="#spark" transform="translate(68 78) scale(.75)"/>
+    </g>
+  </g>
+  <g id="sparkle_tea">
+    <path d="M182 212 Q212 204 202 225 Q199 233 182 232" fill="none" stroke="#36244F" stroke-width="6.2"/>
+    <path d="M183 212 Q209 205 200 224 Q197 231 182 231" fill="none" stroke="#E4D4FF" stroke-width="2.2"/>
+    <rect data-rim="14" x="126" y="202" width="68" height="55" rx="15" fill="url(#violet)" stroke="#36244F"/>
+    <path d="M133 213 V245" stroke="#FFFFFF" stroke-width="3.6" opacity=".48"/>
+    <path d="M130 202 L135 184 L149 198 M190 202 L185 184 L171 198" fill="url(#violet)" stroke="#36244F" stroke-width="3.2"/>
+    <path d="M135 198 L137 190 L144 197 M185 198 L183 190 L176 197" fill="url(#earPink)"/>
+    <ellipse cx="160" cy="203" rx="33" ry="7.2" fill="url(#gold)" stroke="#36244F" stroke-width="2.6"/>
+    <path d="M142 204 Q152 200 162 203 Q170 205 178 202" stroke="#FFFDF5" stroke-width="2.2"/>
+    <use href="#geminiStar" transform="translate(160 232) scale(.56)"/>
+    <g data-bone="drift">
+      <path d="M149 192 q5 -6 0 -11 t2 -10 M160 189 q4 -5 0 -9 t2 -8 M171 192 q-5 -6 0 -11 t-1 -9" stroke="#FFFDF5" stroke-width="2.8" opacity=".9"/>
+    </g>
+    <g data-bone="glint" data-pivot="222 190">
+      <use href="#spark" transform="translate(222 190) scale(.68)"/>
+      <use href="#spark" transform="translate(96 208) scale(.62)"/>
+    </g>
+  </g>
+
+  <!-- === 36 New Refined Expressions (65..100) covering Dev, AI, Emotions, Food & Daily Life === -->
+  <g id="git_merge">
+    <rect data-rim="14" x="108" y="198" width="104" height="60" rx="14" fill="url(#screenDark)" stroke="#36244F" stroke-width="3.6"/>
+    <path d="M116 203 H204" stroke="#8B78E6" stroke-width="2" opacity=".55"/>
+    <path d="M134 244 V216 M186 244 C186 227 154 233 134 220" stroke="#60A5FA" stroke-width="5.2"/>
+    <path d="M186 244 C186 227 154 233 134 220" stroke="#C084FC" stroke-width="2.4"/>
+    <circle cx="134" cy="244" r="6.5" fill="url(#skyGlass)" stroke="#36244F" stroke-width="2.2"/>
+    <circle cx="186" cy="244" r="6.5" fill="url(#pink)" stroke="#36244F" stroke-width="2.2"/>
+    <circle cx="134" cy="214" r="8" fill="url(#emerald)" stroke="#36244F" stroke-width="2.2"/>
+    <path d="M130.5 214 L133.2 216.8 L138 211.5" stroke="#FFFFFF" stroke-width="2.4"/>
+    <g data-bone="glint" data-pivot="186 214"><use href="#spark" transform="translate(186 214) scale(.95)"/></g>
+    <g data-bone="drift"><use href="#spark" transform="translate(88 184) scale(.7)"/><use href="#spark" transform="translate(232 184) scale(.75)"/></g>
+  </g>
+  <g id="terminal_cmd">
+    <rect data-rim="14" x="98" y="196" width="124" height="64" rx="10" fill="url(#screenDark)" stroke="#36244F" stroke-width="3.8"/>
+    <path d="M100 209 H220" stroke="#4D3D8A" stroke-width="2"/>
+    <circle cx="109" cy="202.5" r="2.6" fill="#FF7999"/><circle cx="118" cy="202.5" r="2.6" fill="#FBD674"/><circle cx="127" cy="202.5" r="2.6" fill="#68D391"/>
+    <path d="M110 220 L118 225 L110 230" stroke="#4ADE80" stroke-width="3.2"/>
+    <path d="M124 225 H156" stroke="#A8C7FA" stroke-width="3"/>
+    <g data-bone="flash"><rect x="161" y="220" width="6" height="10" rx="1.5" fill="#4ADE80"/></g>
+    <path d="M110 240 H144 M152 240 H188 M110 249 H134 M142 249 H168" stroke="#C084FC" stroke-width="2.6" opacity=".85"/>
+    <path d="M106 215 L120 201" stroke="#FFFFFF" stroke-width="2" opacity=".2"/>
+  </g>
+  <g id="deploy_cloud">
+    <path data-rim="14" d="M114 252 Q96 252 96 236 Q96 221 112 219 Q116 198 139 198 Q154 184 176 194 Q198 194 204 214 Q224 216 224 234 Q224 252 204 252Z" fill="url(#violet)" stroke="#36244F" stroke-width="3.6"/>
+    <path d="M115 215 Q138 196 176 202 Q196 202 204 216" stroke="#FFFFFF" stroke-width="3" opacity=".62"/>
+    <g data-bone="drift">
+      <path d="M160 244 V212 M147 224 L160 210 L173 224" stroke="#36244F" stroke-width="7.6"/>
+      <path d="M160 244 V212 M147 224 L160 210 L173 224" stroke="url(#gold)" stroke-width="3.8"/>
+      <use href="#spark" transform="translate(106 186) scale(.65)"/><use href="#spark" transform="translate(216 182) scale(.8)"/>
+    </g>
+  </g>
+  <g id="ai_brain">
+    <g data-bone="glint" data-pivot="160 224">
+      <circle cx="160" cy="224" r="34" fill="url(#halo)"/>
+      <circle data-rim="12" cx="160" cy="224" r="24" fill="url(#screenDark)" stroke="#60A5FA" stroke-width="2.8"/>
+      <ellipse cx="160" cy="224" rx="34" ry="11" transform="rotate(-24 160 224)" stroke="url(#gemSpectrum)" stroke-width="2.6"/>
+      <ellipse cx="160" cy="224" rx="34" ry="11" transform="rotate(24 160 224)" stroke="#A8C7FA" stroke-width="2.2" opacity=".82"/>
+      <use href="#geminiStar" transform="translate(160 224) scale(.76)"/>
+    </g>
+    <g data-bone="drift">
+      <circle cx="122" cy="198" r="3" fill="#67E8F9"/><circle cx="198" cy="200" r="3" fill="#F472B6"/>
+      <use href="#spark" transform="translate(76 164) scale(.8)"/><use href="#spark" transform="translate(244 164) scale(.8)"/>
+    </g>
+  </g>
+  <g id="read_docs">
+    <path data-rim="14" d="M96 208 Q126 198 160 212 Q194 198 224 208 L229 255 Q194 247 160 258 Q126 247 91 255Z" fill="url(#techBody)" stroke="#36244F" stroke-width="3.6"/>
+    <path d="M101 205 Q128 196 160 210 Q192 196 219 205 L223 249 Q192 241 160 252 Q128 241 97 249Z" fill="url(#ceramic)" stroke="#36244F" stroke-width="2.6"/>
+    <path d="M160 210 V252" stroke="#9B86D4" stroke-width="2.4"/>
+    <path d="M108 216 H148 M108 224 H146 M108 232 H140 M172 216 H212 M172 224 H210 M172 232 H204" stroke="#B5A4D8" stroke-width="2.2"/>
+    <path d="M180 202 L180 220 L185 216 L190 220 L190 202Z" fill="url(#pink)" stroke="#5C284C" stroke-width="1.5"/>
+    <rect x="110" y="238" width="26" height="6" rx="2" fill="#A8C7FA" opacity=".75"/>
+  </g>
+  <g id="web_search">
+    <circle data-rim="14" cx="160" cy="226" r="32" fill="url(#skyGlass)" stroke="#36244F" stroke-width="3.6"/>
+    <ellipse cx="160" cy="226" rx="16" ry="31" stroke="#E8FAFF" stroke-width="2.2" opacity=".82"/>
+    <path d="M130 216 H190 M129 236 H191 M160 195 V257" stroke="#E8FAFF" stroke-width="2" opacity=".78"/>
+    <path d="M141 206 Q151 198 166 200" stroke="#FFFFFF" stroke-width="3.4" opacity=".85"/>
+    <g data-bone="drift">
+      <path d="M186 232 L198 242 L192 244 L195 251 L190 253 L187 246 L183 249Z" fill="#FFFFFF" stroke="#36244F" stroke-width="2.2"/>
+      <use href="#spark" transform="translate(116 196) scale(.75)"/>
+    </g>
+  </g>
+  <g id="shield_guard">
+    <path data-rim="14" d="M160 190 L204 202 V226 C204 246 184 259 160 266 C136 259 116 246 116 226 V202Z" fill="url(#silk)" stroke="#36244F" stroke-width="3.8"/>
+    <path d="M160 196 L197 206 V225 C197 242 180 253 160 259 C140 253 123 242 123 225 V206Z" fill="url(#techBody)" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M128 209 L158 200" stroke="#FFFFFF" stroke-width="2.8" opacity=".45"/>
+    <use href="#geminiStar" transform="translate(160 227) scale(.82)"/>
+    <g data-bone="glint" data-pivot="196 196"><use href="#spark" transform="translate(196 196) scale(.75)"/></g>
+  </g>
+  <g id="debug_net">
+    <g data-bone="wand" data-pivot="101 212">
+      <path d="M104 234 L82 162" stroke="#36244F" stroke-width="9"/>
+      <path d="M104 234 L82 162" stroke="url(#kraft)" stroke-width="4.5"/>
+      <path data-rim="12" d="M56 150 Q42 120 74 106 Q106 102 106 134 Q106 158 82 162 Q64 166 56 150Z" fill="url(#glassTint)" stroke="#36244F" stroke-width="3.2"/>
+      <path d="M62 120 L98 144 M58 136 L92 154 M76 110 L68 156 M92 114 L84 156" stroke="#FFFFFF" stroke-width="1.4" opacity=".68"/>
+      <ellipse cx="82" cy="158" rx="22" ry="8" transform="rotate(-18 82 158)" fill="none" stroke="url(#gold)" stroke-width="4"/>
+      <circle cx="78" cy="133" r="8.5" fill="url(#crimson)" stroke="#36244F" stroke-width="2.2"/>
+      <path d="M78 125 V141 M74 132 h1 M82 135 h1" stroke="#36244F" stroke-width="2"/>
+    </g>
+  </g>
+  <g id="refactor_broom">
+    <g data-bone="wand" data-pivot="101 212">
+      <path d="M108 242 L74 138" stroke="#36244F" stroke-width="9"/>
+      <path d="M108 242 L74 138" stroke="url(#kraft)" stroke-width="4.5"/>
+      <path data-rim="12" d="M72 156 L50 112 Q68 102 88 108 L92 152Z" fill="url(#gold)" stroke="#6E4420" stroke-width="3.2"/>
+      <path d="M62 116 L74 150 M72 112 L81 148 M82 113 L87 148" stroke="#C8822E" stroke-width="2"/>
+      <path d="M70 153 L93 148" stroke="url(#pink)" stroke-width="6.5"/>
+      <use href="#spark" transform="translate(52 102) scale(.85)"/><use href="#spark" transform="translate(96 104) scale(.65)"/>
+    </g>
+  </g>
+  <g id="database_gem">
+    <path data-rim="14" d="M120 206 V246 C120 258 200 258 200 246 V206Z" fill="url(#techBody)" stroke="#36244F" stroke-width="3.6"/>
+    <ellipse cx="160" cy="206" rx="40" ry="11" fill="url(#violet)" stroke="#36244F" stroke-width="3.4"/>
+    <path d="M120 220 C120 231 200 231 200 220 M120 234 C120 245 200 245 200 234" stroke="#36244F" stroke-width="2.8"/>
+    <path d="M130 212 V246" stroke="#FFFFFF" stroke-width="3.4" opacity=".42"/>
+    <g data-bone="flash">
+      <circle cx="184" cy="218" r="2.6" fill="#4ADE80"/><circle cx="184" cy="232" r="2.6" fill="#67E8F9"/><circle cx="184" cy="246" r="2.6" fill="#F472B6"/>
+    </g>
+    <use href="#spark" transform="translate(160 206) scale(.65)"/>
+  </g>
+  <g id="api_key">
+    <g data-bone="wand" data-pivot="101 212">
+      <path data-rim="12" d="M106 232 L80 156" stroke="#36244F" stroke-width="11"/>
+      <path d="M106 232 L80 156" stroke="url(#gold)" stroke-width="5.5"/>
+      <path d="M98 209 L112 204 M102 220 L114 216" stroke="#36244F" stroke-width="8"/>
+      <path d="M98 209 L112 204 M102 220 L114 216" stroke="url(#gold)" stroke-width="4"/>
+      <circle data-rim="12" cx="76" cy="142" r="19" fill="url(#gold)" stroke="#36244F" stroke-width="3.6"/>
+      <circle cx="76" cy="142" r="10" fill="url(#screenDark)" stroke="#36244F" stroke-width="2"/>
+      <use href="#geminiStar" transform="translate(76 142) scale(.52)"/>
+      <use href="#spark" transform="translate(52 126) scale(.75)"/>
+    </g>
+  </g>
+  <g id="hotfix_bandaid">
+    <g transform="rotate(-14 160 226)">
+      <rect data-rim="14" x="112" y="210" width="96" height="34" rx="17" fill="url(#pink)" stroke="#5C284C" stroke-width="3.6"/>
+      <path d="M124 215 H196" stroke="#FFF2F8" stroke-width="2.6" opacity=".75"/>
+      <rect x="142" y="213" width="36" height="28" rx="6" fill="url(#ceramic)" stroke="#D97D9B" stroke-width="2"/>
+      <circle cx="151" cy="222" r="1.8" fill="#E397AE"/><circle cx="160" cy="222" r="1.8" fill="#E397AE"/><circle cx="169" cy="222" r="1.8" fill="#E397AE"/>
+      <circle cx="151" cy="232" r="1.8" fill="#E397AE"/><circle cx="160" cy="232" r="1.8" fill="#E397AE"/><circle cx="169" cy="232" r="1.8" fill="#E397AE"/>
+    </g>
+    <g data-bone="drip"><use href="#drop" transform="translate(212 142)"/></g>
+  </g>
+  <g id="trophy_win">
+    <path d="M132 204 Q112 204 114 220 Q116 232 134 229 M188 204 Q208 204 206 220 Q204 232 186 229" stroke="#36244F" stroke-width="7"/>
+    <path d="M132 204 Q114 204 116 220 Q118 230 134 228 M188 204 Q206 204 204 220 Q202 230 186 228" stroke="url(#gold)" stroke-width="3.2"/>
+    <path data-rim="14" d="M130 194 H190 L184 224 C180 238 140 238 136 224Z" fill="url(#gold)" stroke="#5E3916" stroke-width="3.6"/>
+    <path d="M138 201 L141 222" stroke="#FFFFFF" stroke-width="3.6" opacity=".78"/>
+    <path d="M153 236 H167 V249 H153Z" fill="url(#gold)" stroke="#5E3916" stroke-width="2.6"/>
+    <rect data-rim="12" x="138" y="248" width="44" height="12" rx="4" fill="url(#silk)" stroke="#36244F" stroke-width="3"/>
+    <path d="M145 253 H175" stroke="url(#gold)" stroke-width="2.2"/>
+    <use href="#geminiStar" transform="translate(160 214) scale(.56)"/>
+    <g data-bone="confetti">
+      <use href="#spark" transform="translate(92 162) scale(.95)"/><use href="#spark" transform="translate(228 158) scale(1.05)"/>
+      <circle cx="110" cy="184" r="3" fill="#FF79B0"/><circle cx="212" cy="180" r="3" fill="#67E8F9"/>
+    </g>
+  </g>
+  <g id="crown_queen">
+    <g transform="translate(160 54) scale(.92) translate(-160 -44)">
+      <path data-rim="12" d="M126 66 L120 34 L142 50 L160 26 L178 50 L200 34 L194 66 Q160 73 126 66Z" fill="url(#gold)" stroke="#4C2E52" stroke-width="3.4"/>
+      <path d="M128 60 Q160 66 192 60" stroke="#FFFCE6" stroke-width="2.6" opacity=".82"/>
+      <circle cx="120" cy="33" r="4" fill="#FFF7D6" stroke="#4C2E52" stroke-width="2"/>
+      <circle cx="160" cy="24" r="4.8" fill="#FFF7D6" stroke="#4C2E52" stroke-width="2"/>
+      <circle cx="200" cy="33" r="4" fill="#FFF7D6" stroke="#4C2E52" stroke-width="2"/>
+      <use href="#geminiStar" transform="translate(160 52) scale(.48)"/>
+      <circle cx="139" cy="57" r="3.4" fill="url(#pink)" stroke="#4C2E52" stroke-width="1.4"/>
+      <circle cx="181" cy="57" r="3.4" fill="url(#skyGlass)" stroke="#4C2E52" stroke-width="1.4"/>
+      <g data-bone="glint" data-pivot="160 24"><use href="#spark" transform="translate(106 38) scale(.75)"/><use href="#spark" transform="translate(216 36) scale(.8)"/></g>
+    </g>
+  </g>
+  <g id="sunglasses_cool">
+    <path d="M150 148 Q160 144 170 148 M104 146 L94 142 M216 146 L226 142" stroke="#36244F" stroke-width="5"/>
+    <path data-rim="10" d="M105 140 H151 Q153 163 130 165 Q106 165 105 140Z" fill="url(#screenDark)" stroke="#36244F" stroke-width="4.2"/>
+    <path data-rim="10" d="M169 140 H215 Q214 165 190 165 Q167 163 169 140Z" fill="url(#screenDark)" stroke="#36244F" stroke-width="4.2"/>
+    <path d="M107 142 H149 M171 142 H213" stroke="url(#gemSpectrum)" stroke-width="2.6"/>
+    <g data-bone="glint" data-pivot="160 152">
+      <path d="M114 156 L128 143 M123 160 L139 145 M178 156 L192 143 M187 160 L203 145" stroke="#FFFFFF" stroke-width="3.2" opacity=".78"/>
+    </g>
+    <g data-bone="drift"><use href="#spark" transform="translate(248 118) scale(.9)"/><use href="#spark" transform="translate(68 124) scale(.7)"/></g>
+  </g>
+  <g id="table_flip">
+    <g transform="rotate(-18 160 222)">
+      <path data-rim="14" d="M96 206 H224 L218 228 H102Z" fill="url(#kraft)" stroke="#36244F" stroke-width="3.8"/>
+      <path d="M104 212 H216" stroke="#FFF4D8" stroke-width="3" opacity=".85"/>
+      <path d="M114 228 L110 256 M206 228 L210 256" stroke="#36244F" stroke-width="9.5"/>
+      <path d="M114 228 L110 256 M206 228 L210 256" stroke="url(#kraft)" stroke-width="4.5"/>
+      <!-- Flying mini teacup & paper tumbling off the flipped desk -->
+      <rect x="184" y="182" width="18" height="15" rx="4" transform="rotate(24 193 189)" fill="url(#ceramic)" stroke="#36244F" stroke-width="2.4"/>
+      <rect x="122" y="184" width="24" height="12" rx="3" transform="rotate(-16 134 190)" fill="url(#violet)" stroke="#36244F" stroke-width="2.4"/>
+    </g>
+    <g data-bone="flash">
+      <use href="#rays" transform="translate(76 186)"/><use href="#rays" transform="translate(246 168) scale(-1 1)"/>
+      <path data-rim="10" d="M236 68 Q245 76 236 84 M258 68 Q249 76 258 84 M240 64 Q247 73 254 64 M240 88 Q247 79 254 88" stroke="#FF4B6B" stroke-width="5"/>
+    </g>
+  </g>
+  <g id="warning_cone">
+    <rect data-rim="14" x="118" y="246" width="84" height="14" rx="5" fill="#FF7C32" stroke="#36244F" stroke-width="3.6"/>
+    <path data-rim="14" d="M152 192 H168 L188 248 H132Z" fill="#FF7C32" stroke="#36244F" stroke-width="3.6"/>
+    <path d="M146 210 H174 L179 224 H141Z M137 235 H183 L186 244 H134Z" fill="#FFFDF8" stroke="#D95D1E" stroke-width="1.6"/>
+    <g data-bone="flash">
+      <path data-rim="11" d="M236 142 L256 176 H216Z" fill="url(#gold)" stroke="#5E2D20" stroke-width="3.2"/>
+      <path d="M236 153 V163 M236 169 V170" stroke="#5E2D20" stroke-width="4"/>
+    </g>
+  </g>
+  <g id="ban_stamp">
+    <g data-bone="wand" data-pivot="101 212">
+      <path data-rim="12" d="M76 154 C76 136 102 136 102 154 L97 184 H81Z" fill="url(#kraft)" stroke="#36244F" stroke-width="3.4"/>
+      <rect data-rim="12" x="66" y="182" width="46" height="16" rx="5" fill="url(#crimson)" stroke="#36244F" stroke-width="3.4"/>
+      <path d="M73 187 H105" stroke="#FFD6D6" stroke-width="2.2" opacity=".82"/>
+    </g>
+    <g data-bone="flash">
+      <circle data-rim="11" cx="164" cy="230" r="24" fill="#FFF0F3" stroke="#E53E51" stroke-width="4"/>
+      <circle cx="164" cy="230" r="18.5" stroke="#F87171" stroke-width="1.8"/>
+      <use href="#cross" transform="translate(164 230) scale(.76)"/>
+    </g>
+  </g>
+  <g id="cry_river">
+    <g data-bone="drip">
+      <path d="M118 164 C112 190 112 224 116 258 L138 258 C134 224 134 190 138 164Z" fill="url(#skyGlass)" opacity=".82" stroke="#4D8BD6" stroke-width="2.2"/>
+      <path d="M182 164 C186 190 186 224 182 258 L204 258 C208 224 208 190 202 164Z" fill="url(#skyGlass)" opacity=".82" stroke="#4D8BD6" stroke-width="2.2"/>
+      <path d="M124 176 V246 M195 176 V246" stroke="#FFFFFF" stroke-width="3" opacity=".72"/>
+      <use href="#drop" transform="translate(96 192) scale(.8)"/><use href="#drop" transform="translate(224 192) scale(.8)"/>
+    </g>
+  </g>
+  <g id="freeze_cold">
+    <g data-bone="drift">
+      <path data-rim="11" d="M58 84 V116 M44 100 H72 M48 90 L68 110 M68 90 L48 110" stroke="#7DD3FC" stroke-width="3.6"/>
+      <path data-rim="11" d="M258 92 V124 M244 108 H272 M248 98 L268 118 M268 98 L248 118" stroke="#BAE6FD" stroke-width="3.4"/>
+      <path data-rim="10" d="M62 192 V214 M51 203 H73 M55 196 L69 210 M69 196 L55 210" stroke="#93C5FD" stroke-width="3"/>
+      <path data-rim="10" d="M256 196 V218 M245 207 H267 M249 200 L263 214 M263 200 L249 214" stroke="#7DD3FC" stroke-width="3"/>
+    </g>
+    <!-- Cute frosty white breath puff + icy rim shards -->
+    <g data-bone="glint" data-pivot="160 182">
+      <path d="M168 178 Q179 170 187 177 Q195 174 196 183 Q190 191 180 188 Q173 189 168 178Z" fill="#E0F7FF" opacity=".88" stroke="#7DD3FC" stroke-width="2"/>
+    </g>
+    <g data-bone="drip">
+      <path data-rim="10" d="M116 42 L123 64 L130 42Z M192 42 L199 62 L206 42Z" fill="url(#skyGlass)" stroke="#3877B8" stroke-width="2.2"/>
+    </g>
+  </g>
+  <g id="heart_broken">
+    <g transform="translate(160 232) scale(1.12)">
+      <path data-rim="12" d="M-2 26 C-74 -5 -30 -58 -1 -28 L-6 -12 L4 0 L-5 14Z" fill="url(#pink)" stroke="#61274E" stroke-width="3.2"/>
+      <path data-rim="12" d="M4 26 L1 12 L10 0 L0 -12 L5 -28 C34 -58 78 -5 4 26Z" fill="url(#pink)" stroke="#61274E" stroke-width="3.2"/>
+      <ellipse cx="-21" cy="-24" rx="8" ry="4.5" transform="rotate(-24 -21 -24)" fill="#FFF2F8" opacity=".85"/>
+    </g>
+    <g data-bone="drip"><use href="#drop" transform="translate(212 146)"/></g>
+  </g>
+  <g id="peace_v">
+    <g data-bone="glint" data-pivot="160 160">
+      <path d="M52 72 V54 H70 M268 72 V54 H250 M52 246 V264 H70 M268 246 V264 H250" stroke="#A8C7FA" stroke-width="4" opacity=".88"/>
+      <use href="#spark" transform="translate(72 138) scale(1.1)"/><use href="#spark" transform="translate(248 134) scale(1.2)"/>
+    </g>
+    <g data-bone="drift">
+      <use href="#heartShape" transform="translate(246 86) rotate(18) scale(.28)"/>
+      <use href="#heartShape" transform="translate(72 94) rotate(-22) scale(.24)"/>
+    </g>
+  </g>
+  <g id="drink_water">
+    <path data-rim="14" d="M134 200 H186 L180 255 Q160 264 140 255Z" fill="url(#glassTint)" stroke="#36244F" stroke-width="3.4"/>
+    <path d="M137 214 H183 L179 252 Q160 260 141 252Z" fill="url(#skyGlass)" opacity=".88"/>
+    <ellipse cx="160" cy="214" rx="23" ry="4.8" fill="#DDF9FF" stroke="#6BBCE8" stroke-width="1.5"/>
+    <!-- Floating ice cubes & lemon wedge -->
+    <rect x="144" y="218" width="12" height="11" rx="2.5" transform="rotate(-12 150 223)" fill="#FFFFFF" opacity=".78" stroke="#8AD2F5" stroke-width="1.4"/>
+    <rect x="163" y="222" width="11" height="10" rx="2.5" transform="rotate(14 168 227)" fill="#FFFFFF" opacity=".75" stroke="#8AD2F5" stroke-width="1.4"/>
+    <path d="M167 205 A11 11 0 0 1 182 214 L169 214Z" fill="url(#gold)" stroke="#D99B26" stroke-width="1.6"/>
+    <path d="M141 206 L144 246" stroke="#FFFFFF" stroke-width="3.4" opacity=".82"/>
+    <g data-bone="glint" data-pivot="206 196"><use href="#spark" transform="translate(206 196) scale(.75)"/><use href="#spark" transform="translate(114 204) scale(.62)"/></g>
+  </g>
+  <g id="cake_party">
+    <g transform="translate(0 12)">
+      <ellipse data-rim="12" cx="160" cy="254" rx="48" ry="10" fill="url(#ceramic)" stroke="#36244F" stroke-width="3.2"/>
+      <path data-rim="14" d="M126 218 H194 V248 Q160 258 126 248Z" fill="#FFF9F0" stroke="#36244F" stroke-width="3.4"/>
+      <path d="M128 232 H192" stroke="#FF82B0" stroke-width="5.5"/>
+      <path d="M124 218 Q134 226 144 218 Q154 227 164 218 Q174 226 184 218 Q192 224 196 218 Q192 208 160 208 Q128 208 124 218Z" fill="#FFFFFF" stroke="#D97D9B" stroke-width="2"/>
+      <path d="M142 209 C136 198 148 192 152 204 C150 210 144 211 142 209Z M178 209 C184 198 172 192 168 204 C170 210 176 211 178 209Z" fill="url(#crimson)" stroke="#61274E" stroke-width="1.8"/>
+      <rect x="157" y="192" width="6" height="16" rx="2" fill="url(#skyGlass)" stroke="#36244F" stroke-width="2"/>
+      <g data-bone="flash"><path d="M160 179 Q166 186 160 191 Q154 186 160 179Z" fill="url(#gold)" stroke="#F46B2B" stroke-width="1.6"/></g>
+    </g>
+  </g>
+  <g id="ramen_night">
+    <path data-rim="14" d="M116 214 H204 C202 246 186 260 160 260 C134 260 118 246 116 214Z" fill="url(#crimson)" stroke="#36244F" stroke-width="3.6"/>
+    <path d="M124 226 H196 M132 238 H188" stroke="url(#gold)" stroke-width="2.4" opacity=".88"/>
+    <ellipse cx="160" cy="214" rx="43" ry="11" fill="#FFD98A" stroke="#36244F" stroke-width="3"/>
+    <path d="M132 214 Q142 206 152 214 Q162 206 172 214 Q182 208 188 214" stroke="#E09428" stroke-width="3"/>
+    <!-- Narutomaki pink swirl & soft-boiled egg -->
+    <circle cx="144" cy="211" r="8.5" fill="#FFFFFF" stroke="#E56B98" stroke-width="2"/>
+    <path d="M144 211 Q147 208 144 206 Q140 207 141 212 Q144 215 148 212" stroke="#FF75A8" stroke-width="1.8"/>
+    <ellipse cx="176" cy="212" rx="9" ry="6.5" fill="#FFFFFF" stroke="#C8822E" stroke-width="1.8"/>
+    <circle cx="176" cy="212" r="4" fill="#FFA826"/>
+    <!-- Chopsticks -->
+    <path d="M174 202 L212 184 M176 208 L215 194" stroke="#36244F" stroke-width="4.4"/>
+    <path d="M174 202 L212 184 M176 208 L215 194" stroke="url(#kraft)" stroke-width="2"/>
+    <g data-bone="drift"><path d="M146 198 q5 -6 0 -11 t2 -10 M164 196 q-5 -6 0 -11 t-1 -9" stroke="#FFFFFF" stroke-width="2.8" opacity=".88"/></g>
+  </g>
+  <g id="donut_treat">
+    <circle data-rim="14" cx="160" cy="226" r="34" fill="url(#cookieGrad)" stroke="#5E3546" stroke-width="3.8"/>
+    <path d="M128 224 C128 202 146 193 160 193 C178 193 192 206 192 224 Q184 232 176 226 Q168 234 160 227 Q152 234 144 226 Q136 232 128 224Z" fill="url(#pink)" stroke="#D94B7F" stroke-width="2"/>
+    <circle cx="160" cy="226" r="11.5" fill="#FFF9F6" stroke="#5E3546" stroke-width="3.2"/>
+    <path d="M141 206 l4 -2 M155 201 l4 2 M172 204 l3 3 M182 215 l-3 3 M138 216 l3 3" stroke="#FFFDF0" stroke-width="3"/>
+    <path d="M148 209 l3 -2 M165 206 l3 2 M177 219 l-3 2" stroke="#67E8F9" stroke-width="2.6"/>
+    <use href="#spark" transform="translate(204 202) scale(.75)"/>
+  </g>
+  <g id="ice_cream">
+    <g data-bone="wand" data-pivot="101 212">
+      <path data-rim="12" d="M72 172 H102 L92 224 L82 224Z" fill="url(#kraft)" stroke="#5C3628" stroke-width="3.2"/>
+      <path d="M76 184 L96 198 M79 198 L94 210 M96 184 L78 198" stroke="#B87A40" stroke-width="1.6"/>
+      <path data-rim="12" d="M68 172 Q68 158 87 158 Q106 158 106 172Z M73 160 Q74 145 87 145 Q100 145 101 160Z M79 147 Q84 130 89 132 Q93 139 95 147Z" fill="url(#violet)" stroke="#36244F" stroke-width="2.8"/>
+      <path d="M75 166 Q84 162 96 166 M80 153 Q86 150 93 153" stroke="#FFF6FF" stroke-width="2.4" opacity=".85"/>
+      <use href="#spark" transform="translate(88 128) scale(.72)"/>
+    </g>
+  </g>
+  <g id="energy_drink">
+    <rect data-rim="14" x="137" y="196" width="46" height="62" rx="10" fill="url(#screenDark)" stroke="#36244F" stroke-width="3.6"/>
+    <ellipse cx="160" cy="197" rx="22" ry="5" fill="url(#metal)" stroke="#36244F" stroke-width="2.4"/>
+    <path d="M139 212 H181 M139 246 H181" stroke="url(#gemSpectrum)" stroke-width="3.4"/>
+    <path d="M144 205 V251" stroke="#FFFFFF" stroke-width="3" opacity=".32"/>
+    <g data-bone="flash">
+      <path d="M163 215 L152 230 H161 L157 244 L169 227 H160Z" fill="url(#gold)" stroke="#FFFFFF" stroke-width="1.4"/>
+    </g>
+    <g data-bone="drift">
+      <circle cx="152" cy="186" r="2.8" fill="#67E8F9"/><circle cx="167" cy="182" r="2.2" fill="#C084FC"/>
+      <use href="#spark" transform="translate(198 202) scale(.72)"/>
+    </g>
+  </g>
+  <g id="camera_snap">
+    <rect data-rim="14" x="108" y="202" width="104" height="56" rx="13" fill="url(#violet)" stroke="#36244F" stroke-width="3.8"/>
+    <path d="M126 202 L134 191 H158 L164 202Z" fill="url(#techBody)" stroke="#36244F" stroke-width="3"/>
+    <rect x="180" y="195" width="16" height="7" rx="3" fill="url(#pink)" stroke="#36244F" stroke-width="2.2"/>
+    <path d="M114 212 H206" stroke="#FFFFFF" stroke-width="2.2" opacity=".55"/>
+    <circle cx="160" cy="231" r="19" fill="url(#metal)" stroke="#36244F" stroke-width="3.2"/>
+    <circle cx="160" cy="231" r="13" fill="url(#screenDark)" stroke="#60A5FA" stroke-width="2"/>
+    <circle cx="155" cy="226" r="3.6" fill="#FFFFFF" opacity=".88"/><circle cx="165" cy="236" r="2" fill="#A8C7FA"/>
+    <rect x="184" y="213" width="16" height="10" rx="3" fill="url(#gold)" stroke="#36244F" stroke-width="2"/>
+    <g data-bone="flash"><use href="#spark" transform="translate(192 218) scale(1.25)"/></g>
+  </g>
+  <g id="draw_palette">
+    <path data-rim="14" d="M114 226 C114 200 144 194 176 200 C206 206 212 232 198 248 C184 262 152 258 148 244 C146 236 136 244 126 244 C116 244 114 236 114 226Z" fill="url(#kraft)" stroke="#4E3124" stroke-width="3.6"/>
+    <circle cx="132" cy="233" r="6" fill="#FFF9F6" stroke="#4E3124" stroke-width="2.4"/>
+    <circle cx="134" cy="214" r="6.5" fill="url(#pink)"/><circle cx="154" cy="208" r="6.5" fill="url(#gold)"/>
+    <circle cx="176" cy="212" r="6.5" fill="url(#skyGlass)"/><circle cx="192" cy="225" r="6.5" fill="url(#violet)"/>
+    <circle cx="182" cy="242" r="6.5" fill="url(#emerald)"/>
+    <g data-bone="pencil" data-pivot="131 217">
+      <path d="M196 184 L212 174 L172 236 L166 231Z" fill="url(#techBody)" stroke="#36244F" stroke-width="2.6"/>
+      <path d="M172 236 L166 231 L160 243Z" fill="url(#pink)" stroke="#36244F" stroke-width="2"/>
+    </g>
+  </g>
+  <g id="sing_mic">
+    <g data-bone="wand" data-pivot="101 212">
+      <path d="M104 232 L84 170" stroke="#36244F" stroke-width="11"/>
+      <path d="M104 232 L84 170" stroke="url(#techBody)" stroke-width="6"/>
+      <path d="M90 190 L98 187" stroke="url(#gold)" stroke-width="4"/>
+      <circle data-rim="12" cx="80" cy="156" r="16" fill="url(#metal)" stroke="#36244F" stroke-width="3.4"/>
+      <path d="M66 161 L94 151" stroke="url(#gold)" stroke-width="4"/>
+      <path d="M72 148 Q80 144 88 148 M71 155 H89" stroke="#7A6E9C" stroke-width="1.6"/>
+    </g>
+    <g data-bone="drift">
+      <use href="#noteShape" transform="translate(52 128) rotate(-16)"/>
+      <use href="#noteShape" transform="translate(254 114) rotate(18)"/>
+      <use href="#spark" transform="translate(242 164) scale(.8)"/>
+    </g>
+  </g>
+  <g id="gift_box">
+    <rect data-rim="14" x="116" y="208" width="88" height="50" rx="8" fill="url(#violet)" stroke="#36244F" stroke-width="3.6"/>
+    <rect data-rim="12" x="111" y="198" width="98" height="16" rx="5" fill="#B596FA" stroke="#36244F" stroke-width="3.4"/>
+    <rect x="152" y="198" width="16" height="60" fill="url(#pink)" stroke="#5E284A" stroke-width="2.2"/>
+    <path d="M160 198 C144 180 126 192 144 200 C152 203 158 200 160 198 C162 200 168 203 176 200 C194 192 176 180 160 198Z" fill="url(#pink)" stroke="#5E284A" stroke-width="2.6"/>
+    <circle cx="160" cy="197" r="5" fill="#FFE0EC" stroke="#5E284A" stroke-width="2"/>
+    <g data-bone="drift"><use href="#spark" transform="translate(106 182) scale(.8)"/><use href="#spark" transform="translate(216 182) scale(.85)"/></g>
+  </g>
+  <g id="star_jar">
+    <rect x="148" y="186" width="24" height="11" rx="3" fill="url(#kraft)" stroke="#5A3724" stroke-width="2.6"/>
+    <path data-rim="14" d="M144 197 H176 V206 Q190 212 190 226 V246 Q190 258 176 258 H144 Q130 258 130 246 V226 Q130 212 144 206Z" fill="url(#screenDark)" stroke="#36244F" stroke-width="3.6"/>
+    <path d="M137 220 V248" stroke="#FFFFFF" stroke-width="3" opacity=".48"/>
+    <g data-bone="glint" data-pivot="160 232">
+      <use href="#spark" transform="translate(148 228) scale(.75)"/>
+      <use href="#spark" transform="translate(172 224) scale(.68)"/>
+      <use href="#geminiStar" transform="translate(160 242) scale(.52)"/>
+      <circle cx="145" cy="246" r="2.2" fill="#A8C7FA"/><circle cx="176" cy="244" r="2.2" fill="#F472B6"/>
+    </g>
+  </g>
+  <g id="umbrella_rain">
+    <g data-bone="wand" data-pivot="101 212">
+      <path d="M102 232 L78 112" stroke="#36244F" stroke-width="6"/>
+      <path d="M102 232 Q105 244 95 245 Q88 245 89 238" stroke="url(#gold)" stroke-width="4.2"/>
+      <path data-rim="14" d="M26 130 C32 76 118 64 136 112 Q118 106 102 117 Q84 108 66 121 Q46 115 26 130Z" fill="url(#violet)" stroke="#36244F" stroke-width="3.4"/>
+      <path d="M78 82 Q68 102 66 121 M78 82 Q96 98 102 117" stroke="#6B51B5" stroke-width="2"/>
+      <path d="M44 110 Q60 90 78 86" stroke="#FFFFFF" stroke-width="3" opacity=".68"/>
+      <circle cx="76" cy="78" r="3.8" fill="url(#gold)" stroke="#36244F" stroke-width="1.8"/>
+    </g>
+    <g data-bone="drip"><use href="#drop" transform="translate(42 152) scale(.62)"/><use href="#drop" transform="translate(262 94) scale(.68)"/><use href="#drop" transform="translate(244 120) scale(.56)"/></g>
+  </g>
+  <g id="math_calc">
+    <rect data-rim="14" x="122" y="196" width="76" height="64" rx="10" fill="url(#violet)" stroke="#36244F" stroke-width="3.6"/>
+    <rect x="130" y="204" width="60" height="17" rx="4" fill="#1F2937" stroke="#36244F" stroke-width="2.2"/>
+    <path d="M168 213 H184 M156 213 H162" stroke="#67E8F9" stroke-width="2.6"/>
+    <rect x="131" y="227" width="12" height="10" rx="2.5" fill="#FFFDF8" stroke="#5D4894" stroke-width="1.5"/>
+    <rect x="147" y="227" width="12" height="10" rx="2.5" fill="#FFFDF8" stroke="#5D4894" stroke-width="1.5"/>
+    <rect x="163" y="227" width="12" height="10" rx="2.5" fill="#FFFDF8" stroke="#5D4894" stroke-width="1.5"/>
+    <rect x="179" y="227" width="11" height="25" rx="2.5" fill="url(#pink)" stroke="#5D4894" stroke-width="1.5"/>
+    <rect x="131" y="242" width="12" height="10" rx="2.5" fill="#FFFDF8" stroke="#5D4894" stroke-width="1.5"/>
+    <rect x="147" y="242" width="12" height="10" rx="2.5" fill="#FFFDF8" stroke="#5D4894" stroke-width="1.5"/>
+    <rect x="163" y="242" width="12" height="10" rx="2.5" fill="url(#gold)" stroke="#5D4894" stroke-width="1.5"/>
+    <g data-bone="drift">
+      <path data-rim="10" d="M58 76 H76 L64 88 L76 100 H58" stroke="#A78BFA" stroke-width="4.2"/>
+      <path data-rim="10" d="M244 74 H266 M250 74 V96 M260 74 V96" stroke="#60A5FA" stroke-width="4"/>
+    </g>
+  </g>
+  <g id="detective_clue">
+    <!-- Cute classic deerstalker detective hat nestled snugly on head between cat ears -->
+    <g transform="translate(0 15)">
+      <path data-rim="12" d="M108 66 Q160 44 212 66 Q188 78 160 74 Q132 78 108 66Z" fill="#9E6E42" stroke="#36244F" stroke-width="3.2"/>
+      <path data-rim="12" d="M120 62 C124 30 196 30 200 62 Q160 70 120 62Z" fill="url(#kraft)" stroke="#36244F" stroke-width="3.4"/>
+      <path d="M136 38 Q160 46 184 38 M128 50 Q160 58 192 50 M148 34 V64 M172 34 V64" stroke="#A87442" stroke-width="1.8" opacity=".7"/>
+      <circle cx="160" cy="34" r="4.5" fill="#7D522D" stroke="#36244F" stroke-width="2"/>
+    </g>
+    <g data-bone="glint" data-pivot="246 86"><use href="#spark" transform="translate(246 86) scale(1.15)"/></g>
+  </g>
+  <clipPath id="deskEdge"><path d="M0 0 H320 V300 H0Z"/></clipPath>
+</defs>
+
+<g data-bone="root" data-pivot="160 225">
+  <g data-bone="orbit" data-z="-1.1" data-pivot="160 162">
+    <ellipse cx="160" cy="162" rx="143" ry="143" fill="url(#halo)"/>
+    <ellipse cx="160" cy="162" rx="132" ry="95" stroke="#E6D6FF" stroke-width="2" opacity=".34"/>
+    <use href="#spark" transform="translate(28 162) scale(.55)"/><use href="#spark" transform="translate(292 162) scale(.55)"/>
+  </g>
+  <!-- Keep the orbit at stage scale and centre the portrait inside the rim. -->
+  <g transform="translate(-8 5.5) scale(1.05)">
+  <g data-bone="back" data-z="-.85" data-pivot="160 113">
+    <path data-rim="15" d="M101 104 Q145 35 219 98 L241 206 Q266 268 202 271 H118 Q54 268 81 204Z" fill="url(#hair)" stroke="#36244F"/>
+    <path d="M97 136 H223 L234 242 Q175 278 85 240Z" fill="#5D4BB8" opacity=".78"/>
+  </g>
+  <g data-bone="tailL" data-z="-.75" data-pivot="103 136"><use href="#tress"/></g>
+  <g data-bone="tailR" data-z="-.75" data-pivot="217 136"><use href="#tress" transform="translate(320 0) scale(-1 1)"/></g>
+  <!-- Follow the head, but draw behind the moving sleeves. -->
+  <g data-bone="ringlets" data-pivot="160 176">
+    <g data-bone="lockL" data-z=".58" data-pivot="92 160"><use href="#ringlet"/></g>
+    <g data-bone="lockR" data-z=".58" data-pivot="231 160"><use href="#loopLock"/></g>
+  </g>
+  <g data-bone="shoulders" data-z="-.35" data-pivot="160 204">
+    <!-- Shoulder pivots behind the halter. -->
+    <path data-rim="13" d="M135.5 214.5 C136 205.8 142 199.8 150 198.2 H170 C178 199.8 184 205.8 184.5 214.5 L181 226 H139Z" fill="url(#skin)" stroke="#36244F" stroke-width="2.3"/>
+    <path d="M140.5 205.5 Q160 201.5 179.5 205.5 Q166 212 160 216.5Z" fill="#F9C4C0" opacity=".44"/>
+  </g>
+  <!-- Rear sleeves tuck behind the bodice. -->
+  <g data-bone="backArms">
+    <g data-bone="backArmL" data-pivot="0 0"><use data-slot="arm"/></g>
+    <g data-bone="backArmR" data-pivot="0 0"><use data-slot="arm"/></g>
+  </g>
+  <g data-bone="neck" data-z="-.05" data-pivot="160 191">
+    <!-- Shorter, thicker, cute chibi anime neck flowing seamlessly into snug mandarin collar -->
+    <path data-rim="12" d="M152.3 184.5 H167.7 C167.6 188.6 168.2 191.4 169.6 194.2 L160 198.8 L150.4 194.2 C151.8 191.4 152.4 188.6 152.3 184.5Z" fill="url(#skin)"/>
+    <path d="M152.3 188.6 Q160 192.2 167.7 188.6 C167.1 191.2 164 192.8 160 193.1 C156 192.8 152.9 191.2 152.3 188.6Z" fill="#F7B3B8" opacity=".55"/>
+    <path d="M152.3 188 C152.3 190.4 151.8 192.3 150.5 194 M167.7 188 C167.7 190.4 168.2 192.3 169.5 194" stroke="#36244F" stroke-width="2.05"/>
+  </g>
+  <!-- The desk masks the lower part of the unchanged outfit. -->
+  <g data-bone="outfitFrame" clip-path="url(#deskEdge)">
+  <g data-bone="body" data-z="-.15" data-pivot="160 236">
+    <!-- Side ribbons and two tiers of scalloped white lining. -->
+    <path data-rim="14" d="M137 244 L102 265 L111 271 L139 251Z M183 244 L218 265 L209 271 L181 251Z" fill="url(#ribbonViolet)" stroke="#36244F" stroke-width="2.3"/>
+    <path d="M136 246 L105 265 L110 268 M184 246 L215 265 L210 268" stroke="url(#binding)" stroke-width="1.7"/>
+    <use href="#geminiStar" transform="translate(105 271) rotate(14) scale(.21)"/>
+    <use href="#geminiStar" transform="translate(215 271) rotate(-14) scale(.21)"/>
+    <path data-rim="15" d="M110 266 Q114 275.5 123 274.5 Q129 281.5 139 278.5 Q146 284 155 280.5 Q160 284.8 165 280.5 Q174 284 181 278.5 Q191 281.5 197 274.5 Q206 275.5 210 266 L195 251 H125Z" fill="url(#petticoat)" stroke="#36244F" stroke-width="2.6"/>
+    <path d="M114 265 Q120 273 129 270 Q136 277 145 274 Q152 279 160 276 Q168 279 175 274 Q184 277 191 270 Q200 273 206 265" stroke="#C5B9E8" stroke-width="1.8"/>
+    <path d="M114 263 Q120 271 129 268 Q136 275 145 272 Q152 277 160 274 Q168 277 175 272 Q184 275 191 268 Q200 271 206 263 L187 246 H133Z" fill="#FFFFFF" stroke="#473563" stroke-width="2.1"/>
+    <path d="M137 252 L129 268 M143 256 L140 271 M154 263 L153 274 M166 263 L167 274 M177 256 L180 271 M183 252 L191 268" stroke="#B5A9D8" stroke-width="1.65"/>
+
+    <!-- Indigo split panels, with the same warm edging as the collar and cuffs. -->
+    <path data-rim="14" d="M136 244 Q148 246 160 251 Q172 246 184 244 L213 262 L199 269 L182 249 L185 264 L163 269 L160 265 L157 269 L135 264 L138 249 L121 269 L107 262Z" fill="url(#silk)" stroke="#36244F" stroke-width="2.7"/>
+    <path d="M136 247 L111 262 L121 266 L137 249Z M184 247 L209 262 L199 266 L183 249Z M142 251 L139 262 L156 265Z M178 251 L181 262 L164 265Z" fill="#7564C1" opacity=".48"/>
+    <path d="M160 251 V265" stroke="#342857" stroke-width="1.7"/>
+    <path d="M111 262 L121 266 L137 247 M209 262 L199 266 L183 247 M140 248 L137 262.5 L156.5 267 L160 263 M180 248 L183 262.5 L163.5 267 L160 263" stroke="url(#binding)" stroke-width="2.2"/>
+    <path d="M143 258 l1.2 2.3 2.3 1.2 -2.3 1.2 -1.2 2.3 -1.2 -2.3 -2.3 -1.2 2.3 -1.2Z M177 258 l1.2 2.3 2.3 1.2 -2.3 1.2 -1.2 2.3 -1.2 -2.3 -2.3 -1.2 2.3 -1.2Z" fill="#FFE0A3"/>
+    <circle cx="122" cy="259" r="1.2" fill="#FFF3C4" opacity=".9"/>
+    <circle cx="198" cy="259" r="1.2" fill="#FFF3C4" opacity=".9"/>
+    <circle cx="151" cy="260" r="1" fill="#FDE68A" opacity=".82"/>
+    <circle cx="169" cy="260" r="1" fill="#FDE68A" opacity=".82"/>
+
+    <!-- Fitted halter and the small diamond opening above the belt. -->
+    <path d="M160 230 L180 244 Q169 245.5 160 251 Q151 245.5 140 244Z" fill="url(#skin)" stroke="#36244F" stroke-width="2.1"/>
+    <path d="M143 243 L160 231 L177 243 L160 236Z" fill="#F8BEC0"/>
+    <path d="M160 241 q-1.2 1.2 0 3" stroke="#E7A2A5" stroke-width="1.1"/>
+    <path data-rim="14" d="M149 196 Q160 197 171 196 L173 201 Q190 210 189 224 L185 242 Q172 238 160 233 Q148 238 135 242 L131 224 Q130 210 147 201Z" fill="url(#silk)" stroke="#36244F" stroke-width="2.6"/>
+    <path d="M133 220 Q144 210 157 225 Q145 218 134 226Z M187 220 Q176 210 163 225 Q175 218 186 226Z" fill="#8074D2" opacity=".5"/>
+    <path d="M140 215 L160 202 L180 215 Q169 215 160 227 Q151 215 140 215Z" fill="#FFFCF7" stroke="#352552" stroke-width="1.9"/>
+    <path d="M137 217 Q148 214 160 228 Q172 214 183 217" stroke="#D7BEFA" stroke-width="1.3"/>
+
+    <!-- Short shoulder pieces meet the folded V collar. -->
+    <path data-rim="12" d="M148 199 Q133 202 128 211 Q128 216 133 218 Q144 211 160 203 Q176 211 187 218 Q192 216 192 211 Q187 202 172 199Z" fill="url(#collarSilk)" stroke="#36244F" stroke-width="2.25"/>
+    <path d="M131 211 Q136 205 143 204 L139 211 L154 205 M189 211 Q184 205 177 204 L181 211 L166 205" stroke="url(#binding)" stroke-width="2"/>
+    <path d="M133 216 Q147 207 160 203 Q173 207 187 216" stroke="url(#binding)" stroke-width="1.8"/>
+    <path d="M150 193 Q157 193 160 199 Q163 193 170 193 L172 201 Q164 200 160 204 Q156 200 148 201Z" fill="url(#silk)" stroke="#36244F" stroke-width="2.3"/>
+    <path d="M151 194 Q158 195 160 201 Q162 195 169 194" stroke="url(#binding)" stroke-width="1.8"/>
+
+    <!-- Lavender sash, stacked stars and linked waist chain. -->
+    <path d="M133 232 Q147 231 160 225 Q173 231 187 232 L184 244 Q171 240 160 233 Q149 240 136 244Z" fill="url(#ribbonViolet)" stroke="#36244F" stroke-width="2"/>
+    <path d="M136 241 Q149 237 160 231 Q171 237 184 241" stroke="url(#binding)" stroke-width="2.05"/>
+    <use href="#geminiStarSoft" transform="translate(160 214) scale(.35 .39)"/>
+    <use href="#geminiStar" transform="translate(160 229) scale(.46 .5)"/>
+    <path d="M140 247 Q160 267 180 247" stroke="#422B52" stroke-width="4.3"/>
+    <path d="M140 247 Q160 267 180 247" stroke="#FFCB8D" stroke-width="2.6"/>
+    <ellipse cx="145" cy="251.4" rx="2.6" ry="1.6" transform="rotate(36 145 251.4)" fill="#503261" stroke="#FFDB9D" stroke-width="1.15"/>
+    <ellipse cx="151" cy="255" rx="2.6" ry="1.6" transform="rotate(23 151 255)" fill="#503261" stroke="#FFDB9D" stroke-width="1.15"/>
+    <ellipse cx="157" cy="256.8" rx="2.6" ry="1.6" transform="rotate(9 157 256.8)" fill="#503261" stroke="#FFDB9D" stroke-width="1.15"/>
+    <ellipse cx="163" cy="256.8" rx="2.6" ry="1.6" transform="rotate(-9 163 256.8)" fill="#503261" stroke="#FFDB9D" stroke-width="1.15"/>
+    <ellipse cx="169" cy="255" rx="2.6" ry="1.6" transform="rotate(-23 169 255)" fill="#503261" stroke="#FFDB9D" stroke-width="1.15"/>
+    <ellipse cx="175" cy="251.4" rx="2.6" ry="1.6" transform="rotate(-36 175 251.4)" fill="#503261" stroke="#FFDB9D" stroke-width="1.15"/>
+    <path d="M140 247 Q130 256 121 262" stroke="#FFC990" stroke-width="1.8"/>
+    <use href="#geminiStar" transform="translate(121 263) rotate(8) scale(.22)"/>
+    <use href="#geminiStar" transform="translate(160 251) scale(.15)"/>
+    <use href="#geminiStar" transform="translate(140 246) rotate(10) scale(.31)"/>
+    <use href="#geminiStar" transform="translate(180 246) rotate(-10) scale(.31)"/>
+  </g>
+  </g>
+  <g data-bone="head" data-z="0" data-pivot="160 176">
+    <g data-bone="bunL" data-z="-.3" data-pivot="89 109"><use href="#bun"/></g>
+    <g data-bone="bunR" data-z="-.3" data-pivot="231 111"><use href="#bun" transform="translate(320 2) scale(-1 1)"/></g>
+    <g data-bone="earL" data-z="-.2" data-pivot="122 88"><use href="#ear"/></g>
+    <g data-bone="earR" data-z="-.2" data-pivot="198 88"><use href="#ear" transform="translate(320 1) scale(-1 1)"/></g>
+    <g data-bone="face" data-z=".15" data-pivot="160 144">
+      <path d="M98 134 C99 78 221 78 222 134 C227 169 198 190.5 160 190.5 C122 190.5 93 169 98 134Z" fill="url(#faceLight)" stroke="#36244F" stroke-width="3.2"/>
+      <path d="M103 152 Q113 183 160 187.8 Q207 183 217 152 Q207 187.8 160 188.8 Q113 187.8 103 152Z" fill="#FFE0DA" opacity=".85"/>
+      <ellipse cx="160" cy="184.5" rx="9" ry="2.2" fill="#FFFFFF" opacity=".52"/>
+      <circle cx="160" cy="161.2" r="1.25" fill="#E39798" opacity=".78"/>
+    </g>
+    <g data-bone="blush" data-z=".25">
+      <use href="#cheek"/><use href="#cheek" transform="translate(320 0) scale(-1 1)"/>
+      <g data-bone="shy"><ellipse cx="160" cy="162" rx="41" ry="14" fill="url(#flush)"/><path d="M148 159 l-4.5 5.5 M154 159 l-4.5 5.5 M160 159 l-4.5 5.5 M166 159 l-4.5 5.5 M172 159 l-4.5 5.5" stroke="#FF8892" stroke-width="1.65"/></g>
+    </g>
+    <g data-bone="eyeL" data-z=".35" data-pivot="131 151" data-side="L">
+      <use data-slot="eye" transform="translate(131 151)"/>
+    </g>
+    <g data-bone="eyeR" data-z=".35" data-pivot="189 151" data-side="R">
+      <use data-slot="eye" transform="translate(189 151) scale(-1 1)"/>
+    </g>
+    <g data-bone="lashL" data-z=".35"><path d="M115 151 Q131 156 146 151" stroke="#36244F" stroke-width="3.7"/></g>
+    <g data-bone="lashR" data-z=".35"><path d="M174 151 Q189 156 205 151" stroke="#36244F" stroke-width="3.7"/></g>
+    <g data-bone="mouth" data-z=".38" data-pivot="157 173">
+      <g data-bone="restMouth"><use data-slot="mouth" transform="translate(157 173)"/></g>
+      <g data-bone="pokeMouth"><use href="#waveMouth" transform="translate(157 173)"/></g>
+      <g data-bone="talk" data-pivot="157 173"><use data-slot="voice" transform="translate(157 173)"/></g>
+    </g>
+    <g data-bone="templeL" data-z=".58" data-pivot="116 100"><use href="#temple"/></g>
+    <g data-bone="templeR" data-z=".58" data-pivot="204 100"><use href="#temple" transform="translate(320 2) scale(-1 1)"/></g>
+    <g data-bone="bangs" data-z=".68" data-pivot="160 99">
+      <path d="M100 148 C114 139 128 124 139 107 C137 123 142 137 148 147 Q154 145 156 141 Q160 147 165 150 C175 142 181 126 181 107 C192 124 206 139 220 148 L220 98 H100Z" fill="#EE99A6" opacity=".24"/>
+      <!-- Retain the rounded fringe opening and shadow over the original eyebrows. -->
+      <path data-rim="14" d="M97 146 Q97 157 105 164 C68 157 87 72 143 62 Q151 60 157 62 Q169 55 185 61
+               C237 72 252 159 215 166 Q223 158 223 146 C209 138 193 123 181 101 C182 123 175 139 164 147
+               Q159 144 156 138 Q153 143 149 144 C141 135 136 120 139 101 C127 123 111 138 97 146Z" fill="url(#fringeSilk)" stroke="#36244F" stroke-width="2.6"/>
+      <path d="M87 137 C88 104 114 71 141 64 Q122 73 115 88 Q96 105 87 137Z" fill="#C6BDFF" opacity=".61"/>
+      <path d="M205 77 Q225 95 232 123 C226 108 208 96 205 77Z" fill="#CCC4FF" opacity=".64"/>
+      <path d="M97 145 Q99 115 122 87 Q142 60 151 72 C125 74 104 110 97 145Z M223 145 Q205 83 161 73 C170 53 215 98 223 145Z" fill="#6655C4"/>
+      <path d="M97 145 C103 106 127 71 151 72 M161 73 Q195 65 223 145" stroke="#534096" stroke-width="1.6"/>
+      <path d="M152 72 C144 79 139 90 139 101 M165 74 C176 81 181 90 181 101" stroke="#6752AE" stroke-width="1.5"/>
+      <path d="M140 120 C143 132 146 139 149 142 Q153 140 156 136 Q159 142 164 145 C172 138 177 127 178 117 C173 128 166 135 159 133 C151 135 144 129 140 120Z" fill="#F5B8F6" opacity=".68"/>
+      <path d="M101 142 C112 135 122 125 129 114 C124 129 113 139 101 142Z M219 142 C208 135 198 125 191 114 C196 129 207 139 219 142Z" fill="#F5B8F6" opacity=".52"/>
+      <path d="M154 109 C156 122 160 133 164 142" stroke="#5A45A8" stroke-width="1.45" opacity=".82"/>
+      <!-- One broken arc follows each strand across the forehead + crisp angel-ring hair gloss. -->
+      <path d="M100 96 Q103 89 109 84 L114 89 Q111 98 105 101 Q102 100 100 96Z
+               M110 102 L115 93 L119 95 L114 103Z
+               M121 101 L125 94 Q129 97 133 98 L129 106 Q122 106 121 101Z
+               M142 98 L146 99 Q144 104 145 109 Q139 108 142 98Z
+               M148 100 Q156 103 164 101 C166 116 145 114 148 100Z
+               M166 100 L172 98 L172 106 Q170 109 167 110Z
+               M183 98 Q188 97 193 94 L197 102 Q194 105 186 106Z
+               M198 91 L204 89 Q209 92 209 96 L204 100Z
+               M205 85 L209 82 L218 93 Q213 96 205 85Z" fill="#E8E2FF" opacity=".72"/>
+      <path d="M104 95 Q113 85 128 84 M146 89 Q158 92 170 89 M188 85 Q202 86 213 95" stroke="#FFFFFF" stroke-width="1.65" opacity=".56"/>
+      <circle cx="132" cy="96" r="1.4" fill="#FFFFFF" opacity=".72"/>
+      <circle cx="187" cy="96" r="1.4" fill="#FFFFFF" opacity=".72"/>
+    </g>
+    <g transform="translate(6.4 8) scale(.96)">
+    <g data-bone="curl" data-z=".1" data-pivot="154 62">
+      <path data-rim="14" d="M155 63 C125 54 132 25 159 17 C178 11 196 21 196 36 C190 20 169 23 159 34 Q148 46 155 63Z" fill="url(#crown)" stroke="#37214B" stroke-width="2.8"/>
+      <path d="M138 43 C140 30 152 20 166 17 Q152 21 151 27 L159 28 Q155 30 152 36 L145 35Z" fill="#DDD5FF" opacity=".78"/>
+      <path d="M156 35 Q177 14 194 31 Q178 10 156 35Z" fill="#7262CD" opacity=".65"/>
+    </g>
+    </g>
+    <!-- Expressive anime eyebrows drawn gently above fringe edges -->
+    <g data-bone="browL" data-z=".42" data-pivot="130 130"><path d="M118 131 Q128 126 139 130" stroke="#5E3A6E" stroke-width="2.1" opacity=".92"/></g>
+    <g data-bone="browR" data-z=".42" data-pivot="190 130"><path d="M181 130 Q192 126 202 131" stroke="#5E3A6E" stroke-width="2.1" opacity=".92"/></g>
+    <g data-bone="pin" data-z=".78" data-pivot="221 110">
+      <use href="#geminiStar" transform="translate(221 110) rotate(-7) scale(1.12 1.23)"/>
+    </g>
+  </g>
+  <g data-bone="arms" data-z=".65">
+    <g data-bone="armL" data-pivot="0 0"><use data-slot="arm"/></g>
+    <g data-bone="armR" data-pivot="0 0"><use data-slot="arm"/></g>
+    <g data-bone="wristL" data-pivot="0 0"><use data-slot="cuff"/></g>
+    <g data-bone="wristR" data-pivot="0 0"><use data-slot="cuff"/></g>
+  </g>
+  <g data-bone="props" data-z=".85" data-pivot="160 176"><use data-slot="prop"/></g>
+  <g data-bone="grip" data-z=".65">
+    <g data-bone="handL" data-pivot="0 0"><use data-slot="leftHand"/></g>
+    <g data-bone="handR" data-pivot="0 0"><use data-slot="rightHand"/></g>
+  </g>
+  </g>
+</g>
+</svg>
+

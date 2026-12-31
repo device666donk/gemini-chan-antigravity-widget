@@ -1311,7 +1311,7 @@ export function createWidgetRuntime(opts = {}) {
         if (p === '/logo.svg' && req.method === 'GET' && fs.existsSync(LOGO_PATH)) {
           res.writeHead(200, {
             'Content-Type': 'image/svg+xml; charset=utf-8',
-            'Cache-Control': 'public, max-age=86400',
+            'Cache-Control': 'no-cache',
           });
           return res.end(fs.readFileSync(LOGO_PATH));
         }
@@ -1605,7 +1605,7 @@ if (isDirectRun) {
       app.page('/logo.svg', () =>
         new Response(fs.readFileSync(LOGO_PATH), {
           contentType: 'image/svg+xml; charset=utf-8',
-          headers: { 'Cache-Control': 'public, max-age=86400' },
+          headers: { 'Cache-Control': 'no-cache' },
         })
       );
     }

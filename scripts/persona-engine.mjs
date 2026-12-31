@@ -899,7 +899,7 @@ export class PersonaEngine {
       this.focusActive = false;
       this.focusCompleted += 1;
       this.#holdInteraction(now + 12000);
-      const picks = ['trophy_win', 'clap', 'drink_water', 'stretch_yoga'];
+      const picks = ['trophy_win', 'clap', 'drink_water', 'stretch'];
       const st = picks[this.focusCompleted % picks.length];
       this.currentMood = {
         category: 'focus_complete',
@@ -914,7 +914,7 @@ export class PersonaEngine {
       this.#holdInteraction(now + 9000);
       this.currentMood = {
         category: 'focus_break_done',
-        sticker: 'coffee_refill',
+        sticker: 'coffee',
         text: '课间充电完成！准备开启下一轮心流专注了吗喵？',
         motion: 'hop',
         badge: '满血归来',
@@ -942,7 +942,7 @@ export class PersonaEngine {
     if (kind === 'stretch') {
       this.currentMood = {
         category: 'idle_care',
-        sticker: 'stretch_yoga',
+        sticker: 'stretch',
         text: '久坐提醒到啦～站起来转转肩膀、伸个大懒腰再继续写代码喵！',
         motion: 'float',
         badge: '起身伸懒腰',
@@ -978,7 +978,7 @@ export class PersonaEngine {
     } else if (kind === 'low_weekly') {
       this.currentMood = {
         category: 'quota_low',
-        sticker: 'quota_low',
+        sticker: 'quota_panic',
         text: `⚠ 每周额度已低于你设定的 ${vars.threshold}% 预警线（剩余 ${vars.pct}%），建议合理分配火力～`,
         motion: 'shiver',
         badge: '周额预警',
@@ -987,7 +987,7 @@ export class PersonaEngine {
     } else {
       this.currentMood = {
         category: 'quota_low',
-        sticker: 'quota_low',
+        sticker: 'quota_panic',
         text: `⚠ 5小时额度已低于 ${vars.threshold}% 预警线（剩余 ${vars.pct}%，重置 ${vars.reset || '--'}），记得悠着点用喵～`,
         motion: 'shiver',
         badge: '额度预警',

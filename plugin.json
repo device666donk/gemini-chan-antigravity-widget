@@ -1,8 +1,8 @@
 {
   "name": "gemini-chan-widget",
   "displayName": "Gemini 娘反重力挂件",
-  "version": "1.7.0",
-  "description": "基于哈基米 48 表情 + 52 张 Gemini 娘全场景限定表情（共 100 张）重构的反重力陪伴挂件（零 ASAR 侵入、更新不消失）：支持 2.5D 动态骨骼与静态贴纸实时切换、4 套星空主题联动换肤、额度燃速与 7 天交互曲线、番茄钟专注伴学、今日编码战报与全量存档备份。",
+  "version": "1.8.0",
+  "description": "基于哈基米 48 表情 + 52 张 Gemini 娘全场景限定表情（共 100 张）重构的反重力陪伴挂件（零 ASAR 侵入、更新不消失）：流光液态玻璃对话气泡与双行额度卡片、一键隐藏额度与精绘小猫头恢复开关、2.5D 动态骨骼与 2D 贴纸实时切换、二次元粉彩 Bento 控制台、4 套主题联动换肤、额度燃速与 7 天曲线、番茄钟伴学、今日编码战报与原子事务存档备份。",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Gemini-chan Companion Project"

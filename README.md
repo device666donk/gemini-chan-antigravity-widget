@@ -15,8 +15,8 @@
 
 基于 **[Oberitx/hajimi-meme](https://github.com/Oberitx/hajimi-meme)** 的 48 张蓝紫猫耳·粉金异瞳哈基米贴纸风格深度扩展重构（共 **100 款全场景表情**），专为 **Google Antigravity（反重力）** 打造的**双形态 AI 陪伴与剩余额度驾驶舱**：
 
-- **Windows 原生透明悬浮桌宠**（`.NET Framework 4.x WPF`，零第三方依赖，60fps 2.5D 动态骨骼 + 星空毛玻璃对话气泡 + 双行额度胶囊）
-- **Antigravity 官方侧边栏控制台**（`Sidecar UI` + `hooks.json` Agent 生命周期联动 + 零依赖 `MCP Server` + `Skill`）
+- **Windows 原生透明悬浮桌宠**（`.NET Framework 4.x WPF`，零第三方依赖，60fps 2.5D 动态骨骼 + 流光柔雾液态玻璃对话气泡 & 双行额度卡片 + 一键隐藏额度/精绘小猫头恢复开关）
+- **Antigravity 官方二次元可爱风侧边栏控制台**（GitHub 粉彩磨砂 Bento 风格 `Sidecar UI` + `hooks.json` Agent 生命周期联动 + 零依赖 `MCP Server` + `Skill`）
 - **零 `app.asar` 侵入、更新不消失**：全部代码驻留官方插件隔离目录，用户设置、好感度、7 天曲线与战报独立持久化。
 
 ---
@@ -24,9 +24,9 @@
 ## 界面预览
 
 <div align="center">
-  <img src="docs/preview-desktop-widget.png" width="340" alt="Windows 桌面悬浮挂件实拍效果" />
+  <img src="docs/preview-desktop-widget.png" width="760" alt="Windows 桌面悬浮挂件实拍效果" />
   <br />
-  <sub><strong>✨ Windows 原生透明悬浮桌宠实拍</strong>：2.5D 灵动表情 + 蓝紫星空毛玻璃双行额度胶囊（5 小时滑动窗口 & 每周总配额 + 实时倒计时）</sub>
+  <sub><strong>✨ Windows 原生透明悬浮桌宠实拍</strong>：左侧为流光柔雾液态玻璃对话气泡 + 2.5D 灵动表情 + 同风格双窗口额度卡片；右侧为一键隐藏额度后的极简桌宠态（点击右下角精绘 Gemini 小猫头即可恢复）</sub>
 </div>
 
 <br />
@@ -35,7 +35,7 @@
   <tr>
     <td width="50%" align="center">
       <img src="docs/preview-overview.png" alt="总览驾驶舱" /><br />
-      <sub><strong>✦ 总览驾驶舱</strong>：2.5D 骨骼、星空云朵气泡、快捷喊话、双环额度、燃速预测与交互趋势图</sub>
+      <sub><strong>✦ 二次元可爱风总览驾驶舱</strong>：粉彩柔雾 Bento 玻璃卡片、2.5D 骨骼、流光曲尾气泡、双环额度、燃速预测与交互趋势图</sub>
     </td>
     <td width="50%" align="center">
       <img src="docs/preview-focus.png" alt="番茄钟专注与编码战报" /><br />
@@ -49,7 +49,7 @@
     </td>
     <td width="50%" align="center">
       <img src="docs/preview-settings.png" alt="挂件与扫描管理设置弹窗" /><br />
-      <sub><strong>⚙ 设置与扫描管理</strong>：4 套星空皮肤、轮询间隔、悬浮窗外观、预警音效、连接诊断与存档备份</sub>
+      <sub><strong>⚙ 设置与扫描管理</strong>：4 套萌系/暗夜主题皮肤、轮询间隔、悬浮窗外观、预警音效、连接诊断与存档备份</sub>
     </td>
   </tr>
 </table>
@@ -80,8 +80,10 @@
 - **定时健康关怀**：可独立设置 **💧 喝水提醒** 与 **🧘 伸懒腰提醒** 周期，支持一键试听体验。
 - **AI 实时任务活动流 & 今日编码战报**：联动 `GetAllCascadeTrajectories` 与 `hooks.json`（`PreToolUse` / `PostToolUse` / `Stop`），实时展示运行中的 Cascade 任务耗时与最近 20 条动态，自动统计今日 AI 协作时长、完成任务数、抓虫破障数、专注番茄数与 5 类工具分布，支持 **一键复制 Markdown 战报**。
 
-### 4. 🌌 4 套星空主题皮肤 & 全能设置管理
-- **4 套网页↔桌面同步星空主题**：`✦ 蓝紫星空`、`🌸 樱落星云`、`🌌 极光翡翠`、`🌑 深空曜石`，在侧边栏设置弹窗或桌面挂件右键菜单均可一键切换。
+- **一键隐藏额度 & 精绘小猫头恢复开关**：点击额度胶囊右上角隐藏图标即可收起额度面板，进入极简桌面陪伴模式并在表情右下角浮现一只精绘 Q 版 Gemini 星眸猫头，点击小猫头即可恢复额度展示并自动隐藏猫头（本地 + 后端双重持久化，重启不丢失）。
+
+### 4. 🌸 4 套二次元可爱/暗夜主题皮肤 & 全能设置管理
+- **4 套网页↔桌面同步主题**：`✦ 星光云梦`（默认蓝紫粉彩柔雾玻璃）、`🌸 樱花奶雾`（GitHub 樱花个人站风）、`🍀 极光薄荷`（清新薄荷苏打玻璃）、`🌑 深空曜石`（Catppuccin 暗夜玻璃），在侧边栏设置弹窗或桌面挂件右键菜单均可一键切换。
 - **可调扫描与同步频率**：内置 `⚡ 灵敏` / `✦ 均衡` / `🌿 省电` 预设，支持精细调节额度扫描间隔（10–300s）、工作状态检测间隔（1–30s）、界面同步间隔（1–15s）、待机切换频率与连续编码护肝提醒阈值。
 - **外观、诊断与全量备份**：实时同步桌面挂件缩放（65%–180%）、透明度（45%–100%）、置顶、气泡停留时长、全屏隐藏与归位；内置 **连接诊断面板**（RPC 协议/延迟/挂件心跳）与 **全量 JSON 存档导出/导入**（完整保留设置、羁绊等级、收藏、自定义台词、战报与历史曲线）。
 
@@ -136,6 +138,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
 | **左键轻点 Gemini 娘** | 摸摸头（弹簧 Q 弹回弹 + 四角星粒子 + 好感度 +2）；连戳 4 次触发红温/晕乎乎彩蛋 |
 | **按住拖拽** | 自由移动位置（支持仅吸附在 Antigravity 窗口内，或切换全局桌面悬浮） |
 | **左键点击额度胶囊** | 展开 / 收起全部额度桶详情与快捷互动按钮 |
+| **点击卡片右上角隐藏按钮 / 右下角小猫头** | 一键隐藏额度卡片并浮现精绘 Gemini 小猫头；再次点击小猫头恢复额度并隐藏猫头 |
 | **左键点击气泡** | 立即轻柔收起当前对话气泡（鼠标悬停气泡可暂停自动收起） |
 | **鼠标滚轮** | 无级缩放挂件大小（`65% ~ 180%`） |
 | **右键挂件 / 托盘图标** | 切换 4 套星空主题、四大人设、互动、预览额度、2.5D/贴纸切换、置顶、归位、打开控制台 |
@@ -181,7 +184,8 @@ gemini-chan-antigravity-widget/
 ├── install.ps1 / uninstall.ps1   # 一键安装与卸载脚本（含 .bat 快捷入口）
 ├── docs/                         # README 界面预览截图
 ├── assets/
-│   ├── logo.svg                  # 异瞳猫娘 + 四角星矢量徽标
+│   ├── logo.svg                  # 可爱异瞳猫娘头 + 四角星矢量徽标
+│   ├── gemini-cat-head.png       # 隐藏额度模式右下角精绘 Q 版星眸猫头贴纸
 │   ├── gemini-rig.svg            # 共用的 2.5D 分层矢量骨骼与 100 表情道具库
 │   ├── levitate-portrait.png     # 反重力浮空半身静态图
 │   ├── stickers/                 # 100 张高清透明 PNG 贴纸（48 哈基米 + 52 全场景限定）
@@ -196,14 +200,14 @@ gemini-chan-antigravity-widget/
 │   └── mcp-server.mjs            # 零依赖 JSON-RPC stdio MCP 工具服务
 ├── sidecars/gemini-widget/
 │   ├── sidecar.json              # Antigravity AUX_PANE Sidecar 配置
-│   ├── server.mjs                # Sidecar + 127.0.0.1:47920 双模数据中心（含番茄钟/战报/备份 API）
+│   ├── server.mjs                # Sidecar + 127.0.0.1:47920 双模数据中心（含番茄钟/战报/备份/防缓存）
 │   ├── gemini-rig-25d.js         # 原生 SVG + requestAnimationFrame 2.5D 骨骼引擎
-│   └── index.html                # 3-Tab 星空控制台、设置管理弹窗与 100 表情工坊
+│   └── index.html                # 二次元可爱粉彩 Bento 3-Tab 控制台、设置弹窗与 100 表情工坊
 ├── skills/gemini-chan-widget/
 │   └── SKILL.md                  # Antigravity Agent 使用技能说明
 ├── app/
 │   ├── GeminiRig25D.cs           # WPF 矢量绘制与 2.5D 骨骼物理
-│   ├── ThemeAndVisuals.cs        # 4 套星空主题画刷、云朵气泡与动态托盘图标
+│   ├── ThemeAndVisuals.cs        # 4 套液态玻璃主题画刷、一体曲尾气泡与动态托盘图标
 │   ├── AntigravityWindowTracker.cs # Antigravity 宿主窗口吸附追踪器
 │   ├── Program.cs / Models.cs / WidgetWindow.cs
 │   └── GeminiWidget.exe          # 预编译原生 Windows WPF 悬浮挂件

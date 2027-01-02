@@ -24,6 +24,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { PersonaEngine } from '../../scripts/persona-engine.mjs';
 import { QuotaService, getDataDir } from '../../scripts/quota-service.mjs';
+import { writeJsonAtomic, writeJsonBatch } from '../../scripts/widget-store.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PLUGIN_ROOT = path.resolve(__dirname, '..', '..');
@@ -282,15 +283,26 @@ function readJsonSafe(filePath, fallback = null) {
   return fallback;
 }
 
-function writeJsonAtomic(filePath, obj) {
-  try {
-    fs.mkdirSync(path.dirname(filePath), { recursive: true });
-    const tmp = `${filePath}.${process.pid}.${Math.random().toString(36).slice(2, 7)}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(obj, null, 2), 'utf8');
-    fs.renameSync(tmp, filePath);
-  } catch {
-    try { fs.writeFileSync(filePath, JSON.stringify(obj, null, 2), 'utf8'); } catch {}
-  }
+function restoreFocus(raw) {
+  const focusMin = clampInt(raw?.focusMin, 1, 120, 25);
+  const breakMin = clampInt(raw?.breakMin, 1, 30, 5);
+  const idle = {
+    status: 'idle', pausedPhase: 'focus', focusMin, breakMin,
+    mode: String(raw?.mode || (focusMin + '/' + breakMin)),
+    label: String(raw?.label || '').slice(0, 40),
+    startedAt: 0, endsAt: 0, remainingMs: focusMin * 60_000, totalMs: focusMin * 60_000,
+  };
+  if (!['focus', 'break', 'paused'].includes(raw?.status)) return idle;
+  const pausedPhase = raw.pausedPhase === 'break' ? 'break' : 'focus';
+  const phase = raw.status === 'paused' ? pausedPhase : raw.status;
+  const totalMs = (phase === 'focus' ? focusMin : breakMin) * 60_000;
+  if (!Number.isFinite(raw.startedAt) || !Number.isFinite(raw.endsAt) || raw.endsAt <= 0 ||
+      !Number.isFinite(raw.remainingMs)) return idle;
+  return {
+    ...idle, status: raw.status, pausedPhase, totalMs,
+    startedAt: raw.startedAt, endsAt: raw.endsAt,
+    remainingMs: Math.max(0, Math.min(totalMs, raw.remainingMs)),
+  };
 }
 
 function requestHandoff(port, token, reason = 'sidecar_takeover') {
@@ -323,6 +335,27 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+async function readJsonBody(req) {
+  const maxBytes = 4 * 1024 * 1024;
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size <= maxBytes) chunks.push(chunk);
+  }
+  if (size > maxBytes) throw Object.assign(new Error('请求内容过大'), { statusCode: 413 });
+  if (!size) return {};
+  // Decode once so UTF-8 characters split across network packets stay intact.
+  // A broken request must never fall back to a default interaction.
+  let data;
+  try { data = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+  catch { throw Object.assign(new Error('无效的 JSON 请求'), { statusCode: 400 }); }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw Object.assign(new Error('请求内容必须为对象'), { statusCode: 400 });
+  }
+  return data;
+}
+
 export function createWidgetRuntime(opts = {}) {
   const dataDir = opts.dataDir || getDataDir();
   const settingsPath = path.join(dataDir, 'settings.json');
@@ -334,59 +367,41 @@ export function createWidgetRuntime(opts = {}) {
   const exitOnHandoff = Boolean(opts.exitOnHandoff);
   const startedAtMs = Date.now();
 
-  const settings = normalizeSettings(readJsonSafe(settingsPath, {}) || {});
-  let dailyStats = normalizeDailyStats(readJsonSafe(dailyStatsPath, null));
-  let customLines = (() => {
-    const raw = readJsonSafe(customLinesPath, []);
-    return Array.isArray(raw) ? raw : [];
-  })();
+  const focusPath = path.join(dataDir, 'focus.json');
+  let settings, dailyStats, focusState, quotaService, personaEngine;
+  let activeQuotaPollMs, activeActivityPollMs;
 
-  const quotaService = new QuotaService({
-    dataDir,
-    lsAddress: opts.lsAddress,
-    csrfToken: opts.csrfToken,
-    readCli: opts.readCli,
-    cacheTtlMs: quotaCacheTtlForPollSec(settings.quotaPollSec),
-  });
-  const personaEngine = new PersonaEngine({
-    personaId: settings.personaId,
-    petCount: settings.petCount,
-    feedCount: settings.feedCount,
-    focusCompleted: settings.focusCompleted,
-    pinnedSticker: settings.pinnedSticker,
-    customLines,
-    idleCozyMin: settings.idleCozyMin,
-    workCareMin: settings.workCareMin,
-  });
-  personaEngine.reactToQuota(quotaService.getSnapshot(), { force: true });
+  function loadRuntimeState() {
+    settings = normalizeSettings(readJsonSafe(settingsPath, {}));
+    dailyStats = normalizeDailyStats(readJsonSafe(dailyStatsPath, null));
+    focusState = restoreFocus(readJsonSafe(focusPath, null));
+    activeQuotaPollMs = settings.quotaPollSec * 1000;
+    activeActivityPollMs = settings.activityPollSec * 1000;
+    quotaService = new QuotaService({
+      dataDir, lsAddress: opts.lsAddress, csrfToken: opts.csrfToken, readCli: opts.readCli,
+      cacheTtlMs: quotaCacheTtlForPollSec(settings.quotaPollSec),
+    });
+    personaEngine = new PersonaEngine(settings);
+    personaEngine.setCustomLines(readJsonSafe(customLinesPath, []));
+    personaEngine.setFocusActive(focusState.status === 'focus');
+    personaEngine.reactToQuota(quotaService.getSnapshot(), { force: true });
+  }
+  loadRuntimeState();
 
   let lastHookEvent = null;
   let hubServer = null;
   let pollTimer = null;
   let activityTimer = null;
   let pollingActive = false;
-  let activeQuotaPollMs = settings.quotaPollSec * 1000;
-  let activeActivityPollMs = settings.activityPollSec * 1000;
+  let stopped = false;
   let activityInFlight = false;
   let refreshJob = null;
+  const stoppedResponse = Object.freeze({ ok: false, error: '挂件服务已交接' });
   let lastAutoLaunchAt = 0;
   let handoffOccurred = false;
   let lastWidgetPollAt = 0;
 
-  // Pomodoro focus state
-  let focusState = {
-    status: 'idle', // 'idle' | 'focus' | 'break' | 'paused'
-    pausedPhase: 'focus',
-    mode: '25/5',
-    focusMin: 25,
-    breakMin: 5,
-    label: '',
-    startedAt: 0,
-    endsAt: 0,
-    remainingMs: 25 * 60_000,
-    totalMs: 25 * 60_000,
-  };
-
+  let healthResumeAt = 0;
   // Health & quota alert tracking
   let lastWaterReminderAt = Date.now();
   let lastStretchReminderAt = Date.now();
@@ -404,19 +419,10 @@ export function createWidgetRuntime(opts = {}) {
     startedAt: 0,
   };
   let lastActivitySampleAt = 0;
-  let lastStopHookAt = 0;
   let lastHookLogAt = 0;
-
-  function saveSettingsNow() {
-    writeJsonAtomic(settingsPath, settings);
-  }
 
   function saveDailyStatsNow() {
     writeJsonAtomic(dailyStatsPath, dailyStats);
-  }
-
-  function saveCustomLinesNow() {
-    writeJsonAtomic(customLinesPath, personaEngine.customLines);
   }
 
   function ensureTodayStats(now = Date.now()) {
@@ -445,19 +451,10 @@ export function createWidgetRuntime(opts = {}) {
     return latestAlertEvent;
   }
 
-  function syncSettingsFromPersona() {
-    settings.personaId = personaEngine.personaId;
-    settings.petCount = personaEngine.petCount;
-    settings.feedCount = personaEngine.feedCount;
-    settings.focusCompleted = personaEngine.focusCompleted;
-    settings.pinnedSticker = personaEngine.pinnedSticker;
-    saveSettingsNow();
-  }
-
   function checkQuotaAlerts(snap) {
     if (!snap || snap.demoMode || !snap.live) return;
     const now = Date.now();
-    const b5h = snap.gemini5h || snap.primary;
+    const b5h = snap.gemini5h;
     const bWeek = snap.geminiWeekly;
     const pct5h = Number.isFinite(b5h?.remainingPercent) ? b5h.remainingPercent : null;
     const pctWeek = Number.isFinite(bWeek?.remainingPercent) ? bWeek.remainingPercent : null;
@@ -465,7 +462,9 @@ export function createWidgetRuntime(opts = {}) {
     if (pct5h !== null) {
       if (settings.notifyOnReset && prevLive5hPct !== null && pct5h - prevLive5hPct >= 25 && pct5h >= 80) {
         alerted5hLow = false;
-        personaEngine.reactToQuotaAlert('recovered', { pct: Math.round(pct5h) });
+        if (snap.primary?.level !== 'quota_exhausted') {
+          personaEngine.reactToQuotaAlert('recovered', { pct: Math.round(pct5h) });
+        }
         emitAlertEvent('quota_reset', `Gemini 额度已回血至 ${Math.round(pct5h)}% ✨`, now);
         pushActivityEvent('✨', '额度回血', `Gemini 5h 额度已回充至 ${Math.round(pct5h)}%`, 'quota', now);
         saveDailyStatsNow();
@@ -502,45 +501,60 @@ export function createWidgetRuntime(opts = {}) {
   }
 
   function advanceFocusAndReminders(now = Date.now()) {
-    let statsDirty = false;
     ensureTodayStats(now);
+    let statsDirty = false;
+    const previousStats = dailyStats;
+    const completed = focusState.status === 'focus' && now >= focusState.endsAt;
+    const breakStart = completed ? focusState.endsAt : focusState.startedAt;
+    const breakMs = focusState.breakMin * 60_000;
+    const breakEnd = completed ? breakStart + breakMs : focusState.endsAt;
+    const rested = (completed || focusState.status === 'break') && now >= breakEnd;
 
-    if (focusState.status === 'focus') {
-      const rem = Math.max(0, focusState.endsAt - now);
-      focusState.remainingMs = rem;
-      if (rem === 0) {
-        dailyStats.pomodorosToday += 1;
-        dailyStats.focusMinutesToday += focusState.focusMin;
-        statsDirty = true;
-        personaEngine.reactToFocus('complete', focusState);
-        syncSettingsFromPersona();
-        emitAlertEvent('focus_complete', `完成 ${focusState.focusMin} 分钟番茄专注！休息 ${focusState.breakMin} 分钟`, now);
-        pushActivityEvent('🍅', '番茄达标', `完成 ${focusState.focusMin} 分钟${focusState.label ? ' · ' + focusState.label : '专注'}`, 'focus', now);
-        const breakMs = focusState.breakMin * 60_000;
-        focusState.status = 'break';
-        focusState.startedAt = now;
-        focusState.endsAt = now + breakMs;
-        focusState.totalMs = breakMs;
-        focusState.remainingMs = breakMs;
+    if (completed || rested) {
+      // Use the original deadline even if the computer slept through both phases.
+      const totalMs = rested ? focusState.focusMin * 60_000 : breakMs;
+      const next = {
+        ...focusState, status: rested ? 'idle' : 'break', totalMs,
+        startedAt: rested ? 0 : breakStart, endsAt: rested ? 0 : breakEnd,
+        remainingMs: rested ? totalMs : breakEnd - now,
+      };
+      const files = [[focusPath, next]];
+      dailyStats = { ...previousStats, recentEvents: previousStats.recentEvents.slice() };
+      if (completed) {
+        files.push([settingsPath, { ...settings, focusCompleted: personaEngine.focusCompleted + 1 }]);
+        if (localDayKey(breakStart) === dailyStats.dayKey) {
+          dailyStats.pomodorosToday += 1;
+          dailyStats.focusMinutesToday += focusState.focusMin;
+          pushActivityEvent('🍅', '番茄达标', `完成 ${focusState.focusMin} 分钟${focusState.label ? ' · ' + focusState.label : '专注'}`, 'focus', breakStart);
+        }
       }
-    } else if (focusState.status === 'break') {
-      const rem = Math.max(0, focusState.endsAt - now);
-      focusState.remainingMs = rem;
-      if (rem === 0) {
-        focusState.status = 'idle';
-        focusState.startedAt = 0;
-        focusState.endsAt = 0;
-        focusState.totalMs = focusState.focusMin * 60_000;
-        focusState.remainingMs = focusState.totalMs;
+      if (rested && localDayKey(breakEnd) === dailyStats.dayKey) {
+        pushActivityEvent('☕', '充电完毕', '番茄课间休息结束，元气满血归来', 'focus', breakEnd);
+      }
+      files.push([dailyStatsPath, dailyStats]);
+      try {
+        writeJsonBatch(files);
+      } catch (err) {
+        dailyStats = previousStats;
+        throw err;
+      }
+      focusState = next;
+      if (completed) {
+        personaEngine.reactToFocus('complete', focusState);
+        settings.focusCompleted = personaEngine.focusCompleted;
+      }
+      if (rested) {
         personaEngine.reactToFocus('break_done', focusState);
         emitAlertEvent('break_done', '休息结束，准备开启下一轮专注！', now);
-        pushActivityEvent('☕', '充电完毕', '番茄课间休息结束，元气满血归来', 'focus', now);
-        statsDirty = true;
+      } else {
+        emitAlertEvent('focus_complete', `完成 ${focusState.focusMin} 分钟番茄专注！休息 ${focusState.breakMin} 分钟`, now);
       }
+      // Keep the focus result available through repeated client polls. Due health
+      // reminders retain their original due times and are delivered afterwards.
+      healthResumeAt = now + 15_000;
     }
 
-    // Periodic health reminders (skipped during demo mode and active Pomodoro focus)
-    if (!quotaService.demoMode && focusState.status !== 'focus') {
+    if (!quotaService.demoMode && focusState.status !== 'focus' && now >= healthResumeAt) {
       if (settings.waterReminderMin > 0 && now - lastWaterReminderAt >= settings.waterReminderMin * 60_000) {
         lastWaterReminderAt = now;
         personaEngine.reactToHealthReminder('water');
@@ -599,9 +613,40 @@ export function createWidgetRuntime(opts = {}) {
     };
   }
 
-  function recordActivitySnapshot(activity, now = Date.now()) {
-    if (!activity) return;
+  // Hooks and RPC polling change both the task state and the report. A failed
+  // synchronous save must leave the terminal event eligible for a retry.
+  function applyTaskUpdate(update) {
+    const before = {
+      dailyStats, activeTask, lastActivitySampleAt, lastHookEvent, lastHookLogAt,
+      persona: personaEngine.checkpoint(),
+    };
+    dailyStats = { ...dailyStats, toolCounts: { ...dailyStats.toolCounts }, recentEvents: dailyStats.recentEvents.slice() };
+    activeTask = { ...activeTask };
+    try {
+      return update();
+    } catch (err) {
+      ({ dailyStats, activeTask, lastActivitySampleAt, lastHookEvent, lastHookLogAt } = before);
+      Object.assign(personaEngine, before.persona);
+      throw err;
+    }
+  }
+
+  // All terminal signals share the same task outcome. Count it once, independent
+  // of the localized badge or the order of Stop, PostInvocation and RPC idle.
+  function recordCompletion(previous, mood, now) {
+    const result = personaEngine.lastCompletion;
+    if (!result || result === previous || result.failed) return false;
     const stats = ensureTodayStats(now);
+    stats.tasksCompleted += 1;
+    if (result.wasError) stats.bugsFixed += 1;
+    pushActivityEvent(result.wasError ? '🏆' : '🎉', mood.badge, mood.text, 'done', now);
+    return true;
+  }
+
+  function recordActivitySnapshot(activity, now = Date.now()) {
+    const stats = ensureTodayStats(now);
+    const previous = personaEngine.lastCompletion;
+    const mood = personaEngine.reactToActivity(activity, quotaService.getSnapshot());
     const prevRunning = activeTask.runningCount;
     const running = Number(activity.runningCount || 0);
     const waiting = Number(activity.waitingCount || 0);
@@ -609,24 +654,22 @@ export function createWidgetRuntime(opts = {}) {
     let dirty = false;
 
     if (running > 0) {
-      if (prevRunning === 0) {
+      if (prevRunning === 0 && !activeTask.startedAt) {
         activeTask.startedAt = now;
+        activeTask.title = title;
         pushActivityEvent('⚡', '开始工作', title ? `正在处理：${title}` : 'AI 正在执行任务', 'work', now);
         dirty = true;
-      } else if (lastActivitySampleAt > 0) {
+      } else if (prevRunning > 0 && lastActivitySampleAt > 0) {
         const dtSec = Math.min(30, Math.max(0, (now - lastActivitySampleAt) / 1000));
         stats.codingSec += dtSec;
         dirty = true;
       }
       if (title) activeTask.title = title;
-    } else if (prevRunning > 0) {
-      if (now - lastStopHookAt > 5000) {
-        stats.tasksCompleted += 1;
-        pushActivityEvent('🎉', '任务收工', activeTask.title ? `已完成：${activeTask.title}` : '本轮 AI 任务已完成', 'done', now);
-        dirty = true;
-      }
+    } else if (waiting === 0) {
       activeTask.startedAt = 0;
+      activeTask.title = '';
     }
+    if (recordCompletion(previous, mood, now)) dirty = true;
 
     activeTask.runningCount = running;
     activeTask.waitingCount = waiting;
@@ -678,14 +721,38 @@ export function createWidgetRuntime(opts = {}) {
   }
 
   async function importBackup(payload = {}) {
-    if (!payload || typeof payload !== 'object' || !payload.settings || typeof payload.settings !== 'object') {
+    if (stopped) return stoppedResponse;
+    if (!payload || typeof payload !== 'object' || !payload.settings || typeof payload.settings !== 'object' ||
+        Array.isArray(payload.settings) || (payload.app && payload.app !== 'gemini-chan-widget') ||
+        ['history24h', 'history7d', 'customLines'].some(key => key in payload && !Array.isArray(payload[key]))) {
       return { ok: false, error: '无效的备份文件格式（缺少 settings 字段）' };
     }
     const prevQuotaPollSec = settings.quotaPollSec;
     const prevActivityPollSec = settings.activityPollSec;
     const nextSettings = normalizeSettings(payload.settings);
     nextSettings.positionSeq = (settings.positionSeq || 0) + 1;
-    Object.assign(settings, nextSettings);
+    if (!Object.hasOwn(personaEngine.data.personas, nextSettings.personaId)) {
+      return { ok: false, error: '备份中的人设不可用' };
+    }
+    const nextStats = payload.dailyStats ? normalizeDailyStats(payload.dailyStats) : dailyStats;
+    const nextLines = PersonaEngine.normalizeCustomLines(payload.customLines ?? personaEngine.customLines);
+    nextSettings.pinnedSticker = personaEngine.resolvePinnedSticker(nextSettings.pinnedSticker);
+    const files = [[settingsPath, nextSettings]];
+    if (payload.customLines) files.push([customLinesPath, nextLines]);
+    if (payload.dailyStats) files.push([dailyStatsPath, nextStats]);
+    // Publish memory only after the entire restore has been written successfully.
+    try {
+      if (payload.history24h || payload.history7d) {
+        quotaService.importHistory(payload.history24h, payload.history7d, files);
+      } else {
+        writeJsonBatch(files);
+      }
+    } catch (err) {
+      return { ok: false, error: '备份写入失败：' + err.message };
+    }
+    settings = nextSettings;
+    dailyStats = nextStats;
+    personaEngine.customLines = nextLines;
 
     personaEngine.setPersona(settings.personaId);
     personaEngine.petCount = settings.petCount;
@@ -697,18 +764,6 @@ export function createWidgetRuntime(opts = {}) {
       workCareMin: settings.workCareMin,
     });
 
-    if (Array.isArray(payload.customLines)) {
-      personaEngine.setCustomLines(payload.customLines);
-      saveCustomLinesNow();
-    }
-    if (payload.dailyStats && typeof payload.dailyStats === 'object') {
-      dailyStats = normalizeDailyStats(payload.dailyStats);
-      saveDailyStatsNow();
-    }
-    if (Array.isArray(payload.history24h) || Array.isArray(payload.history7d)) {
-      quotaService.importHistory(payload.history24h, payload.history7d);
-    }
-
     if (settings.quotaPollSec !== prevQuotaPollSec) {
       activeQuotaPollMs = settings.quotaPollSec * 1000;
       quotaService.setCacheTtlMs(quotaCacheTtlForPollSec(settings.quotaPollSec));
@@ -719,7 +774,7 @@ export function createWidgetRuntime(opts = {}) {
       if (pollingActive) scheduleActivityTimer();
     }
 
-    saveSettingsNow();
+    prevLive5hPct = null;
     lastWaterReminderAt = Date.now();
     lastStretchReminderAt = Date.now();
     alerted5hLow = false;
@@ -751,12 +806,14 @@ export function createWidgetRuntime(opts = {}) {
   // Coalesce simultaneous refreshes from the widget, sidecar and timer. Apply
   // each reading to the persona once, and discard jobs from previous modes.
   function refreshQuota(force, announceReconnect = false) {
-    const revision = quotaService.revision;
-    if (refreshJob?.revision === revision) return refreshJob.promise;
-    const job = { revision };
+    if (stopped) return Promise.resolve();
+    const service = quotaService;
+    const revision = service.revision;
+    if (refreshJob?.service === service && refreshJob.revision === revision) return refreshJob.promise;
+    const job = { service, revision };
     const initialMood = personaEngine.currentMood;
-    job.promise = quotaService.refresh(force).then(snap => {
-      if (revision !== quotaService.revision) return;
+    job.promise = service.refresh(force).then(snap => {
+      if (stopped || service !== quotaService || revision !== service.revision) return;
       const canAnnounce = announceReconnect && snap.live && snap.primary &&
         snap.primary.level !== 'quota_exhausted' && initialMood === personaEngine.currentMood;
       personaEngine.reactToQuota(snap);
@@ -785,6 +842,7 @@ export function createWidgetRuntime(opts = {}) {
 
   async function getFullState({ refresh = false } = {}) {
     if (refresh) await refreshForClient();
+    if (stopped) return stoppedResponse;
     const now = Date.now();
     advanceFocusAndReminders(now);
     const quota = quotaService.getSnapshot();
@@ -812,13 +870,29 @@ export function createWidgetRuntime(opts = {}) {
   }
 
   async function handleInteract(body = {}) {
+    if (stopped) return stoppedResponse;
     const action = String(body.action || 'pet');
-    const quota = quotaService.getSnapshot();
-    const mood = personaEngine.reactToInteraction(action, quota, body);
-    syncSettingsFromPersona();
-    if (action === 'pet' || action === 'feed' || action === 'wish' || action === 'click') {
-      ensureTodayStats().interactionsToday += 1;
-      saveDailyStatsNow();
+    const previous = personaEngine.checkpoint();
+    let mood;
+    try {
+      mood = personaEngine.reactToInteraction(action, quotaService.getSnapshot(), body);
+      const { petCount, feedCount, pinnedSticker } = personaEngine;
+      const nextSettings = { ...settings, petCount, feedCount, pinnedSticker };
+      const files = [];
+      if (petCount !== settings.petCount || feedCount !== settings.feedCount || pinnedSticker !== settings.pinnedSticker) {
+        files.push([settingsPath, nextSettings]);
+      }
+      let nextStats = ensureTodayStats();
+      if (['pet', 'feed', 'wish', 'click'].includes(action)) {
+        nextStats = { ...nextStats, interactionsToday: nextStats.interactionsToday + 1 };
+        files.push([dailyStatsPath, nextStats]);
+      }
+      if (files.length) writeJsonBatch(files);
+      settings = nextSettings;
+      dailyStats = nextStats;
+    } catch (err) {
+      Object.assign(personaEngine, previous);
+      throw err;
     }
     return {
       ok: true,
@@ -830,10 +904,13 @@ export function createWidgetRuntime(opts = {}) {
   }
 
   async function handleFocus(body = {}) {
+    if (stopped) return stoppedResponse;
     const now = Date.now();
     advanceFocusAndReminders(now);
     const action = String(body.action || 'status');
 
+    const previous = focusState;
+    focusState = { ...previous };
     if (action === 'start') {
       const focusMin = clampInt(body.focusMin, 1, 120, focusState.focusMin || 25);
       const breakMin = clampInt(body.breakMin, 1, 30, focusState.breakMin || 5);
@@ -852,19 +929,29 @@ export function createWidgetRuntime(opts = {}) {
         remainingMs: totalMs,
         totalMs,
       };
-      personaEngine.reactToFocus('start', focusState);
+      const previousStats = dailyStats;
+      dailyStats = { ...previousStats, recentEvents: previousStats.recentEvents.slice() };
       pushActivityEvent('🍅', '开始专注', `${focusMin} 分钟${label ? ' · ' + label : '番茄钟'}`, 'focus', now);
-      saveDailyStatsNow();
+      try {
+        writeJsonBatch([[focusPath, focusState], [dailyStatsPath, dailyStats]]);
+      } catch (err) {
+        dailyStats = previousStats;
+        focusState = previous;
+        throw err;
+      }
+      personaEngine.reactToFocus('start', focusState);
     } else if (action === 'pause' && (focusState.status === 'focus' || focusState.status === 'break')) {
       focusState.pausedPhase = focusState.status;
       focusState.remainingMs = Math.max(0, focusState.endsAt - now);
       focusState.status = 'paused';
+      persistFocus(previous);
       personaEngine.setFocusActive(false);
     } else if (action === 'resume' && focusState.status === 'paused') {
       const phase = focusState.pausedPhase === 'break' ? 'break' : 'focus';
       focusState.status = phase;
       focusState.startedAt = now;
       focusState.endsAt = now + Math.max(1000, focusState.remainingMs);
+      persistFocus(previous);
       personaEngine.setFocusActive(phase === 'focus');
     } else if (action === 'skip') {
       const inFocus = focusState.status === 'focus' || (focusState.status === 'paused' && focusState.pausedPhase === 'focus');
@@ -877,6 +964,7 @@ export function createWidgetRuntime(opts = {}) {
         focusState.endsAt = now + breakMs;
         focusState.totalMs = breakMs;
         focusState.remainingMs = breakMs;
+        persistFocus(previous);
         personaEngine.setFocusActive(false);
         personaEngine.reactToInteraction('say', quotaService.getSnapshot(), {
           sticker: 'sparkle_tea',
@@ -887,7 +975,8 @@ export function createWidgetRuntime(opts = {}) {
       } else if (inBreak) {
         focusState.endsAt = now;
         focusState.status = 'break';
-        advanceFocusAndReminders(now);
+        try { advanceFocusAndReminders(now); }
+        catch (err) { focusState = previous; throw err; }
       }
     } else if (action === 'stop') {
       focusState.status = 'idle';
@@ -895,13 +984,20 @@ export function createWidgetRuntime(opts = {}) {
       focusState.endsAt = 0;
       focusState.totalMs = focusState.focusMin * 60_000;
       focusState.remainingMs = focusState.totalMs;
+      persistFocus(previous);
       personaEngine.reactToFocus('stop', focusState);
     }
 
     return await getFullState({ refresh: false });
   }
 
+  function persistFocus(previous) {
+    try { writeJsonAtomic(focusPath, focusState); }
+    catch (err) { focusState = previous; throw err; }
+  }
+
   async function handleCustomLines(body = {}) {
+    if (stopped) return stoppedResponse;
     const action = String(body.action || 'list');
     let list = personaEngine.customLines.slice();
 
@@ -916,52 +1012,33 @@ export function createWidgetRuntime(opts = {}) {
         sticker,
         text,
       });
-      personaEngine.setCustomLines(list);
-      saveCustomLinesNow();
     } else if (action === 'delete' && body.id) {
       list = list.filter((item) => item.id !== String(body.id));
-      personaEngine.setCustomLines(list);
-      saveCustomLinesNow();
     } else if (action === 'import' && Array.isArray(body.lines)) {
-      personaEngine.setCustomLines([...body.lines, ...list]);
-      saveCustomLinesNow();
+      list = [...body.lines, ...list];
     } else if (action === 'clear') {
-      personaEngine.setCustomLines([]);
-      saveCustomLinesNow();
+      list = [];
+    } else {
+      return { ok: true, customLines: list };
     }
+    const next = PersonaEngine.normalizeCustomLines(list);
+    writeJsonAtomic(customLinesPath, next);
+    personaEngine.customLines = next;
 
     return { ok: true, customLines: personaEngine.customLines.slice() };
   }
 
-  async function handleConfig(body = {}) {
-    let personaChanged = false;
-    const prevQuotaPollSec = settings.quotaPollSec;
-    const prevActivityPollSec = settings.activityPollSec;
-    const prevIdleCozyMin = settings.idleCozyMin;
-    const prevWorkCareMin = settings.workCareMin;
-
-    if (body.resetDefaults === true) {
-      const keepPersona = settings.personaId;
-      const keepPet = settings.petCount;
-      const keepFeed = settings.feedCount;
-      const keepFocus = settings.focusCompleted;
-      const keepFavs = settings.favoriteStickers.slice();
-      const nextPosSeq = settings.positionSeq + 1;
-      Object.assign(settings, normalizeSettings({
-        ...DEFAULT_SETTINGS,
-        personaId: keepPersona,
-        petCount: keepPet,
-        feedCount: keepFeed,
-        focusCompleted: keepFocus,
-        favoriteStickers: keepFavs,
-        positionSeq: nextPosSeq,
-      }));
-      personaEngine.setPinnedSticker(null);
-      lastWaterReminderAt = Date.now();
-      lastStretchReminderAt = Date.now();
-      alerted5hLow = false;
-      alertedWeeklyLow = false;
-    }
+  function prepareSettings(current, body) {
+    const settings = body.resetDefaults === true
+      ? normalizeSettings({
+          personaId: current.personaId,
+          petCount: current.petCount,
+          feedCount: current.feedCount,
+          focusCompleted: current.focusCompleted,
+          favoriteStickers: current.favoriteStickers,
+          positionSeq: current.positionSeq + 1,
+        })
+      : { ...current, favoriteStickers: current.favoriteStickers.slice() };
 
     if (body.resetPosition === true) {
       settings.anchorX = DEFAULT_SETTINGS.anchorX;
@@ -971,11 +1048,8 @@ export function createWidgetRuntime(opts = {}) {
       settings.positionSeq = (settings.positionSeq || 0) + 1;
     }
 
-    if (typeof body.personaId === 'string' && body.personaId !== settings.personaId) {
-      if (personaEngine.setPersona(body.personaId)) {
-        settings.personaId = body.personaId;
-        personaChanged = true;
-      }
+    if (typeof body.personaId === 'string' && Object.hasOwn(personaEngine.data.personas, body.personaId)) {
+      settings.personaId = body.personaId;
     }
 
     if (typeof body.use25DRig === 'boolean') settings.use25DRig = body.use25DRig;
@@ -990,27 +1064,11 @@ export function createWidgetRuntime(opts = {}) {
     if (typeof body.themeId === 'string' && VALID_THEMES.has(body.themeId)) {
       settings.themeId = body.themeId;
     }
-    if (body.alertThreshold5h !== undefined) {
-      settings.alertThreshold5h = clampInt(body.alertThreshold5h, 0, 50, settings.alertThreshold5h);
-      alerted5hLow = false;
+    for (const key of ['alertThreshold5h', 'alertThresholdWeekly']) {
+      if (body[key] !== undefined) settings[key] = clampInt(body[key], 0, 50, settings[key]);
     }
-    if (body.alertThresholdWeekly !== undefined) {
-      settings.alertThresholdWeekly = clampInt(body.alertThresholdWeekly, 0, 50, settings.alertThresholdWeekly);
-      alertedWeeklyLow = false;
-    }
-    if (body.waterReminderMin !== undefined) {
-      const nextW = clampInt(body.waterReminderMin, 0, 180, settings.waterReminderMin);
-      if (nextW !== settings.waterReminderMin) {
-        settings.waterReminderMin = nextW;
-        lastWaterReminderAt = Date.now();
-      }
-    }
-    if (body.stretchReminderMin !== undefined) {
-      const nextS = clampInt(body.stretchReminderMin, 0, 180, settings.stretchReminderMin);
-      if (nextS !== settings.stretchReminderMin) {
-        settings.stretchReminderMin = nextS;
-        lastStretchReminderAt = Date.now();
-      }
+    for (const key of ['waterReminderMin', 'stretchReminderMin']) {
+      if (body[key] !== undefined) settings[key] = clampInt(body[key], 0, 180, settings[key]);
     }
     if (Array.isArray(body.favoriteStickers)) {
       settings.favoriteStickers = normalizeFavoriteStickers(body.favoriteStickers);
@@ -1022,8 +1080,7 @@ export function createWidgetRuntime(opts = {}) {
       else settings.favoriteStickers.unshift(fid);
     }
     if (body.pinnedSticker !== undefined) {
-      const nextPin = body.pinnedSticker ? personaEngine.setPinnedSticker(String(body.pinnedSticker)) : personaEngine.setPinnedSticker(null);
-      settings.pinnedSticker = nextPin;
+      settings.pinnedSticker = personaEngine.resolvePinnedSticker(body.pinnedSticker);
     }
 
     if (body.scale !== undefined) settings.scale = clampFloat(body.scale, 0.65, 1.8, 2, settings.scale);
@@ -1058,29 +1115,42 @@ export function createWidgetRuntime(opts = {}) {
       settings.bubbleHoldSec = clampInt(body.bubbleHoldSec, 0, 15, settings.bubbleHoldSec);
     }
 
-    if (typeof body.launchOnStartup === 'boolean') {
-      setStartupShortcut(body.launchOnStartup);
-    }
+    return settings;
+  }
 
-    if (settings.quotaPollSec !== prevQuotaPollSec) {
+  async function handleConfig(body = {}) {
+    if (stopped) return stoppedResponse;
+    const previous = settings;
+    const next = prepareSettings(previous, body);
+    writeJsonAtomic(settingsPath, next);
+    settings = next;
+
+    const personaChanged = settings.personaId !== previous.personaId;
+    if (personaChanged) personaEngine.setPersona(settings.personaId);
+    if (settings.pinnedSticker !== previous.pinnedSticker) personaEngine.setPinnedSticker(settings.pinnedSticker);
+    if (settings.alertThreshold5h !== previous.alertThreshold5h) alerted5hLow = false;
+    if (settings.alertThresholdWeekly !== previous.alertThresholdWeekly) alertedWeeklyLow = false;
+    if (body.resetDefaults === true || settings.waterReminderMin !== previous.waterReminderMin) lastWaterReminderAt = Date.now();
+    if (body.resetDefaults === true || settings.stretchReminderMin !== previous.stretchReminderMin) lastStretchReminderAt = Date.now();
+
+    if (settings.quotaPollSec !== previous.quotaPollSec) {
       activeQuotaPollMs = settings.quotaPollSec * 1000;
       quotaService.setCacheTtlMs(quotaCacheTtlForPollSec(settings.quotaPollSec));
       if (pollingActive) scheduleQuotaTimer();
     }
-    if (settings.activityPollSec !== prevActivityPollSec) {
+    if (settings.activityPollSec !== previous.activityPollSec) {
       activeActivityPollMs = settings.activityPollSec * 1000;
       if (pollingActive) scheduleActivityTimer();
     }
-    if (settings.idleCozyMin !== prevIdleCozyMin || settings.workCareMin !== prevWorkCareMin) {
-      personaEngine.updateTimingSettings({
-        idleCozyMin: settings.idleCozyMin,
-        workCareMin: settings.workCareMin,
-      });
+    if (settings.idleCozyMin !== previous.idleCozyMin || settings.workCareMin !== previous.workCareMin) {
+      personaEngine.updateTimingSettings(settings);
     }
 
+    if (typeof body.launchOnStartup === 'boolean') {
+      const startup = setStartupShortcut(body.launchOnStartup);
+      if (!startup.ok) return startup;
+    }
     const connectionChanged = quotaService.configureConnection(body);
-
-    saveSettingsNow();
     if (personaChanged || (connectionChanged && !quotaService.demoMode)) {
       personaEngine.reactToQuota(quotaService.getSnapshot(), { force: true });
     }
@@ -1088,6 +1158,7 @@ export function createWidgetRuntime(opts = {}) {
   }
 
   async function handleDemo(body = {}) {
+    if (stopped) return stoppedResponse;
     const enabled = body.enabled !== undefined ? Boolean(body.enabled) : true;
     const preset = body.preset || 'abundant';
     const snapshot = quotaService.setDemoMode(enabled, preset, body.customPct);
@@ -1096,29 +1167,35 @@ export function createWidgetRuntime(opts = {}) {
   }
 
   async function handleHook(body = {}) {
-    const now = Number(body.ts || Date.now());
+    if (stopped) return stoppedResponse;
+    const now = Date.now();
+    const eventAt = Number(body.ts ?? now);
+    // Late deliveries must never rotate the current report back to yesterday.
+    if (!Number.isFinite(eventAt) || localDayKey(eventAt) !== localDayKey(now)) {
+      return { ok: true, ignored: true, mood: personaEngine.currentMood };
+    }
+    return applyTaskUpdate(() => recordHook(body, now, eventAt));
+  }
+
+  function recordHook(body, now, eventAt) {
     lastHookEvent = {
       event: String(body.event || ''),
       toolName: String(body.toolName || ''),
       toolLabel: String(body.toolLabel || ''),
       hasError: Boolean(body.hasError),
-      ts: now,
+      ts: eventAt,
     };
     if (lastHookEvent.event === 'SessionStart' && settings.autoLaunchDesktop !== false) {
       ensureDesktopWidgetLaunched({ respectCooldown: true });
     }
+    const previous = personaEngine.lastCompletion;
     const mood = personaEngine.reactToHook(lastHookEvent, quotaService.getSnapshot());
     const stats = ensureTodayStats(now);
-    let dirty = false;
-    if (lastHookEvent.hasError) {
+    let dirty = recordCompletion(previous, mood, now);
+    const terminal = lastHookEvent.event === 'Stop' || lastHookEvent.event === 'PostInvocation';
+    if (lastHookEvent.hasError && (!terminal || previous !== personaEngine.lastCompletion)) {
       stats.errorsSeen += 1;
       pushActivityEvent('🐛', '发现报错', lastHookEvent.toolLabel || lastHookEvent.toolName || '工具执行异常', 'error', now);
-      dirty = true;
-    } else if (lastHookEvent.event === 'Stop') {
-      lastStopHookAt = now;
-      stats.tasksCompleted += 1;
-      if (mood.badge === '破障收工') stats.bugsFixed += 1;
-      pushActivityEvent(mood.badge === '破障收工' ? '🏆' : '🎉', mood.badge || '任务收工', mood.text, 'done', now);
       dirty = true;
     } else if (lastHookEvent.event === 'PreToolUse') {
       const cat = mood.category;
@@ -1187,33 +1264,36 @@ export function createWidgetRuntime(opts = {}) {
     if (pollTimer.unref) pollTimer.unref();
   }
 
+  async function pollActivity() {
+    if (stopped) return;
+    advanceFocusAndReminders(Date.now());
+    personaEngine.advanceTime(quotaService.getSnapshot());
+    if (activityInFlight) return;
+    const service = quotaService;
+    const revision = service.revision;
+    const hook = lastHookEvent;
+    try {
+      activityInFlight = true;
+      const activity = await service.fetchActivitySummary();
+      if (!stopped && service === quotaService && revision === service.revision && hook === lastHookEvent) {
+        if (activity) applyTaskUpdate(() => recordActivitySnapshot(activity));
+      }
+    } finally {
+      activityInFlight = false;
+    }
+  }
+
   function scheduleActivityTimer() {
     if (activityTimer) clearInterval(activityTimer);
     activeActivityPollMs = settings.activityPollSec * 1000;
-    // Real work activity watcher on configurable interval via official Antigravity GetAllCascadeTrajectories RPC
-    activityTimer = setInterval(async () => {
-      advanceFocusAndReminders(Date.now());
-      personaEngine.advanceTime(quotaService.getSnapshot());
-      if (activityInFlight) return;
-      const revision = quotaService.revision;
-      try {
-        activityInFlight = true;
-        const activity = await quotaService.fetchActivitySummary();
-        if (activity && revision === quotaService.revision && activityTimer) {
-          recordActivitySnapshot(activity, Date.now());
-          personaEngine.reactToActivity(activity, quotaService.getSnapshot());
-        }
-      } catch {
-        // ignore transient activity check error
-      } finally {
-        activityInFlight = false;
-      }
+    activityTimer = setInterval(() => {
+      return pollActivity().catch(err => console.error('[gemini-chan-widget] Activity poll:', err.message));
     }, activeActivityPollMs);
-    if (activityTimer.unref) activityTimer.unref();
+    activityTimer.unref?.();
   }
 
   function startBackgroundPolling({ announceReconnect = false } = {}) {
-    if (pollingActive) return;
+    if (pollingActive || stopped) return;
     pollingActive = true;
     refreshQuota(true, announceReconnect).catch(() => {});
     scheduleQuotaTimer();
@@ -1223,6 +1303,7 @@ export function createWidgetRuntime(opts = {}) {
   function stop() {
     // A delayed provider response from the previous Hub must never overwrite
     // the new owner's cache or update the persona after a handoff.
+    stopped = true;
     pollingActive = false;
     quotaService.invalidatePending();
     if (pollTimer) clearInterval(pollTimer);
@@ -1240,20 +1321,6 @@ export function createWidgetRuntime(opts = {}) {
     if (cur && cur.handoffToken === handoffToken) {
       try { fs.unlinkSync(lockPath); } catch {}
     }
-  }
-
-  function readJsonBody(req) {
-    return new Promise((resolve) => {
-      let raw = '';
-      req.on('data', (c) => {
-        if (raw.length < 4 * 1024 * 1024) raw += c;
-      });
-      req.on('end', () => {
-        if (!raw) return resolve({});
-        try { resolve(JSON.parse(raw)); } catch { resolve({}); }
-      });
-      req.on('error', () => resolve({}));
-    });
   }
 
   function sendJson(res, status, obj) {
@@ -1397,7 +1464,7 @@ export function createWidgetRuntime(opts = {}) {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Not Found');
       } catch (err) {
-        sendJson(res, 500, { ok: false, error: err?.message || String(err) });
+        if (!res.destroyed) sendJson(res, err.statusCode || 500, { ok: false, error: err?.message || String(err) });
       }
     });
   }
@@ -1420,6 +1487,7 @@ export function createWidgetRuntime(opts = {}) {
   }
 
   async function startLocalHub(port = HUB_PORT, { takeOverStandalone = false } = {}) {
+    handoffOccurred = false;
     try {
       hubServer = await tryBindPort(port);
     } catch (err) {
@@ -1451,20 +1519,36 @@ export function createWidgetRuntime(opts = {}) {
     }
 
     const actualPort = hubServer.address()?.port || port;
-    writeJsonAtomic(lockPath, {
-      pid: process.pid,
-      role: hubRole,
-      port: actualPort,
-      handoffToken,
-      startedAt: new Date().toISOString(),
-    });
+    try {
+      // The previous owner may exit just before bind, even without an explicit handoff.
+      if (takeOverStandalone) {
+        quotaService.invalidatePending();
+        refreshJob = null;
+        loadRuntimeState();
+        if (pollingActive) {
+          scheduleQuotaTimer();
+          scheduleActivityTimer();
+        }
+      }
+      writeJsonAtomic(lockPath, {
+        pid: process.pid,
+        role: hubRole,
+        port: actualPort,
+        handoffToken,
+        startedAt: new Date().toISOString(),
+      });
+      stopped = false;
+    } catch (err) {
+      stop();
+      throw err;
+    }
     console.log(`[gemini-chan-widget] Local hub (${hubRole}) ready at http://${HUB_HOST}:${actualPort}`);
     return { server: hubServer, port: actualPort, takenOver: handoffOccurred };
   }
 
   return {
-    quotaService,
-    personaEngine,
+    get quotaService() { return quotaService; },
+    get personaEngine() { return personaEngine; },
     getFullState,
     handleInteract,
     handleConfig,
@@ -1477,6 +1561,7 @@ export function createWidgetRuntime(opts = {}) {
     importBackup,
     launchDesktopWidget,
     ensureDesktopWidgetLaunched,
+    pollActivity,
     startBackgroundPolling,
     startLocalHub,
     getPollingStatus: () => ({
@@ -1530,21 +1615,17 @@ class CompatSidecarApp {
       }
       if (this.apis.has(url.pathname) && this.apis.get(url.pathname).has(req.method)) {
         const handler = this.apis.get(url.pathname).get(req.method);
-        let raw = '';
-        req.on('data', (c) => { raw += c; });
-        req.on('end', async () => {
-          try {
-            const data = {};
-            for (const [k, v] of url.searchParams.entries()) if (k.toLowerCase() !== 'token') data[k] = v;
-            if (raw) Object.assign(data, JSON.parse(raw));
-            const out = await handler(data);
-            res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-            res.end(JSON.stringify(out));
-          } catch (err) {
-            res.writeHead(500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: err?.message || String(err) }));
-          }
-        });
+        try {
+          const data = {};
+          for (const [k, v] of url.searchParams.entries()) if (k.toLowerCase() !== 'token') data[k] = v;
+          const out = await handler({ ...data, ...await readJsonBody(req) });
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify(out));
+        } catch (err) {
+          if (res.destroyed) return;
+          res.writeHead(err.statusCode || 500, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: err?.message || String(err) }));
+        }
         return;
       }
       res.writeHead(404);
@@ -1600,6 +1681,11 @@ if (isDirectRun) {
 
   // If booting as Antigravity's official Sidecar, reclaim port 47920 seamlessly from any standby hub
   const hubInfo = await runtime.startLocalHub(HUB_PORT, { takeOverStandalone: hasSidecarEnv });
+  // A losing standby process must not keep polling and writing to the owner's cache.
+  if (!hubInfo.server) {
+    if (!hasSidecarEnv) process.exit(0);
+    throw new Error('未取得挂件 Hub 端口，等待 Sidecar 重试');
+  }
   runtime.startBackgroundPolling({ announceReconnect: Boolean(hubInfo.takenOver) });
 
   if (hasSidecarEnv) {

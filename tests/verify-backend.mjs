@@ -1,6 +1,7 @@
 // Isolated backend regressions. No real CLI, account data or installed Hub.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -700,6 +701,372 @@ export async function verifyBackend(test) {
         hub2.stop();
         fs.rmSync(dir2, { recursive: true, force: true, maxRetries: 3 });
       }
+    } finally { hub.stop(); }
+  }));
+
+  const noon = new Date(2026, 5, 15, 12).getTime();
+  const min = 60_000;
+  const windows = (short, week) => ({ groups: [{ name: 'Gemini', buckets: [
+    ...(short == null ? [] : [{ id: 'gemini-5h', remainingFraction: short / 100,
+      resetTime: new Date(noon + 5 * 60 * min).toISOString() }]),
+    { id: 'gemini-weekly', remainingFraction: week / 100 },
+  ] }] });
+
+  await test('26. Forecast tracks one window through primary changes, cache reload and missing 5h readings', () => isolated(async (opts, setTime) => {
+    setTime(noon);
+    let data = windows(90, 38);
+    const config = { ...opts, readCli: async () => data };
+    await new QuotaService(config).refresh(true);
+    const service = new QuotaService(config);
+    setTime(noon + 60 * min);
+    data = windows(35, 37);
+    const s = await service.refresh(true);
+    assert.equal(s.analytics.burnRatePerHour, 55);
+    assert.equal(s.analytics.survivalStatus, 'danger');
+    assert.equal(s.analytics.todayConsumedPct, 55);
+    setTime(noon + 90 * min);
+    data = windows(null, 36);
+    assert.equal((await service.refresh(true)).analytics.todayConsumedPct, 2);
+    setTime(noon + 100 * min);
+    data = windows(35, 10);
+    assert.equal((await service.refresh(true)).analytics.todayConsumedPct, 55);
+    setTime(noon + 105 * min);
+    data = { groups: [{ name: 'Gemini', buckets: [{ id: 'gemini', remainingFraction: 0 }] }] };
+    const untagged = await service.refresh(true);
+    assert.equal(untagged.gemini5h, null);
+    assert.equal(untagged.geminiWeekly, null);
+    assert.equal(untagged.analytics.burnRatePerHour, 0);
+    assert.equal(untagged.analytics.survivalStatus, 'exhausted');
+    assert.equal(new QuotaService(config).getSnapshot().analytics.burnRatePerHour, 0);
+  }));
+
+  await test('27. Missing 5h cannot trigger 5h warnings or recovery, unchanged settings do not rearm alerts', () => isolated(async opts => {
+    let data = windows(null, 10);
+    const hub = createWidgetRuntime({ ...opts, readCli: async () => data });
+    try {
+      const refresh = () => hub.getFullState({ refresh: true });
+      const low = await refresh();
+      assert.equal(low.telemetry.recentEvents.length, 1);
+      assert.equal(low.telemetry.recentEvents[0].badge, '周额预警');
+      await hub.handleConfig({ alertThresholdWeekly: 15 });
+      assert.equal((await refresh()).latestAlert.id, low.latestAlert.id);
+      data = windows(null, 90);
+      assert.equal((await refresh()).latestAlert.id, low.latestAlert.id);
+      data = windows(12, 90);
+      const alert = (await refresh()).latestAlert;
+      await hub.handleConfig({ alertThreshold5h: 20 });
+      assert.equal((await refresh()).latestAlert.id, alert.id);
+      await hub.handleConfig({ alertThreshold5h: 5 });
+      data = windows(0, 1);
+      const empty = await refresh();
+      assert.equal(empty.persona.mood.category, 'quota_exhausted');
+    } finally { hub.stop(); }
+  }));
+
+  await test('28. A successful handoff reloads acknowledged writes and the in-progress timer', () => isolated(async (opts, setTime) => {
+    setTime(noon);
+    const old = createWidgetRuntime({ ...opts, hubRole: 'standalone', readCli: async () => usage(66) });
+    const next = createWidgetRuntime({ ...opts, hubRole: 'sidecar' });
+    try {
+      const { port } = await old.startLocalHub(0);
+      await old.handleFocus({ action: 'start', focusMin: 25, breakMin: 5 });
+      await old.handleInteract({ action: 'pet' });
+      await old.handleCustomLines({ action: 'add', text: 'handoff' });
+      await old.getFullState({ refresh: true });
+      setTime(noon + 10 * min);
+      const write = await fetch('http://127.0.0.1:' + port + '/api/config', {
+        method: 'POST', body: JSON.stringify({ personaId: 'gentle', quotaPollSec: 42 }),
+      });
+      assert.equal((await write.json()).settings.personaId, 'gentle');
+      assert.equal((await next.startLocalHub(port, { takeOverStandalone: true })).takenOver, true);
+      assert.equal((await old.handleConfig({ personaId: 'worker' })).ok, false);
+      assert.equal((await old.handleInteract({ action: 'pet' })).ok, false);
+      assert.equal(JSON.parse(fs.readFileSync(path.join(opts.dataDir, 'settings.json'))).personaId, 'gentle');
+      await next.handleInteract({ action: 'feed' });
+      const s = await next.getFullState();
+      assert.equal(s.settings.personaId, 'gentle');
+      assert.equal(s.settings.petCount, 1);
+      assert.equal(s.telemetry.interactionsToday, 2);
+      assert.equal(s.customLines[0].text, 'handoff');
+      assert.equal(next.getPollingStatus().quotaPollMs, 42_000);
+      assert.equal(s.quota.history.at(-1).gemini, 66);
+      assert.equal(s.focus.status, 'focus');
+      assert.equal(s.focus.remainingMs, 15 * min);
+      assert.equal(next.personaEngine.focusActive, true);
+    } finally { next.stop(); old.stop(); }
+  }));
+
+  await test('29. Paused timers survive restart and late wake-up settles both deadlines only once', () => isolated(async (opts, setTime) => {
+    setTime(noon);
+    let hub = createWidgetRuntime(opts);
+    try {
+      await hub.handleFocus({ action: 'start', focusMin: 25, breakMin: 5 });
+      setTime(noon + 10 * min);
+      await hub.handleFocus({ action: 'pause' });
+      hub.stop();
+      setTime(noon + 50 * min);
+      hub = createWidgetRuntime(opts);
+      const paused = (await hub.getFullState()).focus;
+      assert.equal(paused.status, 'paused');
+      assert.equal(paused.remainingMs, 15 * min);
+      await hub.handleFocus({ action: 'resume' });
+      setTime(noon + 90 * min);
+      const done = await hub.getFullState();
+      assert.equal(done.focus.status, 'idle');
+      assert.equal(done.focus.completedToday, 1);
+      assert.equal(done.persona.affection.score, 4);
+      hub.stop();
+      hub = createWidgetRuntime(opts);
+      assert.equal((await hub.getFullState()).focus.completedTotal, 1);
+    } finally { hub.stop(); }
+  }));
+
+  await test('30. Focus completion has priority, delayed hydration still fires, break respects original end', () => isolated(async (opts, setTime) => {
+    setTime(noon);
+    const hub = createWidgetRuntime(opts);
+    try {
+      await hub.handleConfig({ waterReminderMin: 25 });
+      await hub.handleFocus({ action: 'start', focusMin: 25, breakMin: 5 });
+      setTime(noon + 26 * min);
+      const s = await hub.getFullState();
+      assert.equal(s.latestAlert.kind, 'focus_complete');
+      assert.equal((await hub.getFullState()).latestAlert.kind, 'focus_complete');
+      assert.equal(s.focus.remainingMs, 4 * min);
+      setTime(noon + 27 * min);
+      assert.equal((await hub.getFullState()).latestAlert.kind, 'water');
+      setTime(noon + 30 * min);
+      assert.equal((await hub.getFullState()).focus.status, 'idle');
+    } finally { hub.stop(); }
+  }));
+
+  await test('31. PostInvocation and Stop settle once, failed tasks leave no error or elapsed time behind', () => isolated(async (opts, setTime) => {
+    setTime(noon);
+    const hub = createWidgetRuntime(opts);
+    try {
+      const hook = (event, hasError = false) => hub.handleHook({ event, hasError });
+      await hook('PreInvocation');
+      await hook('PostToolUse', true);
+      const a = await hook('PostInvocation');
+      assert.equal((await hook('Stop')).mood, a.mood);
+      const first = (await hub.getFullState()).telemetry;
+      assert.equal(first.tasksCompleted, 1);
+      assert.equal(first.bugsFixed, 1);
+      await hook('PreInvocation');
+      await hook('PostToolUse', true);
+      hub.quotaService.fetchActivitySummary = async () => ({ runningCount: 0, waitingCount: 0 });
+      await hub.pollActivity();
+      assert.equal((await hub.getFullState()).telemetry.tasksCompleted, 1);
+      await hook('Stop', true);
+      setTime(noon + 10 * min);
+      await hook('PreInvocation');
+      assert.equal((await hook('Stop')).mood.badge, '任务收工');
+      assert.equal(hub.personaEngine.continuousWorkMs, 0);
+      const last = (await hub.getFullState()).telemetry;
+      assert.equal(last.tasksCompleted, 2);
+      assert.equal(last.bugsFixed, 1);
+    } finally { hub.stop(); }
+  }));
+
+  await test('32. RPC waiting, resume, idle and late Stop count a single completed task', () => isolated(async (opts, setTime) => {
+    setTime(noon);
+    const hub = createWidgetRuntime(opts);
+    try {
+      const sample = async (runningCount, waitingCount = 0) => {
+        hub.quotaService.fetchActivitySummary = async () => ({ runningCount, waitingCount });
+        await hub.pollActivity();
+        return (await hub.getFullState()).telemetry.tasksCompleted;
+      };
+      await sample(1);
+      setTime(noon + min);
+      assert.equal(await sample(0, 1), 0);
+      assert.equal(await sample(1), 0);
+      assert.equal(await sample(0), 1);
+      await hub.handleHook({ event: 'Stop' });
+      assert.equal(await sample(0), 1);
+      setTime(noon + 2 * min);
+      await sample(1);
+      await hub.handleHook({ event: 'Stop' });
+      setTime(noon + 3 * min);
+      assert.equal(await sample(0), 2);
+    } finally { hub.stop(); }
+  }));
+
+  await test('33. A late hook cannot replace the new day in memory or on disk', () => isolated(async (opts, setTime) => {
+    const midnight = new Date(2026, 5, 16).getTime();
+    setTime(midnight + 25);
+    const hub = createWidgetRuntime(opts);
+    try {
+      await hub.handleInteract({ action: 'pet' });
+      await hub.handleHook({ event: 'PreToolUse', ts: midnight - 1 });
+      assert.equal((await hub.getFullState()).telemetry.interactionsToday, 1);
+      const fresh = createWidgetRuntime(opts);
+      try { assert.equal((await fresh.getFullState()).telemetry.interactionsToday, 1); }
+      finally { fresh.stop(); }
+    } finally { hub.stop(); }
+  }));
+
+  await test('34. Import replaces both histories and reports unwritable files without partial restore', () => isolated(async (opts, setTime) => {
+    setTime(noon);
+    const hub = createWidgetRuntime({ ...opts, readCli: async () => usage(81) });
+    try {
+      await hub.getFullState({ refresh: true });
+      const backup = JSON.parse(JSON.stringify(hub.exportBackup()));
+      setTime(noon + 60 * min);
+      await hub.getFullState({ refresh: true });
+      const restored = await hub.importBackup(backup);
+      assert.deepEqual(restored.quota.history, backup.history24h);
+      assert.deepEqual(restored.quota.history7d, backup.history7d);
+      const old = fs.readFileSync(path.join(opts.dataDir, 'settings.json'), 'utf8');
+      const badFile = path.join(opts.dataDir, 'custom-lines.json');
+      fs.unlinkSync(badFile);
+      fs.mkdirSync(badFile);
+      backup.settings.petCount = 88;
+      backup.history24h = [];
+      const failed = await hub.importBackup(backup);
+      assert.equal(failed.ok, false);
+      assert.equal((await hub.getFullState()).settings.petCount, 0);
+      assert.equal(fs.readFileSync(path.join(opts.dataDir, 'settings.json'), 'utf8'), old);
+      assert.equal(new QuotaService(opts).history.length, 1);
+    } finally { hub.stop(); }
+  }));
+
+  async function callMcp(port, name, args = {}) {
+    const request = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } };
+    const child = spawn(process.execPath, [fileURLToPath(new URL('../scripts/mcp-server.mjs', import.meta.url))], {
+      env: { ...process.env, GEMINI_WIDGET_PORT: String(port) }, windowsHide: true, timeout: 5000,
+    });
+    const response = await new Promise((resolve, reject) => {
+      let out = '';
+      child.stdout.setEncoding('utf8').on('data', chunk => { out += chunk; });
+      child.on('error', reject);
+      child.on('close', () => resolve(out));
+      child.stdin.end(JSON.stringify(request) + '\n');
+    });
+    return JSON.parse(response).result;
+  }
+
+  await test('35. MCP reading state does not impersonate a desktop heartbeat', () => isolated(async opts => {
+    const hub = createWidgetRuntime(opts);
+    try {
+      const { port } = await hub.startLocalHub(0);
+      assert.equal((await callMcp(port, 'gemini_widget_status')).structuredContent.ok, true);
+      assert.equal(hub.getDiagnostics().widgetConnected, false);
+      await (await fetch('http://127.0.0.1:' + port + '/api/state')).json();
+      assert.equal(hub.getDiagnostics().widgetConnected, true);
+    } finally { hub.stop(); }
+  }));
+
+  await test('36. Rejected settings and custom lines leave runtime and polling unchanged', () => isolated(async opts => {
+    const hub = createWidgetRuntime(opts);
+    try {
+      const before = await hub.getFullState();
+      const polling = hub.getPollingStatus();
+      fs.mkdirSync(path.join(opts.dataDir, 'settings.json'));
+      await assert.rejects(hub.handleConfig({
+        personaId: 'gentle', pinnedSticker: 'working', toggleFavoriteSticker: 'nice',
+        scale: 1.5, quotaPollSec: 99, activityPollSec: 12, idleCozyMin: 33,
+      }));
+      fs.mkdirSync(path.join(opts.dataDir, 'custom-lines.json'));
+      await assert.rejects(hub.handleCustomLines({ action: 'add', text: 'unsaved' }));
+      const after = await hub.getFullState();
+      assert.deepEqual(after.settings, before.settings);
+      assert.deepEqual(after.persona, before.persona);
+      assert.equal(hub.personaEngine.idleCozyMin, before.settings.idleCozyMin);
+      assert.deepEqual(hub.getPollingStatus(), polling);
+      assert.deepEqual(after.customLines, before.customLines);
+      assert.equal(fs.readdirSync(opts.dataDir).some(f => f.endsWith('.tmp')), false);
+    } finally { hub.stop(); }
+  }));
+
+  await test('37. MCP reports failed interactions and retry awards affection exactly once', () => isolated(async opts => {
+    const hub = createWidgetRuntime(opts);
+    try {
+      const { port } = await hub.startLocalHub(0);
+      const before = await hub.handleConfig({ personaId: 'gentle' });
+      const blocked = path.join(opts.dataDir, 'daily-stats.json');
+      fs.mkdirSync(blocked);
+      const result = await callMcp(port, 'gemini_widget_interact', { action: 'pet' });
+      assert.equal(result.isError, true);
+      const after = await hub.getFullState();
+      assert.deepEqual(after.persona, before.persona);
+      assert.equal(after.telemetry.interactionsToday, 0);
+      assert.equal(hub.personaEngine.pokeTimestamps.length, 0);
+      assert.equal(JSON.parse(fs.readFileSync(path.join(opts.dataDir, 'settings.json'))).petCount, 0);
+      fs.rmdirSync(blocked);
+      await hub.handleInteract({ action: 'pet' });
+      const fresh = createWidgetRuntime(opts);
+      try {
+        const saved = await fresh.getFullState();
+        assert.equal(saved.settings.petCount, 1);
+        assert.equal(saved.telemetry.interactionsToday, 1);
+      } finally { fresh.stop(); }
+    } finally { hub.stop(); }
+  }));
+
+  await test('38. Invalid requests do not count as interactions and split UTF-8 survives HTTP', () => isolated(async opts => {
+    const hub = createWidgetRuntime(opts);
+    try {
+      const { port } = await hub.startLocalHub(0);
+      const url = 'http://127.0.0.1:' + port + '/api/interact';
+      for (const body of ['{"action":', 'null', '[]']) {
+        const res = await fetch(url, { method: 'POST', body });
+        assert.equal(res.status, 400);
+        assert.equal((await res.json()).ok, false);
+      }
+      const text = '测试🌟';
+      const reply = await new Promise((resolve, reject) => {
+        const req = http.request(url, { method: 'POST' }, res => {
+          let data = '';
+          res.setEncoding('utf8').on('data', c => { data += c; });
+          res.on('end', () => resolve(data));
+        });
+        req.on('error', reject);
+        const payload = Buffer.from(JSON.stringify({ action: 'say', text }));
+        const split = payload.indexOf(text) + 1;
+        req.write(payload.subarray(0, split));
+        req.end(payload.subarray(split));
+      });
+      assert.equal(JSON.parse(reply).mood.text, text);
+      assert.equal((await hub.getFullState()).telemetry.interactionsToday, 0);
+    } finally { hub.stop(); }
+  }));
+
+  await test('39. Failed final rename rolls back earlier saves and focus rewards can be retried', () => isolated(async (opts, setTime) => {
+    setTime(noon);
+    const hub = createWidgetRuntime(opts);
+    const rename = fs.renameSync;
+    try {
+      await hub.handleConfig({ personaId: 'worker' });
+      await hub.handleFocus({ action: 'start', focusMin: 1, breakMin: 2 });
+      const files = ['focus.json', 'settings.json', 'daily-stats.json'].map(f => path.join(opts.dataDir, f));
+      const contents = () => files.map(file => fs.readFileSync(file, 'utf8'));
+      const before = contents();
+      setTime(noon + min);
+      fs.renameSync = (from, to) => {
+        if (to === files[2]) throw new Error('simulated rename failure');
+        return rename(from, to);
+      };
+      await assert.rejects(hub.getFullState(), /simulated rename failure/);
+      fs.renameSync = rename;
+      assert.deepEqual(contents(), before);
+      assert.equal(fs.readdirSync(opts.dataDir).length, 3);
+      assert.equal(hub.personaEngine.focusCompleted, 0);
+      assert.equal((await hub.getFullState()).focus.completedTotal, 1);
+      assert.equal((await hub.getFullState()).focus.completedToday, 1);
+    } finally { fs.renameSync = rename; hub.stop(); }
+  }));
+
+  await test('40. Failed daily report writes leave task completion available for retry', () => isolated(async opts => {
+    const hub = createWidgetRuntime(opts);
+    try {
+      const blocked = path.join(opts.dataDir, 'daily-stats.json');
+      await hub.handleHook({ event: 'PreInvocation' });
+      fs.mkdirSync(blocked);
+      await assert.rejects(hub.handleHook({ event: 'Stop' }));
+      assert.equal((await hub.getFullState()).telemetry.tasksCompleted, 0);
+      fs.rmdirSync(blocked);
+      await hub.handleHook({ event: 'Stop' });
+      assert.equal(JSON.parse(fs.readFileSync(blocked)).tasksCompleted, 1);
     } finally { hub.stop(); }
   }));
 }

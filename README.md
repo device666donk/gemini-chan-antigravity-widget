@@ -54,6 +54,10 @@
   </tr>
 </table>
 
+<p align="center">
+  <a href="docs/gemini-chan-promo-white.mp4"><strong>🎬 观看 1080p 60fps 完整功能演示视频（2.5D / 2D 双模式 · 隐藏额度猫头开关 · 含 BGM）</strong></a>
+</p>
+
 ---
 
 ## 核心特性
@@ -161,10 +165,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
 
 ## 测试与验证
 
-项目内置 25 项后端/状态机/WPF 桌面回归测试与 Chromium 100 动作 Web 实机校验：
+项目内置 40 项后端/原子事务持久化/状态机/WPF 桌面回归测试与 Chromium 100 动作 Web 实机校验：
 
 ```powershell
-# 运行全部 25 项后端 + 原生 WPF 桌面实机回归测试
+# 运行全部 40 项后端 + 原生 WPF 桌面实机回归测试
 node .\tests\verify.mjs --desktop
 
 # 运行 Chromium 无头浏览器 100 骨骼姿态 + 3-Tab + 设置/换肤交互校验
@@ -182,7 +186,7 @@ gemini-chan-antigravity-widget/
 ├── mcp_config.json               # 零依赖 MCP 服务器配置
 ├── build.ps1 / start-widget.vbs  # .NET 4.x csc.exe 零依赖编译与静默启动器
 ├── install.ps1 / uninstall.ps1   # 一键安装与卸载脚本（含 .bat 快捷入口）
-├── docs/                         # README 界面预览截图
+├── docs/                         # README 界面预览截图与 1080p 60fps 演示视频
 ├── assets/
 │   ├── logo.svg                  # 可爱异瞳猫娘头 + 四角星矢量徽标
 │   ├── gemini-cat-head.png       # 隐藏额度模式右下角精绘 Q 版星眸猫头贴纸
@@ -196,6 +200,7 @@ gemini-chan-antigravity-widget/
 ├── scripts/
 │   ├── quota-service.mjs         # 多源额度采集、24h/7d 历史曲线、燃速预测与连接诊断
 │   ├── persona-engine.mjs        # 情绪状态机、防复读、表情锁定、自定义台词与好感度
+│   ├── widget-store.mjs          # 原子写入与多文件事务回滚持久化存储
 │   ├── hook-bridge.mjs           # Antigravity hooks 轻量转发桥
 │   └── mcp-server.mjs            # 零依赖 JSON-RPC stdio MCP 工具服务
 ├── sidecars/gemini-widget/

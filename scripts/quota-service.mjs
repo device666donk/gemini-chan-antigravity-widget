@@ -14,6 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { formatCountdown, classifyQuotaLevel } from './persona-engine.mjs';
+import { writeJsonAtomic, writeJsonBatch } from './widget-store.mjs';
 
 const execFileAsync = promisify(execFile);
 const SERVICE_PREFIX = '/exa.language_server_pb.LanguageServerService/';
@@ -458,34 +459,28 @@ function restoreSnapshot(last) {
 
 // Keep the most recent measurement in each four-minute interval. Evict by
 // elapsed time, even on offline reads when no new measurement is appended.
-function recentHistory(points, now) {
+function recentHistory(points, now, duration = HISTORY_MS, interval = SAMPLE_MS) {
   const intervals = new Map();
   for (const point of points) {
-    if (!point || !Number.isFinite(point.ts) || point.ts < now - HISTORY_MS || point.ts > now ||
+    if (!point || !Number.isFinite(point.ts) || point.ts < now - duration || point.ts > now ||
         !validPercent(point.gemini)) continue;
-    const key = Math.floor(point.ts / SAMPLE_MS);
+    const key = Math.floor(point.ts / interval);
     if (intervals.has(key) && intervals.get(key).ts > point.ts) continue;
-    intervals.set(key, {
+    const sample = {
       ts: point.ts, gemini: point.gemini,
       thirdParty: validPercent(point.thirdParty) ? point.thirdParty : null,
-    });
+    };
+    // Untagged legacy samples remain visible on charts, but their window is unknown.
+    for (const field of ['gemini5h', 'geminiWeekly']) {
+      if (validPercent(point[field])) sample[field] = point[field];
+    }
+    intervals.set(key, sample);
   }
   return [...intervals.values()].sort((a, b) => a.ts - b.ts);
 }
 
 function recentHistory7d(points, now) {
-  const intervals = new Map();
-  for (const point of points) {
-    if (!point || !Number.isFinite(point.ts) || point.ts < now - HISTORY_7D_MS || point.ts > now ||
-        !validPercent(point.gemini)) continue;
-    const key = Math.floor(point.ts / SAMPLE_7D_MS);
-    if (intervals.has(key) && intervals.get(key).ts > point.ts) continue;
-    intervals.set(key, {
-      ts: point.ts, gemini: point.gemini,
-      thirdParty: validPercent(point.thirdParty) ? point.thirdParty : null,
-    });
-  }
-  return [...intervals.values()].sort((a, b) => a.ts - b.ts);
+  return recentHistory(points, now, HISTORY_7D_MS, SAMPLE_7D_MS);
 }
 
 export function computeQuotaAnalytics(history, primary, now = Date.now()) {
@@ -626,21 +621,11 @@ export class QuotaService {
     return { lastRealSnapshot: null, history: [], history7d: [] };
   }
 
-  #saveDisk() {
-    const tmp = this.cacheFile + '.' + process.pid + '.tmp';
-    try {
-      fs.mkdirSync(this.dataDir, { recursive: true });
-      fs.writeFileSync(tmp, JSON.stringify({
-        version: 2, updatedAt: new Date().toISOString(),
-        lastRealSnapshot: this.lastRealSnapshot,
-        history: this.history,
-        history7d: this.history7d,
-      }), 'utf8');
-      fs.renameSync(tmp, this.cacheFile);
-    } catch {
-      // A failed write must not truncate the previous good snapshot.
-      try { fs.unlinkSync(tmp); } catch {}
-    }
+  cacheRecord(history = this.history, history7d = this.history7d) {
+    return {
+      version: 3, updatedAt: new Date().toISOString(),
+      lastRealSnapshot: this.lastRealSnapshot, history, history7d,
+    };
   }
 
   #accept(snapshot, latencyMs = null) {
@@ -653,27 +638,31 @@ export class QuotaService {
     if (Number.isFinite(latencyMs)) this.lastLatencyMs = Math.max(0, Math.round(latencyMs));
     const sample = {
       ts: now, gemini: snapshot.primary.remainingPercent,
+      gemini5h: snapshot.gemini5h?.remainingPercent,
+      geminiWeekly: snapshot.geminiWeekly?.remainingPercent,
       thirdParty: snapshot.secondary?.remainingPercent ?? null,
     };
-    this.history.push(sample);
-    this.history = recentHistory(this.history, now);
-    this.history7d.push(sample);
-    this.history7d = recentHistory7d(this.history7d, now);
-    this.#saveDisk();
+    this.history = recentHistory([...this.history, sample], now);
+    this.history7d = recentHistory7d([...this.history7d, sample], now);
+    try {
+      writeJsonAtomic(this.cacheFile, this.cacheRecord());
+      this.lastCacheError = null;
+    } catch (err) {
+      // A storage error does not invalidate an otherwise valid live reading.
+      this.lastCacheError = err.message;
+    }
     return this.getSnapshot();
   }
 
-  importHistory(history24h, history7d) {
+  importHistory(history24h, history7d, otherFiles = []) {
     const now = Date.now();
-    if (Array.isArray(history24h)) {
-      this.history = recentHistory([...this.history, ...history24h], now);
-    }
-    if (Array.isArray(history7d)) {
-      this.history7d = recentHistory7d([...this.history7d, ...history7d], now);
-    } else if (Array.isArray(history24h)) {
-      this.history7d = recentHistory7d([...this.history7d, ...history24h], now);
-    }
-    this.#saveDisk();
+    const history = recentHistory(history24h ?? history7d ?? [], now);
+    const week = recentHistory7d(history7d ?? history24h ?? [], now);
+    writeJsonBatch([...otherFiles, [this.cacheFile, this.cacheRecord(history, week)]]);
+    this.invalidatePending();
+    this.history = history;
+    this.history7d = week;
+    this.lastCacheError = null;
   }
 
   getDiagnostics() {
@@ -686,6 +675,7 @@ export class QuotaService {
       lastLatencyMs: this.lastLatencyMs,
       lastSuccessAt: this.lastSuccessAt,
       lastError: this.lastError,
+      lastCacheError: this.lastCacheError ?? null,
       cacheTtlMs: this.cacheTtlMs,
       fetchCount: this.fetchCount,
       errorCount: this.errorCount,
@@ -922,7 +912,12 @@ export class QuotaService {
       history7d[history7d.length - 1].thirdParty = snap.secondary?.remainingPercent ?? Math.round(target * 0.9);
     }
 
-    const analytics = computeQuotaAnalytics(history, snap.gemini5h || snap.primary, now);
+    // Model-only readings can report exhaustion, but have no comparable time window.
+    const field = snap.gemini5h ? 'gemini5h' : snap.geminiWeekly ? 'geminiWeekly' : null;
+    const series = this.demoMode ? history : !field ? [] : history
+      .filter(point => validPercent(point[field]))
+      .map(point => ({ ts: point.ts, gemini: point[field] }));
+    const analytics = computeQuotaAnalytics(series, field ? snap[field] : snap.primary, now);
 
     return {
       ...snap,

@@ -87,6 +87,8 @@ const TOOLS = [
   },
 ];
 
+class HubResponseError extends Error {}
+
 function hubRequest(method, urlPath, body = null) {
   return new Promise((resolve, reject) => {
     const payload = body ? Buffer.from(JSON.stringify(body), 'utf8') : null;
@@ -107,13 +109,19 @@ function hubRequest(method, urlPath, body = null) {
       (res) => {
         const chunks = [];
         res.on('data', (c) => chunks.push(c));
+        res.on('error', reject);
         res.on('end', () => {
           const text = Buffer.concat(chunks).toString('utf8');
+          let result;
           try {
-            resolve(JSON.parse(text || '{}'));
+            result = JSON.parse(text);
           } catch {
-            resolve({ ok: false, raw: text });
+            return reject(new HubResponseError('挂件中心返回了无效数据'));
           }
+          if (res.statusCode < 200 || res.statusCode >= 300 || result?.ok !== true) {
+            return reject(new HubResponseError(result?.error || `HTTP ${res.statusCode}`));
+          }
+          resolve(result);
         });
       }
     );
@@ -131,7 +139,8 @@ function sendMessage(msg) {
 async function handleToolCall(name, args = {}) {
   try {
     if (name === 'gemini_widget_status') {
-      const state = await hubRequest('GET', args.refresh ? '/api/state?refresh=1' : '/api/state');
+      // Only the desktop polls state via GET. Other clients must not renew its heartbeat.
+      const state = await hubRequest('POST', '/api/state', { refresh: args.refresh === true });
       const q = state.quota || {};
       const p = q.primary;
       const summary = [
@@ -190,7 +199,7 @@ async function handleToolCall(name, args = {}) {
     if (name === 'gemini_widget_launch') {
       const res = await hubRequest('POST', '/api/desktop/launch', {});
       return {
-        content: [{ type: 'text', text: res.ok ? '已唤醒 Gemini 娘 Windows 悬浮桌面挂件！' : `启动挂件失败：${res.error || '请先运行 build.ps1 编译'}` }],
+        content: [{ type: 'text', text: '已唤醒 Gemini 娘 Windows 悬浮桌面挂件！' }],
         structuredContent: res,
       };
     }
@@ -204,7 +213,9 @@ async function handleToolCall(name, args = {}) {
       isError: true,
       content: [{
         type: 'text',
-        text: `无法连接到本地 Gemini 娘挂件中心 (127.0.0.1:${HUB_PORT})：${err.message}。请确认插件 Sidecar 已启用或已运行 start-widget.vbs。`,
+        text: err instanceof HubResponseError
+          ? `挂件操作失败：${err.message}`
+          : `无法连接到本地 Gemini 娘挂件中心 (127.0.0.1:${HUB_PORT})：${err.message}。请确认插件 Sidecar 已启用或已运行 start-widget.vbs。`,
       }],
     };
   }

@@ -138,6 +138,7 @@ export class PersonaEngine {
     this.lastQuotaCategory = null;
     this.pendingQuota = false;
     this.lastWorkState = 'idle';
+    this.lastCompletion = null;
     this.lastHookAt = 0;
     this.lastToolCategory = '';
     this.lastToolSwitchedAt = 0;
@@ -179,7 +180,7 @@ export class PersonaEngine {
   }
 
   setPersona(id) {
-    if (!this.data.personas[id]) return false;
+    if (!Object.hasOwn(this.data.personas, id)) return false;
     this.personaId = id;
     this.recentKeys = [];
     this.#clearInteraction();
@@ -210,22 +211,22 @@ export class PersonaEngine {
     return { level: 1, title: '初遇契约 · 刚刚相识', score };
   }
 
+  resolvePinnedSticker(stickerId) {
+    return this.stickers.find(s => s.id === stickerId)?.id ?? null;
+  }
+
   setPinnedSticker(stickerId) {
-    if (!stickerId) {
-      this.pinnedSticker = null;
-      return null;
-    }
-    const found = this.stickers.find((s) => s.id === stickerId);
-    this.pinnedSticker = found ? found.id : null;
+    this.pinnedSticker = this.resolvePinnedSticker(stickerId);
     return this.pinnedSticker;
   }
 
   setCustomLines(lines) {
-    if (!Array.isArray(lines)) {
-      this.customLines = [];
-      return;
-    }
-    this.customLines = lines
+    this.customLines = PersonaEngine.normalizeCustomLines(lines);
+  }
+
+  static normalizeCustomLines(lines) {
+    if (!Array.isArray(lines)) return [];
+    return lines
       .filter((item) => item && typeof item.text === 'string' && item.text.trim())
       .slice(0, 80)
       .map((item, idx) => ({
@@ -234,6 +235,14 @@ export class PersonaEngine {
         sticker: String(item.sticker || 'starry_eyes'),
         text: String(item.text).trim().slice(0, 120),
       }));
+  }
+
+  // The catalog and moods are read-only. Only the short history lists change in place.
+  checkpoint() {
+    return {
+      ...this, recentKeys: this.recentKeys.slice(), recentStickers: this.recentStickers.slice(),
+      pokeTimestamps: this.pokeTimestamps.slice(),
+    };
   }
 
   setFocusActive(active) {
@@ -428,6 +437,7 @@ export class PersonaEngine {
   }
 
   #markWorkStart(now) {
+    this.lastCompletion = null;
     if (this.lastActiveAt && now - this.lastActiveAt >= WORK_BREAK_RESET_MS) {
       this.continuousWorkMs = 0;
     }
@@ -435,7 +445,7 @@ export class PersonaEngine {
     this.lastActiveAt = now;
   }
 
-  #finishWorkSegment(now) {
+  #finishWorkSegment(now, failed = false) {
     if (this.workStartedAt) {
       const elapsed = Math.max(0, Math.min(2 * 3600_000, now - this.workStartedAt));
       this.continuousWorkMs += elapsed;
@@ -447,7 +457,8 @@ export class PersonaEngine {
     this.errorStreak = 0;
     this.hadErrorInTask = false;
     this.lastActiveAt = now;
-    return { wasError, wasLong };
+    this.lastCompletion = { wasError, wasLong, failed };
+    return this.lastCompletion;
   }
 
   #tier(quota) {
@@ -645,6 +656,7 @@ export class PersonaEngine {
     // Transition: -> waiting for user input/approval (persona-aware!)
     if (nextState === 'waiting' && this.lastWorkState !== 'waiting') {
       this.#clearInteraction();
+      this.lastCompletion = null;
       this.lastWorkState = 'waiting';
       this.doneAt = 0;
       const picked = this.#pickLine('agent_waiting', qv);
@@ -661,23 +673,25 @@ export class PersonaEngine {
 
     // Approval can be cancelled or completed without another running sample.
     if (nextState === 'idle' && (this.lastWorkState === 'working' || this.lastWorkState === 'waiting')) {
-      const wasWaiting = this.lastWorkState === 'waiting';
+      // An idle sample can briefly lag behind a new tool hook. Don't settle
+      // that task before its error or completion hook has had a chance to arrive.
+      if (this.lastWorkState === 'working' && this.lastHookAt && now - this.lastHookAt < 2500) {
+        return this.currentMood;
+      }
       const { wasError, wasLong } = this.#finishWorkSegment(now);
       this.lastWorkState = 'done';
       this.doneAt = now;
-      if (wasWaiting || !this.lastHookAt || now - this.lastHookAt > 2500) {
-        this.#clearInteraction();
-        const donePool = wasError ? 'agent_fix_victory' : (wasLong ? 'agent_long_done' : 'agent_done');
-        const picked = this.#pickLine(donePool, { ...qv, tool: '当前任务' });
-        this.currentMood = {
-          category: 'agent_done',
-          sticker: picked.sticker,
-          text: picked.text,
-          motion: 'hop',
-          badge: this.#badgeForCategory(donePool),
-          updatedAt: now,
-        };
-      }
+      this.#clearInteraction();
+      const donePool = wasError ? 'agent_fix_victory' : (wasLong ? 'agent_long_done' : 'agent_done');
+      const picked = this.#pickLine(donePool, { ...qv, tool: '当前任务' });
+      this.currentMood = {
+        category: 'agent_done',
+        sticker: picked.sticker,
+        text: picked.text,
+        motion: 'hop',
+        badge: this.#badgeForCategory(donePool),
+        updatedAt: now,
+      };
       return this.currentMood;
     }
 
@@ -728,12 +742,13 @@ export class PersonaEngine {
       this.lastToolCategory = '';
       holdMs = 4500;
     } else if (eventName === 'Stop' || eventName === 'PostInvocation') {
+      // Stop, PostInvocation and an idle RPC sample can all end the same task.
+      if (this.lastWorkState === 'done' && this.lastCompletion) return this.currentMood;
       this.lastToolCategory = '';
       if (event?.hasError) {
-        this.errorStreak += 1;
-        this.hadErrorInTask = true;
         category = 'agent_error';
-        poolCategory = this.errorStreak >= 2 ? 'agent_error_streak' : 'agent_error';
+        poolCategory = this.errorStreak > 0 ? 'agent_error_streak' : 'agent_error';
+        this.#finishWorkSegment(now, true);
       } else {
         const { wasError, wasLong } = this.#finishWorkSegment(now);
         category = 'agent_done';
@@ -743,6 +758,7 @@ export class PersonaEngine {
       this.doneAt = now;
       holdMs = 8000;
     } else if (eventName === 'SessionStart') {
+      this.lastCompletion = null;
       const timeCat = getTimeCategory(new Date(now));
       if (timeCat) this.greetedTimeSlot = getTimeSlotKey(now);
       category = timeCat || this.#tier(quotaSummary);
@@ -964,6 +980,8 @@ export class PersonaEngine {
   }
 
   reactToQuotaAlert(kind, vars = {}) {
+    // A threshold notification must not downgrade an exhausted balance.
+    if (this.currentMood.category === 'quota_exhausted' && kind !== 'recovered') return this.currentMood;
     const now = Date.now();
     this.#holdInteraction(now + 11000);
     if (kind === 'recovered') {

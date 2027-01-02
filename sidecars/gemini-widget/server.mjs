@@ -69,6 +69,7 @@ const DEFAULT_SETTINGS = {
   focusCompleted: 0,
   topmost: true,
   compact: false,
+  hideQuota: false,
   scale: 1.0,
   opacity: 0.98,
   showBubble: true,
@@ -189,6 +190,7 @@ function normalizeSettings(raw = {}) {
   merged.focusCompleted = clampInt(merged.focusCompleted, 0, 1_000_000, 0);
   merged.topmost = Boolean(merged.topmost);
   merged.compact = Boolean(merged.compact);
+  merged.hideQuota = Boolean(merged.hideQuota);
   merged.showBubble = merged.showBubble !== false;
   merged.use25DRig = merged.use25DRig !== false;
   merged.autoHideFullscreen = Boolean(merged.autoHideFullscreen);
@@ -787,9 +789,12 @@ export function createWidgetRuntime(opts = {}) {
     advanceFocusAndReminders(now);
     const quota = quotaService.getSnapshot();
     personaEngine.advanceTime(quota);
+    let uiRevision = 0;
+    try { uiRevision = Math.round(fs.statSync(HTML_PATH).mtimeMs); } catch {}
     return {
       ok: true,
       version: PLUGIN_VERSION,
+      uiRevision,
       hubPort: hubServer?.address()?.port || HUB_PORT,
       hubRole,
       ts: now,
@@ -975,7 +980,7 @@ export function createWidgetRuntime(opts = {}) {
 
     if (typeof body.use25DRig === 'boolean') settings.use25DRig = body.use25DRig;
     const boolKeys = [
-      'topmost', 'compact', 'showBubble',
+      'topmost', 'compact', 'hideQuota', 'showBubble',
       'autoHideFullscreen', 'autoLaunchDesktop', 'onlyInAntigravity',
       'notifyOnReset', 'soundEnabled',
     ];
@@ -1296,7 +1301,10 @@ export function createWidgetRuntime(opts = {}) {
 
         if ((p === '/' || p === '/index.html') && req.method === 'GET') {
           const html = fs.readFileSync(HTML_PATH);
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.writeHead(200, {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-store, no-cache, must-revalidate',
+          });
           return res.end(html);
         }
         if (RIG_FILES.has(p) && req.method === 'GET') {
@@ -1599,7 +1607,12 @@ if (isDirectRun) {
     const { SidecarApp, Response } = sdk;
     const app = new SidecarApp();
 
-    app.page('/', () => fs.readFileSync(HTML_PATH, 'utf8'));
+    app.page('/', () =>
+      new Response(fs.readFileSync(HTML_PATH, 'utf8'), {
+        contentType: 'text/html; charset=utf-8',
+        headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' },
+      })
+    );
     registerRigPages(app, Response);
     if (fs.existsSync(LOGO_PATH)) {
       app.page('/logo.svg', () =>

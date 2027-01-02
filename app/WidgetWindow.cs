@@ -39,6 +39,14 @@ namespace GeminiChanWidget
         private Border bubbleBorder;
         private System.Windows.Shapes.Path bubbleShadowPath;
         private System.Windows.Shapes.Path bubbleFillPath;
+        private System.Windows.Shapes.Path bubbleInnerRimPath;
+        private System.Windows.Shapes.Path bubbleTailStarPath;
+        private Ellipse bubbleTailDot;
+        private Border bubblePersonaPill;
+        private Border bubbleMoodPill;
+        private TextBlock btnNextLineCtrl;
+        private SolidColorBrush bubbleActionFgBrush;
+        private SolidColorBrush bubbleActionHoverBrush;
         private Canvas bubbleTail;
         private double lastCloudW;
         private double lastCloudH;
@@ -53,6 +61,7 @@ namespace GeminiChanWidget
         private TimeSpan lastRigFrame;
         private MenuItem rigMenu;
         private MenuItem miDetails;
+        private MenuItem miHideQuota;
         private MenuItem miOnlyInAgy;
         private MenuItem miTopmost;
         private MenuItem miShowBubble;
@@ -62,16 +71,30 @@ namespace GeminiChanWidget
         private readonly Dictionary<string, MenuItem> simMenuItems = new Dictionary<string, MenuItem>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, MenuItem> themeMenuItems = new Dictionary<string, MenuItem>(StringComparer.OrdinalIgnoreCase);
         private Canvas particleCanvas;
+        private Border quotaRestoreCatButton;
+        private readonly ScaleTransform catBtnScale = new ScaleTransform(1.0, 1.0);
 
         private Ellipse liveDot;
         private Border statusBadge;
         private TextBlock lblStatusTag;
         private Border focusBadge;
         private TextBlock lblFocusTag;
+        private Grid capsuleHost;
         private Border capsuleShadowBorder;
+        private Border capsuleInnerRimBorder;
         private Border capsuleBorder;
         private Border quotaTile5h;
         private Border quotaTileWeekly;
+        private TextBlock lbl5hTitle;
+        private TextBlock lblWeeklyTitle;
+        private Border track5h;
+        private Border trackWeekly;
+        private Border detailsDivider;
+        private UniformGridCompat quickActionGrid;
+        private readonly List<TextBlock> capsuleMiniIcons = new List<TextBlock>();
+        private System.Windows.Shapes.Path hideEyeArc;
+        private Ellipse hideEyePupil;
+        private Line hideEyeSlash;
         private readonly List<Ellipse> bubbleDotEllipses = new List<Ellipse>();
         private TextBlock lblHeaderTitle;
         private TextBlock lbl5hPct;
@@ -114,6 +137,9 @@ namespace GeminiChanWidget
         private long lastSeenMoodUpdatedAt;
         private bool pendingBubbleAfterLocalAction;
         private bool detailsExpanded;
+        private bool quotaHidden;
+        private bool? lastServerHideQuota;
+        private DateTime hideQuotaGraceUntilUtc = DateTime.MinValue;
         private bool isDragging;
         private bool isContextMenuOpen;
         private int dragStartCursorX;
@@ -303,7 +329,8 @@ namespace GeminiChanWidget
                 LayoutTransform = rootScale
             };
 
-            // 1) Pure-White Cloud Thought-Bubble (hidden by default when expression is calm; pops up on expression changes / interactions and auto-fades out)
+            // 1) Sleek Liquid-Glass Starlight Speech Bubble with integrated curved tail
+            // (hidden by default when expression is calm; pops up with soft spring animation on expression changes / interactions)
             var bubbleTg = new TransformGroup();
             bubbleTg.Children.Add(bubbleScale);
             bubbleTg.Children.Add(bubbleTranslate);
@@ -317,11 +344,15 @@ namespace GeminiChanWidget
                 IsHitTestVisible = false
             };
 
-            var bubbleFillBrush = ThemeAndVisuals.CreateStarryBubbleBrush();
-            var bubbleStrokeBrush = ThemeAndVisuals.GeminiBorderBrush;
+            var initPal = ThemeAndVisuals.GetThemePalette(currentThemeId);
+            bubbleActionFgBrush = initPal.BubbleActionFg;
+            bubbleActionHoverBrush = initPal.BubbleActionHoverFg;
 
-            var bubbleHost = new Grid { Width = 274, MinHeight = 104 };
-            // Put cloud paths in a 0x0 Canvas so path stroke bounds NEVER feed back into Grid layout measurement!
+            const double BubbleWidth = 248.0;
+            const double BubbleTailHeight = 11.5;
+
+            var bubbleHost = new Grid { Width = BubbleWidth, MinHeight = 68 };
+            // Put vector paths in a 0x0 Canvas so stroke & tail bounds never distort Grid layout measurement!
             var cloudLayer = new Canvas
             {
                 Width = 0,
@@ -340,34 +371,60 @@ namespace GeminiChanWidget
 
             bubbleFillPath = new System.Windows.Shapes.Path
             {
-                Fill = bubbleFillBrush,
-                Stroke = bubbleStrokeBrush,
-                StrokeThickness = 1.4,
+                Fill = initPal.BubbleSky,
+                Stroke = initPal.BubbleBorder,
+                StrokeThickness = 1.45,
                 StrokeLineJoin = PenLineJoin.Round,
                 IsHitTestVisible = false
             };
             cloudLayer.Children.Add(bubbleFillPath);
+
+            bubbleInnerRimPath = new System.Windows.Shapes.Path
+            {
+                Fill = null,
+                Stroke = initPal.BubbleInnerRim,
+                StrokeThickness = 1.0,
+                IsHitTestVisible = false
+            };
+            cloudLayer.Children.Add(bubbleInnerRimPath);
+
+            bubbleTailStarPath = new System.Windows.Shapes.Path
+            {
+                Fill = initPal.BubbleAccentStar,
+                IsHitTestVisible = false
+            };
+            cloudLayer.Children.Add(bubbleTailStarPath);
+
+            bubbleTailDot = new Ellipse
+            {
+                Width = 3.6,
+                Height = 3.6,
+                Fill = initPal.BubbleAccentStar,
+                Opacity = 0.78,
+                IsHitTestVisible = false
+            };
+            cloudLayer.Children.Add(bubbleTailDot);
             bubbleHost.Children.Add(cloudLayer);
 
             bubbleBorder = new Border
             {
                 Background = Brushes.Transparent,
-                Padding = new Thickness(34, 25, 34, 23),
-                Width = 274,
-                MinHeight = 104
+                Padding = new Thickness(15, 11, 15, 12),
+                Width = BubbleWidth,
+                MinHeight = 68
             };
 
             var bInner = new StackPanel();
-            var bHeader = new Grid { Margin = new Thickness(0, 0, 0, 5) };
+            var bHeader = new Grid { Margin = new Thickness(0, 0, 0, 6) };
             var leftPills = new StackPanel { Orientation = Orientation.Horizontal };
 
-            var pPillBg = new Border
+            bubblePersonaPill = new Border
             {
-                CornerRadius = new CornerRadius(9),
-                Background = ThemeAndVisuals.BrushFromHex("#364285F4"),
-                BorderBrush = ThemeAndVisuals.BrushFromHex("#4DA8C7FA"),
+                CornerRadius = new CornerRadius(10),
+                Background = initPal.BubblePersonaBg,
+                BorderBrush = initPal.BubblePersonaBorder,
                 BorderThickness = new Thickness(0.8),
-                Padding = new Thickness(6.5, 1.5, 6.5, 1.5),
+                Padding = new Thickness(7, 1.8, 7, 1.8),
                 Margin = new Thickness(0, 0, 5, 0)
             };
             lblPersonaPill = new TextBlock
@@ -376,18 +433,18 @@ namespace GeminiChanWidget
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
                 FontSize = 9.5,
                 FontWeight = FontWeights.SemiBold,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFD8E8FF")
+                Foreground = initPal.BubblePersonaFg
             };
-            pPillBg.Child = lblPersonaPill;
-            leftPills.Children.Add(pPillBg);
+            bubblePersonaPill.Child = lblPersonaPill;
+            leftPills.Children.Add(bubblePersonaPill);
 
-            var mPillBg = new Border
+            bubbleMoodPill = new Border
             {
-                CornerRadius = new CornerRadius(9),
-                Background = ThemeAndVisuals.BrushFromHex("#339B72CB"),
-                BorderBrush = ThemeAndVisuals.BrushFromHex("#55D8B4FE"),
+                CornerRadius = new CornerRadius(10),
+                Background = initPal.BubbleMoodBg,
+                BorderBrush = initPal.BubbleMoodBorder,
                 BorderThickness = new Thickness(0.8),
-                Padding = new Thickness(6.5, 1.5, 6.5, 1.5)
+                Padding = new Thickness(7, 1.8, 7, 1.8)
             };
             lblMoodBadge = new TextBlock
             {
@@ -395,63 +452,72 @@ namespace GeminiChanWidget
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
                 FontSize = 9.5,
                 FontWeight = FontWeights.SemiBold,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFFDE68A")
+                Foreground = initPal.BubbleMoodFg
             };
-            mPillBg.Child = lblMoodBadge;
-            leftPills.Children.Add(mPillBg);
+            bubbleMoodPill.Child = lblMoodBadge;
+            leftPills.Children.Add(bubbleMoodPill);
 
             bHeader.Children.Add(leftPills);
 
-            var btnNextLine = new TextBlock
+            btnNextLineCtrl = new TextBlock
             {
                 Text = "❞",
                 FontFamily = new FontFamily("Segoe UI Symbol, Segoe UI"),
                 FontSize = 11.5,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFB4C4EB"),
-                Margin = new Thickness(6, 0, 0, 0),
+                Foreground = initPal.BubbleActionFg,
+                Margin = new Thickness(6, 0, 1, 0),
                 Cursor = Cursors.Hand,
                 ToolTip = "换一句人设发言",
                 VerticalAlignment = VerticalAlignment.Center,
                 HorizontalAlignment = HorizontalAlignment.Right
             };
-            btnNextLine.MouseEnter += delegate { btnNextLine.Foreground = ThemeAndVisuals.BrushFromHex("#FFFFFFFF"); };
-            btnNextLine.MouseLeave += delegate { btnNextLine.Foreground = ThemeAndVisuals.BrushFromHex("#FFB4C4EB"); };
-            btnNextLine.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs ev)
+            btnNextLineCtrl.MouseEnter += delegate { btnNextLineCtrl.Foreground = bubbleActionHoverBrush; };
+            btnNextLineCtrl.MouseLeave += delegate { btnNextLineCtrl.Foreground = bubbleActionFgBrush; };
+            btnNextLineCtrl.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs ev)
             {
                 ev.Handled = true;
                 SendInteractAsync("next_quote");
             };
-            bHeader.Children.Add(btnNextLine);
+            bHeader.Children.Add(btnNextLineCtrl);
             bInner.Children.Add(bHeader);
 
             lblSpeech = new TextBlock
             {
                 Text = "正在唤醒 Gemini 娘…",
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
-                FontSize = 12,
+                FontSize = 12.2,
                 FontWeight = FontWeights.Medium,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFF2F5FF"),
+                Foreground = initPal.BubbleText,
                 TextWrapping = TextWrapping.Wrap,
-                LineHeight = 18.5
+                LineHeight = 19.0
             };
             bInner.Children.Add(lblSpeech);
             bubbleBorder.Child = bInner;
+
+            Action<double, double> updateBubbleShape = delegate(double cw, double ch)
+            {
+                var outerGeom = ThemeAndVisuals.CreateSpeechBubbleGeometry(cw, ch, BubbleTailHeight);
+                bubbleShadowPath.Data = outerGeom;
+                bubbleFillPath.Data = outerGeom;
+                bubbleInnerRimPath.Data = ThemeAndVisuals.CreateSpeechBubbleInnerRimGeometry(cw, ch);
+                double tx = cw * 0.50;
+                bubbleTailStarPath.Data = ThemeAndVisuals.CreateFourPointStarGeometry(tx + 12.0, ch + 5.8, 4.4);
+                Canvas.SetLeft(bubbleTailDot, tx + 17.5);
+                Canvas.SetTop(bubbleTailDot, ch + 9.2);
+            };
+
             bubbleBorder.SizeChanged += delegate
             {
                 double cw = bubbleBorder.ActualWidth, ch = bubbleBorder.ActualHeight;
-                if (cw < 60 || ch < 40) return;
+                if (cw < 60 || ch < 36) return;
                 if (Math.Abs(cw - lastCloudW) < 0.5 && Math.Abs(ch - lastCloudH) < 0.5) return;
                 lastCloudW = cw;
                 lastCloudH = ch;
-                var g = ThemeAndVisuals.CreateCloudGeometry(cw, ch);
-                bubbleShadowPath.Data = g;
-                bubbleFillPath.Data = g;
+                updateBubbleShape(cw, ch);
             };
-            var initCloud = ThemeAndVisuals.CreateCloudGeometry(274, 108);
-            lastCloudW = 274;
-            lastCloudH = 108;
-            bubbleShadowPath.Data = initCloud;
-            bubbleFillPath.Data = initCloud;
+            lastCloudW = BubbleWidth;
+            lastCloudH = 74;
+            updateBubbleShape(BubbleWidth, 74);
 
             bubbleBorder.MouseEnter += OnBubbleMouseEnter;
             bubbleBorder.MouseLeave += OnBubbleMouseLeave;
@@ -462,39 +528,15 @@ namespace GeminiChanWidget
             bubbleHost.Children.Add(bubbleBorder);
             bubbleStack.Children.Add(bubbleHost);
 
-            // Matching blue-purple starry round thought circles (● ○ ·) along a clean arc
+            // Compact transparent spacer reserving room for the integrated curved tail + floating star accent
             bubbleTail = new Canvas
             {
-                Width = 274,
-                Height = 36,
+                Width = BubbleWidth,
+                Height = 15,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 IsHitTestVisible = false,
-                Margin = new Thickness(0, 2, 0, 0)
+                Margin = new Thickness(0, 0, 0, 2)
             };
-            double[,] dotSpecs = new double[,]
-            {
-                { 149, 2, 12.5, 12.5 },
-                { 138, 16, 8.2, 8.2 },
-                { 133, 27, 4.8, 4.8 }
-            };
-            for (int i = 0; i < 3; i++)
-            {
-                double dx = dotSpecs[i, 0], dy = dotSpecs[i, 1], dw = dotSpecs[i, 2], dh = dotSpecs[i, 3];
-                var dotWrap = new Grid { Width = dw, Height = dh };
-                var dotCircle = new Ellipse
-                {
-                    Width = dw,
-                    Height = dh,
-                    Fill = ThemeAndVisuals.StarryDotBrush,
-                    Stroke = bubbleStrokeBrush,
-                    StrokeThickness = i == 0 ? 1.3 : 1.1
-                };
-                bubbleDotEllipses.Add(dotCircle);
-                dotWrap.Children.Add(dotCircle);
-                Canvas.SetLeft(dotWrap, dx);
-                Canvas.SetTop(dotWrap, dy);
-                bubbleTail.Children.Add(dotWrap);
-            }
             bubbleStack.Children.Add(bubbleTail);
             root.Children.Add(bubbleStack);
 
@@ -556,35 +598,47 @@ namespace GeminiChanWidget
             };
             spriteHost.Children.Add(particleCanvas);
 
+            // Cute Gemini Cartoon Cat Head button at bottom-right of expression (appears when quota capsule is hidden)
+            quotaRestoreCatButton = BuildGeminiCartoonCatButton();
+            spriteHost.Children.Add(quotaRestoreCatButton);
+
             spriteHost.MouseLeftButtonDown += OnDragOrClickDown;
             spriteHost.MouseMove += OnDragMove;
             spriteHost.MouseLeftButtonUp += OnSpriteMouseUp;
             spriteHost.LostMouseCapture += OnLostCapture;
             root.Children.Add(spriteHost);
 
-            // 3) Blue-Purple Starry Sky Gemini Quota Capsule
-            // Deep indigo-violet cosmic starfield + translucent indigo glass tiles + Gemini spectrum bars
-            var starryBrush = ThemeAndVisuals.CreateStarrySkyBrush();
-
-            var capsuleHost = new Grid
+            // 3) Unified Liquid-Glass Starlight Aurora Quota Capsule (matching the speech bubble!)
+            capsuleHost = new Grid
             {
                 Width = 248,
                 Margin = new Thickness(0, -6, 0, 0)
             };
             capsuleShadowBorder = new Border
             {
-                CornerRadius = new CornerRadius(18),
-                Background = starryBrush,
+                CornerRadius = new CornerRadius(19),
+                Background = initPal.CapsuleSky,
                 IsHitTestVisible = false
             };
             capsuleHost.Children.Add(capsuleShadowBorder);
 
+            capsuleInnerRimBorder = new Border
+            {
+                CornerRadius = new CornerRadius(17.6),
+                Margin = new Thickness(1.4),
+                Background = Brushes.Transparent,
+                BorderBrush = initPal.BubbleInnerRim,
+                BorderThickness = new Thickness(1.0),
+                IsHitTestVisible = false
+            };
+            capsuleHost.Children.Add(capsuleInnerRimBorder);
+
             capsuleBorder = new Border
             {
-                CornerRadius = new CornerRadius(18),
+                CornerRadius = new CornerRadius(19),
                 Background = Brushes.Transparent,
-                BorderBrush = ThemeAndVisuals.GeminiBorderBrush,
-                BorderThickness = new Thickness(1.25),
+                BorderBrush = initPal.BubbleBorder,
+                BorderThickness = new Thickness(1.45),
                 Padding = new Thickness(11, 10, 11, 10),
                 Width = 248
             };
@@ -622,7 +676,7 @@ namespace GeminiChanWidget
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
                 FontSize = 11.5,
                 FontWeight = FontWeights.Bold,
-                Foreground = ThemeAndVisuals.GeminiTextBrush,
+                Foreground = initPal.CapsuleTitleBrush,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(0, 0, 6, 0)
             };
@@ -630,11 +684,11 @@ namespace GeminiChanWidget
 
             statusBadge = new Border
             {
-                CornerRadius = new CornerRadius(6),
-                Background = ThemeAndVisuals.BrushFromHex("#244285F4"),
-                BorderBrush = ThemeAndVisuals.BrushFromHex("#3A8AB4F8"),
+                CornerRadius = new CornerRadius(8),
+                Background = initPal.BubblePersonaBg,
+                BorderBrush = initPal.BubblePersonaBorder,
                 BorderThickness = new Thickness(0.8),
-                Padding = new Thickness(5, 1, 5.5, 1.5),
+                Padding = new Thickness(5.5, 1.2, 6, 1.6),
                 VerticalAlignment = VerticalAlignment.Center
             };
             var statusRow = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
@@ -642,7 +696,7 @@ namespace GeminiChanWidget
             {
                 Width = 5.5,
                 Height = 5.5,
-                Fill = ThemeAndVisuals.BrushFromHex("#FF8AB4F8"),
+                Fill = ThemeAndVisuals.BrushFromHex("#FF4F86F7"),
                 Margin = new Thickness(0, 0, 4, 0),
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -653,7 +707,7 @@ namespace GeminiChanWidget
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
                 FontSize = 8.5,
                 FontWeight = FontWeights.SemiBold,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFA8C7FA"),
+                Foreground = initPal.BubblePersonaFg,
                 VerticalAlignment = VerticalAlignment.Center
             };
             statusRow.Children.Add(lblStatusTag);
@@ -662,11 +716,11 @@ namespace GeminiChanWidget
 
             focusBadge = new Border
             {
-                CornerRadius = new CornerRadius(6),
-                Background = ThemeAndVisuals.BrushFromHex("#30F43F5E"),
-                BorderBrush = ThemeAndVisuals.BrushFromHex("#66FDA4AF"),
+                CornerRadius = new CornerRadius(8),
+                Background = ThemeAndVisuals.BrushFromHex("#24F43F5E"),
+                BorderBrush = ThemeAndVisuals.BrushFromHex("#60F43F5E"),
                 BorderThickness = new Thickness(0.8),
-                Padding = new Thickness(4.5, 1, 5, 1.5),
+                Padding = new Thickness(4.5, 1.2, 5.5, 1.6),
                 Margin = new Thickness(4, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center,
                 Visibility = Visibility.Collapsed
@@ -677,7 +731,7 @@ namespace GeminiChanWidget
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI, Segoe UI Emoji"),
                 FontSize = 8.4,
                 FontWeight = FontWeights.Bold,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFFFE4E6"),
+                Foreground = ThemeAndVisuals.BrushFromHex("#FFBE123C"),
                 VerticalAlignment = VerticalAlignment.Center
             };
             focusBadge.Child = lblFocusTag;
@@ -692,15 +746,16 @@ namespace GeminiChanWidget
             btnToggleDetails = CreateMiniIcon("▾", "展开 / 收起更多详情", delegate { ToggleDetails(); });
             ctrlStack.Children.Add(btnToggleDetails);
             ctrlStack.Children.Add(CreateMiniIcon("✦", "打开 Gemini 娘完整控制台", delegate { OpenWebConsole(); }));
+            ctrlStack.Children.Add(CreateHideQuotaIcon("隐藏额度（右下角出现 Gemini 小猫恢复）", delegate { SetQuotaHidden(true, true); }));
             topGrid.Children.Add(ctrlStack);
             capStack.Children.Add(topGrid);
 
-            // Default Row 1: 5-Hour Rolling Quota (Material 3 surface-container tile)
-            quotaTile5h = BuildPrimaryQuotaRow("⚡ 5小时额度", out lbl5hPct, out lbl5hReset, out bar5hFill, new Thickness(0, 0, 0, 6));
+            // Default Row 1: 5-Hour Rolling Quota (Frosted Liquid-Glass Tile)
+            quotaTile5h = BuildPrimaryQuotaRow("⚡ 5小时额度", initPal, out lbl5hTitle, out lbl5hPct, out lbl5hReset, out track5h, out bar5hFill, new Thickness(0, 0, 0, 6));
             capStack.Children.Add(quotaTile5h);
 
-            // Default Row 2: Weekly Quota (Material 3 surface-container tile)
-            quotaTileWeekly = BuildPrimaryQuotaRow("◷ 每周额度", out lblWeeklyPct, out lblWeeklyReset, out barWeeklyFill, new Thickness(0, 0, 0, 1));
+            // Default Row 2: Weekly Quota (Frosted Liquid-Glass Tile)
+            quotaTileWeekly = BuildPrimaryQuotaRow("◷ 每周额度", initPal, out lblWeeklyTitle, out lblWeeklyPct, out lblWeeklyReset, out trackWeekly, out barWeeklyFill, new Thickness(0, 0, 0, 1));
             capStack.Children.Add(quotaTileWeekly);
 
             // Expandable Details Drawer
@@ -710,30 +765,31 @@ namespace GeminiChanWidget
                 Margin = new Thickness(0, 8, 0, 0)
             };
 
-            detailsPanel.Children.Add(new Border
+            detailsDivider = new Border
             {
                 Height = 1,
-                Background = ThemeAndVisuals.GeminiDividerBrush,
+                Background = initPal.CapsuleDivider,
                 Margin = new Thickness(4, 0, 4, 8)
-            });
+            };
+            detailsPanel.Children.Add(detailsDivider);
 
             bucketsContainer = new StackPanel();
             detailsPanel.Children.Add(bucketsContainer);
 
-            // Quick Interaction Buttons (Material 3 Tonal Pills)
-            var quickRow = new UniformGridCompat();
-            quickRow.AddButton("♥ 摸头", delegate { TriggerPetInteraction(); });
-            quickRow.AddButton("⚄ 换脸", delegate { TriggerRandomSticker(); });
-            quickRow.AddButton("★ 投喂", delegate { TriggerFeedInteraction(); });
-            quickRow.AddButton("◈ 人设", delegate { CyclePersonaAsync(); });
-            detailsPanel.Children.Add(quickRow.Container);
+            // Quick Interaction Buttons (Frosted Glass Tonal Pills)
+            quickActionGrid = new UniformGridCompat(initPal);
+            quickActionGrid.AddButton("♥ 摸头", delegate { TriggerPetInteraction(); });
+            quickActionGrid.AddButton("⚄ 换脸", delegate { TriggerRandomSticker(); });
+            quickActionGrid.AddButton("★ 投喂", delegate { TriggerFeedInteraction(); });
+            quickActionGrid.AddButton("◈ 人设", delegate { CyclePersonaAsync(); });
+            detailsPanel.Children.Add(quickActionGrid.Container);
 
             lblFooterMeta = new TextBlock
             {
                 Text = "♥ Lv.1 初遇契约 · 反重力伴侣",
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
                 FontSize = 9,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FF9EAAD4"),
+                Foreground = initPal.CapsuleSubText,
                 Margin = new Thickness(2, 7, 2, 0),
                 TextTrimming = TextTrimming.CharacterEllipsis
             };
@@ -747,15 +803,15 @@ namespace GeminiChanWidget
             Content = root;
         }
 
-        private Border BuildPrimaryQuotaRow(string title, out TextBlock lblPct, out TextBlock lblReset, out Border barFill, Thickness margin)
+        private Border BuildPrimaryQuotaRow(string title, ThemeAndVisuals.StarryThemePalette pal, out TextBlock lblTitle, out TextBlock lblPct, out TextBlock lblReset, out Border track, out Border barFill, Thickness margin)
         {
             var tile = new Border
             {
-                CornerRadius = new CornerRadius(11),
-                Background = ThemeAndVisuals.BrushFromHex("#92101738"),
-                BorderBrush = ThemeAndVisuals.BrushFromHex("#33A8C7FA"),
+                CornerRadius = new CornerRadius(12),
+                Background = pal.TileBg,
+                BorderBrush = pal.TileBorder,
                 BorderThickness = new Thickness(0.95),
-                Padding = new Thickness(9, 6, 9, 7),
+                Padding = new Thickness(9.5, 6.5, 9.5, 7.5),
                 Margin = margin
             };
             var box = new StackPanel();
@@ -764,23 +820,23 @@ namespace GeminiChanWidget
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            var titleTb = new TextBlock
+            lblTitle = new TextBlock
             {
                 Text = title,
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI, Segoe UI Symbol"),
                 FontSize = 10,
                 FontWeight = FontWeights.SemiBold,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFF0F4FF"),
+                Foreground = pal.BubbleText,
                 VerticalAlignment = VerticalAlignment.Bottom
             };
-            header.Children.Add(titleTb);
+            header.Children.Add(lblTitle);
 
             lblReset = new TextBlock
             {
                 Text = "⏳ --",
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI, Segoe UI Symbol"),
                 FontSize = 9,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFB4C4EB"),
+                Foreground = pal.CapsuleSubText,
                 HorizontalAlignment = HorizontalAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Bottom,
                 Margin = new Thickness(6, 0, 7, 1)
@@ -794,18 +850,18 @@ namespace GeminiChanWidget
                 FontFamily = new FontFamily("Segoe UI"),
                 FontSize = 14.5,
                 FontWeight = FontWeights.Bold,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFF0F4FF"),
+                Foreground = pal.CapsuleSubText,
                 VerticalAlignment = VerticalAlignment.Bottom
             };
             Grid.SetColumn(lblPct, 2);
             header.Children.Add(lblPct);
             box.Children.Add(header);
 
-            var track = new Border
+            track = new Border
             {
                 Height = 5.5,
                 CornerRadius = new CornerRadius(2.75),
-                Background = ThemeAndVisuals.BrushFromHex("#99242E5C")
+                Background = pal.CapsuleTrackBg
             };
             barFill = new Border
             {
@@ -824,10 +880,27 @@ namespace GeminiChanWidget
         private class UniformGridCompat
         {
             public readonly Grid Container;
+            private readonly List<Border> buttons = new List<Border>();
+            private readonly List<TextBlock> labels = new List<TextBlock>();
+            private ThemeAndVisuals.StarryThemePalette palette;
             private int count;
-            public UniformGridCompat()
+            public UniformGridCompat(ThemeAndVisuals.StarryThemePalette pal)
             {
+                palette = pal;
                 Container = new Grid { Margin = new Thickness(0, 3, 0, 0) };
+            }
+            public void ApplyPalette(ThemeAndVisuals.StarryThemePalette pal)
+            {
+                palette = pal;
+                foreach (var b in buttons)
+                {
+                    b.Background = pal.QuickBtnBg;
+                    b.BorderBrush = pal.QuickBtnBorder;
+                }
+                foreach (var tb in labels)
+                {
+                    tb.Foreground = pal.BubbleText;
+                }
             }
             public void AddButton(string text, Action onClick)
             {
@@ -836,8 +909,8 @@ namespace GeminiChanWidget
                 var b = new Border
                 {
                     CornerRadius = new CornerRadius(10),
-                    Background = ThemeAndVisuals.BrushFromHex("#9916204A"),
-                    BorderBrush = ThemeAndVisuals.BrushFromHex("#44A8C7FA"),
+                    Background = palette.QuickBtnBg,
+                    BorderBrush = palette.QuickBtnBorder,
                     BorderThickness = new Thickness(0.9),
                     Padding = new Thickness(2, 4.5, 2, 4.5),
                     Margin = new Thickness(col == 0 ? 0 : 4.5, 0, 0, 0),
@@ -849,25 +922,27 @@ namespace GeminiChanWidget
                     FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI, Segoe UI Symbol"),
                     FontSize = 9.5,
                     FontWeight = FontWeights.SemiBold,
-                    Foreground = ThemeAndVisuals.BrushFromHex("#FFF0F4FF"),
+                    Foreground = palette.BubbleText,
                     HorizontalAlignment = HorizontalAlignment.Center
                 };
                 b.Child = tb;
                 b.MouseEnter += delegate
                 {
-                    b.Background = ThemeAndVisuals.BrushFromHex("#554285F4");
-                    b.BorderBrush = ThemeAndVisuals.BrushFromHex("#99C5A5FF");
+                    b.Background = palette.QuickBtnHoverBg;
+                    b.BorderBrush = palette.QuickBtnHoverBorder;
                 };
                 b.MouseLeave += delegate
                 {
-                    b.Background = ThemeAndVisuals.BrushFromHex("#9916204A");
-                    b.BorderBrush = ThemeAndVisuals.BrushFromHex("#44A8C7FA");
+                    b.Background = palette.QuickBtnBg;
+                    b.BorderBrush = palette.QuickBtnBorder;
                 };
                 b.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
                 {
                     e.Handled = true;
                     onClick();
                 };
+                buttons.Add(b);
+                labels.Add(tb);
                 Grid.SetColumn(b, col);
                 Container.Children.Add(b);
             }
@@ -880,20 +955,280 @@ namespace GeminiChanWidget
                 Text = symbol,
                 FontFamily = new FontFamily("Segoe UI Symbol, Segoe UI"),
                 FontSize = 11.5,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FF9AA0A6"),
+                Foreground = bubbleActionFgBrush,
                 Margin = new Thickness(7, 0, 0, 0),
                 Cursor = Cursors.Hand,
                 ToolTip = tooltip,
                 VerticalAlignment = VerticalAlignment.Center
             };
-            tb.MouseEnter += delegate { tb.Foreground = ThemeAndVisuals.BrushFromHex("#FFA8C7FA"); };
-            tb.MouseLeave += delegate { tb.Foreground = ThemeAndVisuals.BrushFromHex("#FF9AA0A6"); };
+            tb.MouseEnter += delegate { tb.Foreground = bubbleActionHoverBrush; };
+            tb.MouseLeave += delegate { tb.Foreground = bubbleActionFgBrush; };
             tb.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
             {
                 e.Handled = true;
                 onClick();
             };
+            capsuleMiniIcons.Add(tb);
             return tb;
+        }
+
+        private UIElement CreateHideQuotaIcon(string tooltip, Action onClick)
+        {
+            hideEyeArc = new System.Windows.Shapes.Path
+            {
+                Data = Geometry.Parse("M 1.5,8 C 3.4,4.6 5.9,3.2 8,3.2 C 10.1,3.2 12.6,4.6 14.5,8 C 12.6,11.4 10.1,12.8 8,12.8 C 5.9,12.8 3.4,11.4 1.5,8 Z"),
+                Stroke = bubbleActionFgBrush,
+                StrokeThickness = 1.45,
+                StrokeLineJoin = PenLineJoin.Round
+            };
+            hideEyePupil = new Ellipse
+            {
+                Width = 3.4,
+                Height = 3.4,
+                Fill = bubbleActionFgBrush
+            };
+            Canvas.SetLeft(hideEyePupil, 6.3);
+            Canvas.SetTop(hideEyePupil, 6.3);
+            hideEyeSlash = new Line
+            {
+                X1 = 2.5, Y1 = 13.5, X2 = 13.5, Y2 = 2.5,
+                Stroke = bubbleActionFgBrush,
+                StrokeThickness = 1.55,
+                StrokeStartLineCap = PenLineCap.Round,
+                StrokeEndLineCap = PenLineCap.Round
+            };
+
+            var cv = new Canvas { Width = 16, Height = 16 };
+            cv.Children.Add(hideEyeArc);
+            cv.Children.Add(hideEyePupil);
+            cv.Children.Add(hideEyeSlash);
+
+            var wrap = new Border
+            {
+                Width = 14,
+                Height = 14,
+                Background = Brushes.Transparent,
+                Margin = new Thickness(7, 0, 0, 0),
+                Cursor = Cursors.Hand,
+                ToolTip = tooltip,
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new Viewbox { Width = 12.5, Height = 12.5, Stretch = Stretch.Uniform, Child = cv }
+            };
+            wrap.MouseEnter += delegate
+            {
+                hideEyeArc.Stroke = bubbleActionHoverBrush;
+                hideEyePupil.Fill = bubbleActionHoverBrush;
+                hideEyeSlash.Stroke = bubbleActionHoverBrush;
+            };
+            wrap.MouseLeave += delegate
+            {
+                hideEyeArc.Stroke = bubbleActionFgBrush;
+                hideEyePupil.Fill = bubbleActionFgBrush;
+                hideEyeSlash.Stroke = bubbleActionFgBrush;
+            };
+            wrap.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+            {
+                e.Handled = true;
+                onClick();
+            };
+            return wrap;
+        }
+
+        private BitmapImage LoadCatHeadBitmap()
+        {
+            try
+            {
+                using (var stream = typeof(WidgetWindow).Assembly.GetManifestResourceStream("gemini-cat-head.png"))
+                {
+                    if (stream != null)
+                    {
+                        var bmp = new BitmapImage();
+                        bmp.BeginInit();
+                        bmp.CacheOption = BitmapCacheOption.OnLoad;
+                        bmp.StreamSource = stream;
+                        bmp.EndInit();
+                        bmp.Freeze();
+                        return bmp;
+                    }
+                }
+            }
+            catch { }
+
+            try
+            {
+                string diskPath = System.IO.Path.GetFullPath(System.IO.Path.Combine(stickersDir, "..", "gemini-cat-head.png"));
+                if (File.Exists(diskPath))
+                {
+                    var bmp = new BitmapImage();
+                    bmp.BeginInit();
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.UriSource = new Uri(diskPath, UriKind.Absolute);
+                    bmp.EndInit();
+                    bmp.Freeze();
+                    return bmp;
+                }
+            }
+            catch { }
+
+            return null;
+        }
+
+        private Border BuildGeminiCartoonCatButton()
+        {
+            UIElement catVisual;
+            var catBmp = LoadCatHeadBitmap();
+            if (catBmp != null)
+            {
+                var img = new Image
+                {
+                    Source = catBmp,
+                    Width = 38,
+                    Height = 38,
+                    Stretch = Stretch.Uniform,
+                    SnapsToDevicePixels = true
+                };
+                RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+                catVisual = img;
+            }
+            else
+            {
+                var ink = ThemeAndVisuals.BrushFromHex("#FF36244F");
+                var furGrad = new LinearGradientBrush(
+                    ThemeAndVisuals.ColorFromHex("#FFBEB2FF"),
+                    ThemeAndVisuals.ColorFromHex("#FFE8B0FC"),
+                    new Point(0.15, 0.0),
+                    new Point(0.85, 1.0));
+                furGrad.Freeze();
+                var cv = new Canvas { Width = 64, Height = 64 };
+                string headOutline = "M 10.5,33 L 7.5,12.5 C 7.0,9.5 10.5,8.0 13.5,10.5 L 24,18.5 C 28.5,16.8 35.5,16.8 40,18.5 L 50.5,10.5 C 53.5,8.0 57.0,9.5 56.5,12.5 L 53.5,33 C 56.5,43.5 48.5,55.5 32,55.5 C 15.5,55.5 7.5,43.5 10.5,33 Z";
+                cv.Children.Add(new System.Windows.Shapes.Path { Data = Geometry.Parse(headOutline), Fill = Brushes.White, Stroke = Brushes.White, StrokeThickness = 7.5, StrokeLineJoin = PenLineJoin.Round });
+                cv.Children.Add(new System.Windows.Shapes.Path { Data = Geometry.Parse(headOutline), Fill = furGrad, Stroke = ink, StrokeThickness = 2.6, StrokeLineJoin = PenLineJoin.Round });
+                catVisual = new Viewbox { Width = 36, Height = 36, Stretch = Stretch.Uniform, Child = cv };
+            }
+
+            var btn = new Border
+            {
+                Width = 40,
+                Height = 40,
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Bottom,
+                Margin = new Thickness(0, 0, 2, 4),
+                Background = Brushes.Transparent,
+                Cursor = Cursors.Hand,
+                ToolTip = "点击 Gemini 小猫头显示额度",
+                Visibility = Visibility.Collapsed,
+                IsHitTestVisible = false,
+                RenderTransformOrigin = new Point(0.5, 0.5),
+                RenderTransform = catBtnScale,
+                Child = catVisual
+            };
+            btn.MouseEnter += delegate
+            {
+                var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                catBtnScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.18, TimeSpan.FromMilliseconds(140)) { EasingFunction = ease });
+                catBtnScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.18, TimeSpan.FromMilliseconds(140)) { EasingFunction = ease });
+            };
+            btn.MouseLeave += delegate
+            {
+                var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                catBtnScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(140)) { EasingFunction = ease });
+                catBtnScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(140)) { EasingFunction = ease });
+            };
+            btn.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+            {
+                e.Handled = true;
+                SpawnSparkles(new[] { "✦", "✧", "♥" });
+                SetQuotaHidden(false, true);
+            };
+            btn.MouseLeftButtonUp += delegate(object s, MouseButtonEventArgs e)
+            {
+                e.Handled = true;
+            };
+            return btn;
+        }
+
+        private static string GetLocalUiPrefsPath()
+        {
+            string dir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GeminiChanWidget");
+            return System.IO.Path.Combine(dir, "widget-ui-prefs.json");
+        }
+
+        private static bool LoadLocalHideQuotaPref()
+        {
+            try
+            {
+                string path = GetLocalUiPrefsPath();
+                if (!File.Exists(path)) return false;
+                string txt = File.ReadAllText(path);
+                return txt.IndexOf("\"hideQuota\":true", StringComparison.OrdinalIgnoreCase) >= 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static void SaveLocalHideQuotaPref(bool hidden)
+        {
+            try
+            {
+                string path = GetLocalUiPrefsPath();
+                string dir = System.IO.Path.GetDirectoryName(path);
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                File.WriteAllText(path, hidden ? "{\"hideQuota\":true}" : "{\"hideQuota\":false}");
+            }
+            catch { }
+        }
+
+        public bool IsQuotaHidden
+        {
+            get { return quotaHidden; }
+        }
+
+        public void SetQuotaHidden(bool hidden, bool persist)
+        {
+            quotaHidden = hidden;
+            if (currentSnap != null) currentSnap.HideQuota = hidden;
+            if (capsuleHost != null)
+            {
+                capsuleHost.Visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
+            }
+            if (quotaRestoreCatButton != null)
+            {
+                if (hidden)
+                {
+                    quotaRestoreCatButton.IsHitTestVisible = true;
+                    quotaRestoreCatButton.Visibility = Visibility.Visible;
+                    var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                    quotaRestoreCatButton.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0.0, 1.0, TimeSpan.FromMilliseconds(180)) { EasingFunction = ease });
+                    catBtnScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.65, 1.0, TimeSpan.FromMilliseconds(200)) { EasingFunction = ease });
+                    catBtnScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.65, 1.0, TimeSpan.FromMilliseconds(200)) { EasingFunction = ease });
+                }
+                else
+                {
+                    quotaRestoreCatButton.IsHitTestVisible = false;
+                    quotaRestoreCatButton.BeginAnimation(UIElement.OpacityProperty, null);
+                    quotaRestoreCatButton.Opacity = 1.0;
+                    catBtnScale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+                    catBtnScale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+                    catBtnScale.ScaleX = 1.0;
+                    catBtnScale.ScaleY = 1.0;
+                    quotaRestoreCatButton.Visibility = Visibility.Collapsed;
+                }
+            }
+            if (miHideQuota != null) miHideQuota.IsChecked = hidden;
+            if (persist)
+            {
+                lastServerHideQuota = hidden;
+                hideQuotaGraceUntilUtc = DateTime.UtcNow.AddSeconds(3);
+                SaveLocalHideQuotaPref(hidden);
+                SaveSettingAsync("hideQuota", hidden);
+            }
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(delegate
+            {
+                UpdateLayout();
+                EnsureWithinBounds();
+            }));
         }
 
         private void DisableRig(Exception error)
@@ -1379,16 +1714,17 @@ namespace GeminiChanWidget
             bubbleStack.IsHitTestVisible = true;
 
             var easeOut = new CubicEase { EasingMode = EasingMode.EaseOut };
+            var springOut = new BackEase { Amplitude = 0.24, EasingMode = EasingMode.EaseOut };
             if (wasHidden)
             {
                 bubbleStack.BeginAnimation(UIElement.OpacityProperty,
-                    new DoubleAnimation(bubbleStack.Opacity, 1.0, TimeSpan.FromMilliseconds(220)) { EasingFunction = easeOut });
+                    new DoubleAnimation(bubbleStack.Opacity, 1.0, TimeSpan.FromMilliseconds(210)) { EasingFunction = easeOut });
                 bubbleTranslate.BeginAnimation(TranslateTransform.YProperty,
-                    new DoubleAnimation(10.0, 0.0, TimeSpan.FromMilliseconds(240)) { EasingFunction = easeOut });
+                    new DoubleAnimation(10.0, 0.0, TimeSpan.FromMilliseconds(260)) { EasingFunction = springOut });
                 bubbleScale.BeginAnimation(ScaleTransform.ScaleXProperty,
-                    new DoubleAnimation(0.93, 1.0, TimeSpan.FromMilliseconds(240)) { EasingFunction = easeOut });
+                    new DoubleAnimation(0.88, 1.0, TimeSpan.FromMilliseconds(260)) { EasingFunction = springOut });
                 bubbleScale.BeginAnimation(ScaleTransform.ScaleYProperty,
-                    new DoubleAnimation(0.93, 1.0, TimeSpan.FromMilliseconds(240)) { EasingFunction = easeOut });
+                    new DoubleAnimation(0.88, 1.0, TimeSpan.FromMilliseconds(260)) { EasingFunction = springOut });
             }
             else
             {
@@ -1512,11 +1848,13 @@ namespace GeminiChanWidget
 
         private void ShowReconnectingState()
         {
-            liveDot.Fill = ThemeAndVisuals.BrushFromHex("#FFFDD663");
+            var pal = ThemeAndVisuals.GetThemePalette(currentThemeId);
+            bool dark = pal.IsDarkSurface;
+            liveDot.Fill = ThemeAndVisuals.BrushFromHex(dark ? "#FFFDD663" : "#FFD97706");
             lblStatusTag.Text = "重连中";
-            lblStatusTag.Foreground = ThemeAndVisuals.BrushFromHex("#FFFDD663");
+            lblStatusTag.Foreground = ThemeAndVisuals.BrushFromHex(dark ? "#FFFDD663" : "#FFB45309");
             statusBadge.Background = ThemeAndVisuals.BrushFromHex("#22FBBC04");
-            statusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex("#44FDD663");
+            statusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex(dark ? "#44FDD663" : "#55F59E0B");
             lblMoodBadge.Text = "等待重连";
             LoadSticker("queue");
             SetSpeechAnimated("反重力正在重启或更新，我在桌面等你回来，马上自动重连～");
@@ -1670,6 +2008,16 @@ namespace GeminiChanWidget
                 lastServerWidgetPollSec = clampedPollSec;
                 lastServerBubbleHoldSec = snap.BubbleHoldSec;
                 lastServerPositionSeq = snap.PositionSeq;
+                if (snap.HideQuota.HasValue)
+                {
+                    lastServerHideQuota = snap.HideQuota.Value;
+                    SetQuotaHidden(snap.HideQuota.Value, false);
+                }
+                else
+                {
+                    lastServerHideQuota = null;
+                    SetQuotaHidden(LoadLocalHideQuotaPref(), false);
+                }
                 if (!string.IsNullOrEmpty(snap.ThemeId))
                 {
                     lastServerThemeId = snap.ThemeId;
@@ -1728,6 +2076,12 @@ namespace GeminiChanWidget
                 {
                     lastServerThemeId = snap.ThemeId;
                     ApplyThemePalette(snap.ThemeId);
+                }
+                if (snap.HideQuota.HasValue && DateTime.UtcNow >= hideQuotaGraceUntilUtc &&
+                    (!lastServerHideQuota.HasValue || snap.HideQuota.Value != lastServerHideQuota.Value))
+                {
+                    lastServerHideQuota = snap.HideQuota.Value;
+                    SetQuotaHidden(snap.HideQuota.Value, false);
                 }
                 if (snap.BubbleHoldSec != lastServerBubbleHoldSec)
                 {
@@ -1829,38 +2183,40 @@ namespace GeminiChanWidget
             // Sticker
             LoadSticker(snap.Sticker);
 
-            // Live status pill (Material 3 tonal badge)
+            // Live status pill (theme-aware frosted glass badge)
+            var activePal = ThemeAndVisuals.GetThemePalette(currentThemeId);
+            bool darkSurf = activePal.IsDarkSurface;
             if (snap.Live)
             {
-                liveDot.Fill = ThemeAndVisuals.BrushFromHex("#FF81C995");
+                liveDot.Fill = ThemeAndVisuals.BrushFromHex(darkSurf ? "#FF81C995" : "#FF10B981");
                 lblStatusTag.Text = "实时";
-                lblStatusTag.Foreground = ThemeAndVisuals.BrushFromHex("#FFA8C7FA");
-                statusBadge.Background = ThemeAndVisuals.BrushFromHex("#244285F4");
-                statusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex("#3A8AB4F8");
+                lblStatusTag.Foreground = darkSurf ? ThemeAndVisuals.BrushFromHex("#FFA8C7FA") : activePal.BubblePersonaFg;
+                statusBadge.Background = darkSurf ? ThemeAndVisuals.BrushFromHex("#244285F4") : activePal.BubblePersonaBg;
+                statusBadge.BorderBrush = darkSurf ? ThemeAndVisuals.BrushFromHex("#3A8AB4F8") : activePal.BubblePersonaBorder;
             }
             else if (snap.DemoMode)
             {
-                liveDot.Fill = ThemeAndVisuals.BrushFromHex("#FFC5A5FF");
+                liveDot.Fill = ThemeAndVisuals.BrushFromHex(darkSurf ? "#FFC5A5FF" : "#FF8B5CF6");
                 lblStatusTag.Text = "预览";
-                lblStatusTag.Foreground = ThemeAndVisuals.BrushFromHex("#FFD7C4FF");
-                statusBadge.Background = ThemeAndVisuals.BrushFromHex("#269B72CB");
-                statusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex("#44C5A5FF");
+                lblStatusTag.Foreground = darkSurf ? ThemeAndVisuals.BrushFromHex("#FFD7C4FF") : activePal.BubbleMoodFg;
+                statusBadge.Background = darkSurf ? ThemeAndVisuals.BrushFromHex("#269B72CB") : activePal.BubbleMoodBg;
+                statusBadge.BorderBrush = darkSurf ? ThemeAndVisuals.BrushFromHex("#44C5A5FF") : activePal.BubbleMoodBorder;
             }
             else if (snap.Mode == "cached")
             {
-                liveDot.Fill = ThemeAndVisuals.BrushFromHex("#FFFDD663");
+                liveDot.Fill = ThemeAndVisuals.BrushFromHex(darkSurf ? "#FFFDD663" : "#FFD97706");
                 lblStatusTag.Text = "缓存";
-                lblStatusTag.Foreground = ThemeAndVisuals.BrushFromHex("#FFFDD663");
+                lblStatusTag.Foreground = ThemeAndVisuals.BrushFromHex(darkSurf ? "#FFFDD663" : "#FFB45309");
                 statusBadge.Background = ThemeAndVisuals.BrushFromHex("#22FBBC04");
-                statusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex("#44FDD663");
+                statusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex(darkSurf ? "#44FDD663" : "#55F59E0B");
             }
             else
             {
-                liveDot.Fill = ThemeAndVisuals.BrushFromHex("#FF9AA0A6");
+                liveDot.Fill = ThemeAndVisuals.BrushFromHex(darkSurf ? "#FF9AA0A6" : "#FF64748B");
                 lblStatusTag.Text = "离线";
-                lblStatusTag.Foreground = ThemeAndVisuals.BrushFromHex("#FFC4C7C5");
-                statusBadge.Background = ThemeAndVisuals.BrushFromHex("#229AA0A6");
-                statusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex("#339AA0A6");
+                lblStatusTag.Foreground = ThemeAndVisuals.BrushFromHex(darkSurf ? "#FFC4C7C5" : "#FF475569");
+                statusBadge.Background = ThemeAndVisuals.BrushFromHex("#1E94A3B8");
+                statusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex(darkSurf ? "#389AA0A6" : "#4494A3B8");
             }
 
             // Default Dual Quota Display: 5-Hour Rolling + Weekly Quota
@@ -1960,12 +2316,37 @@ namespace GeminiChanWidget
             if (currentSnap != null) currentSnap.ThemeId = normalized;
             var pal = ThemeAndVisuals.GetThemePalette(normalized);
             if (capsuleShadowBorder != null) capsuleShadowBorder.Background = pal.CapsuleSky;
-            if (capsuleBorder != null) capsuleBorder.BorderBrush = pal.Border;
+            if (capsuleInnerRimBorder != null) capsuleInnerRimBorder.BorderBrush = pal.BubbleInnerRim;
+            if (capsuleBorder != null) capsuleBorder.BorderBrush = pal.BubbleBorder;
+            if (lblHeaderTitle != null) lblHeaderTitle.Foreground = pal.CapsuleTitleBrush;
             if (bubbleFillPath != null)
             {
                 bubbleFillPath.Fill = pal.BubbleSky;
-                bubbleFillPath.Stroke = pal.Border;
+                bubbleFillPath.Stroke = pal.BubbleBorder;
             }
+            if (bubbleInnerRimPath != null) bubbleInnerRimPath.Stroke = pal.BubbleInnerRim;
+            if (bubbleTailStarPath != null) bubbleTailStarPath.Fill = pal.BubbleAccentStar;
+            if (bubbleTailDot != null) bubbleTailDot.Fill = pal.BubbleAccentStar;
+            if (lblSpeech != null) lblSpeech.Foreground = pal.BubbleText;
+            if (bubblePersonaPill != null)
+            {
+                bubblePersonaPill.Background = pal.BubblePersonaBg;
+                bubblePersonaPill.BorderBrush = pal.BubblePersonaBorder;
+            }
+            if (lblPersonaPill != null) lblPersonaPill.Foreground = pal.BubblePersonaFg;
+            if (bubbleMoodPill != null)
+            {
+                bubbleMoodPill.Background = pal.BubbleMoodBg;
+                bubbleMoodPill.BorderBrush = pal.BubbleMoodBorder;
+            }
+            if (lblMoodBadge != null) lblMoodBadge.Foreground = pal.BubbleMoodFg;
+            bubbleActionFgBrush = pal.BubbleActionFg;
+            bubbleActionHoverBrush = pal.BubbleActionHoverFg;
+            if (btnNextLineCtrl != null) btnNextLineCtrl.Foreground = pal.BubbleActionFg;
+            foreach (var mi in capsuleMiniIcons) mi.Foreground = pal.BubbleActionFg;
+            if (hideEyeArc != null) hideEyeArc.Stroke = pal.BubbleActionFg;
+            if (hideEyePupil != null) hideEyePupil.Fill = pal.BubbleActionFg;
+            if (hideEyeSlash != null) hideEyeSlash.Stroke = pal.BubbleActionFg;
             foreach (var dot in bubbleDotEllipses)
             {
                 dot.Fill = pal.Dot;
@@ -1980,6 +2361,34 @@ namespace GeminiChanWidget
             {
                 quotaTileWeekly.Background = pal.TileBg;
                 quotaTileWeekly.BorderBrush = pal.TileBorder;
+            }
+            if (lbl5hTitle != null) lbl5hTitle.Foreground = pal.BubbleText;
+            if (lblWeeklyTitle != null) lblWeeklyTitle.Foreground = pal.BubbleText;
+            if (lbl5hReset != null) lbl5hReset.Foreground = pal.CapsuleSubText;
+            if (lblWeeklyReset != null) lblWeeklyReset.Foreground = pal.CapsuleSubText;
+            if (track5h != null) track5h.Background = pal.CapsuleTrackBg;
+            if (trackWeekly != null) trackWeekly.Background = pal.CapsuleTrackBg;
+            if (detailsDivider != null) detailsDivider.Background = pal.CapsuleDivider;
+            if (quickActionGrid != null) quickActionGrid.ApplyPalette(pal);
+            if (lblFooterMeta != null) lblFooterMeta.Foreground = pal.CapsuleSubText;
+            if (statusBadge != null && lblStatusTag != null && (currentSnap == null || currentSnap.Live))
+            {
+                statusBadge.Background = pal.IsDarkSurface ? ThemeAndVisuals.BrushFromHex("#244285F4") : pal.BubblePersonaBg;
+                statusBadge.BorderBrush = pal.IsDarkSurface ? ThemeAndVisuals.BrushFromHex("#3A8AB4F8") : pal.BubblePersonaBorder;
+                lblStatusTag.Foreground = pal.IsDarkSurface ? ThemeAndVisuals.BrushFromHex("#FFA8C7FA") : pal.BubblePersonaFg;
+            }
+            if (currentSnap != null)
+            {
+                QuotaBucketInfo b5h = currentSnap.Gemini5h ?? currentSnap.Primary;
+                QuotaBucketInfo bWeek = currentSnap.GeminiWeekly ?? currentSnap.Secondary ?? currentSnap.Primary;
+                ApplyQuotaBar(b5h, lbl5hPct, lbl5hReset, bar5hFill, 204.0);
+                ApplyQuotaBar(bWeek, lblWeeklyPct, lblWeeklyReset, barWeeklyFill, 204.0);
+                RenderFocusBadgeText(lastFocusSyncedStatus, lastFocusSyncedMs);
+            }
+            else
+            {
+                if (lbl5hPct != null) lbl5hPct.Foreground = pal.CapsuleSubText;
+                if (lblWeeklyPct != null) lblWeeklyPct.Foreground = pal.CapsuleSubText;
             }
             lastBucketsSignature = "";
         }
@@ -2016,6 +2425,8 @@ namespace GeminiChanWidget
         {
             if (st == "focus" || st == "break" || st == "paused")
             {
+                var pal = ThemeAndVisuals.GetThemePalette(currentThemeId);
+                bool dark = pal.IsDarkSurface;
                 int totalSec = Math.Max(0, (int)Math.Ceiling(remainingMs / 1000.0));
                 int mm = totalSec / 60;
                 int ss = totalSec % 60;
@@ -2023,21 +2434,21 @@ namespace GeminiChanWidget
                 lblFocusTag.Text = string.Format("{0} {1:00}:{2:00}", prefix, mm, ss);
                 if (st == "break")
                 {
-                    focusBadge.Background = ThemeAndVisuals.BrushFromHex("#2E10B981");
-                    focusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex("#6634D399");
-                    lblFocusTag.Foreground = ThemeAndVisuals.BrushFromHex("#FFD1FAE5");
+                    focusBadge.Background = ThemeAndVisuals.BrushFromHex(dark ? "#2E10B981" : "#2210B981");
+                    focusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex(dark ? "#6634D399" : "#5510B981");
+                    lblFocusTag.Foreground = ThemeAndVisuals.BrushFromHex(dark ? "#FFD1FAE5" : "#FF047857");
                 }
                 else if (st == "paused")
                 {
-                    focusBadge.Background = ThemeAndVisuals.BrushFromHex("#2EF59E0B");
-                    focusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex("#66FCD34D");
-                    lblFocusTag.Foreground = ThemeAndVisuals.BrushFromHex("#FFFEF3C7");
+                    focusBadge.Background = ThemeAndVisuals.BrushFromHex(dark ? "#2EF59E0B" : "#22F59E0B");
+                    focusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex(dark ? "#66FCD34D" : "#55D97706");
+                    lblFocusTag.Foreground = ThemeAndVisuals.BrushFromHex(dark ? "#FFFEF3C7" : "#FFB45309");
                 }
                 else
                 {
-                    focusBadge.Background = ThemeAndVisuals.BrushFromHex("#30F43F5E");
-                    focusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex("#66FDA4AF");
-                    lblFocusTag.Foreground = ThemeAndVisuals.BrushFromHex("#FFFFE4E6");
+                    focusBadge.Background = ThemeAndVisuals.BrushFromHex(dark ? "#30F43F5E" : "#20F43F5E");
+                    focusBadge.BorderBrush = ThemeAndVisuals.BrushFromHex(dark ? "#66FDA4AF" : "#55F43F5E");
+                    lblFocusTag.Foreground = ThemeAndVisuals.BrushFromHex(dark ? "#FFFFE4E6" : "#FFBE123C");
                 }
                 focusBadge.Visibility = Visibility.Visible;
             }
@@ -2059,11 +2470,12 @@ namespace GeminiChanWidget
 
         private void ApplyQuotaBar(QuotaBucketInfo bucket, TextBlock lblPct, TextBlock lblReset, Border barFill, double maxWidth)
         {
+            var pal = ThemeAndVisuals.GetThemePalette(currentThemeId);
             if (bucket != null)
             {
                 double p = Math.Max(0, Math.Min(100, bucket.RemainingPercent));
                 lblPct.Text = string.Format("{0:0}%", Math.Round(p));
-                lblPct.Foreground = ThemeAndVisuals.QuotaBrush(p);
+                lblPct.Foreground = ThemeAndVisuals.QuotaBrush(p, pal.IsDarkSurface);
                 lblReset.Text = "⏳ " + (string.IsNullOrEmpty(bucket.ResetCountdown) ? "--" : bucket.ResetCountdown);
                 barFill.Width = p <= 0 ? 0 : Math.Max(4, Math.Min(maxWidth, maxWidth * p / 100.0));
                 barFill.Background = ThemeAndVisuals.QuotaBarBrush(p);
@@ -2071,7 +2483,7 @@ namespace GeminiChanWidget
             else
             {
                 lblPct.Text = "--%";
-                lblPct.Foreground = ThemeAndVisuals.BrushFromHex("#FF9AA0A6");
+                lblPct.Foreground = pal.CapsuleSubText;
                 lblReset.Text = "⏳ 等待同步";
                 barFill.Width = 0;
             }
@@ -2082,11 +2494,11 @@ namespace GeminiChanWidget
             var pal = ThemeAndVisuals.GetThemePalette(currentThemeId);
             var card = new Border
             {
-                CornerRadius = new CornerRadius(9),
+                CornerRadius = new CornerRadius(10),
                 Background = pal.TileBg,
                 BorderBrush = pal.TileBorder,
-                BorderThickness = new Thickness(0.8),
-                Padding = new Thickness(8, 5, 8, 6),
+                BorderThickness = new Thickness(0.85),
+                Padding = new Thickness(8.5, 5.5, 8.5, 6.5),
                 Margin = new Thickness(0, 0, 0, 5.5)
             };
             var stack = new StackPanel();
@@ -2100,7 +2512,7 @@ namespace GeminiChanWidget
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
                 FontSize = 9.8,
                 FontWeight = FontWeights.Medium,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFF0F4FF"),
+                Foreground = pal.BubbleText,
                 TextTrimming = TextTrimming.CharacterEllipsis
             };
             row.Children.Add(nameTxt);
@@ -2115,7 +2527,7 @@ namespace GeminiChanWidget
                 FontFamily = new FontFamily("Segoe UI"),
                 FontSize = 9.8,
                 FontWeight = FontWeights.Bold,
-                Foreground = ThemeAndVisuals.QuotaBrush(p),
+                Foreground = ThemeAndVisuals.QuotaBrush(p, pal.IsDarkSurface),
                 Margin = new Thickness(6, 0, 4, 0)
             });
             rightStack.Children.Add(new TextBlock
@@ -2123,7 +2535,7 @@ namespace GeminiChanWidget
                 Text = "· " + b.ResetCountdown,
                 FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
                 FontSize = 9,
-                Foreground = ThemeAndVisuals.BrushFromHex("#FFB4C4EB")
+                Foreground = pal.CapsuleSubText
             });
             row.Children.Add(rightStack);
             stack.Children.Add(row);
@@ -2132,7 +2544,7 @@ namespace GeminiChanWidget
             {
                 Height = 4,
                 CornerRadius = new CornerRadius(2),
-                Background = ThemeAndVisuals.BrushFromHex("#99242E5C")
+                Background = pal.CapsuleTrackBg
             };
             var fill = new Border
             {
@@ -2462,6 +2874,11 @@ namespace GeminiChanWidget
             rigMenu = MakeMenuItem("🎭 2.5D 动态骨骼模式", ToggleRig);
             rigMenu.IsEnabled = rig != null;
             optMenu.Items.Add(rigMenu);
+            miHideQuota = MakeMenuItem("🐱 隐藏额度（显示小猫开关）", delegate
+            {
+                SetQuotaHidden(!quotaHidden, true);
+            });
+            optMenu.Items.Add(miHideQuota);
             miOnlyInAgy = MakeMenuItem("🎯 仅在反重力窗口内显示", delegate
             {
                 SetOnlyInAntigravity(!onlyInAntigravity, true);
@@ -2542,6 +2959,7 @@ namespace GeminiChanWidget
             if (currentSnap == null) return;
             if (rigMenu != null) rigMenu.IsChecked = IsUsing25DRig;
             if (miDetails != null) miDetails.IsChecked = detailsExpanded;
+            if (miHideQuota != null) miHideQuota.IsChecked = quotaHidden;
             if (miOnlyInAgy != null) miOnlyInAgy.IsChecked = onlyInAntigravity;
             if (miTopmost != null) miTopmost.IsChecked = Topmost;
             if (miShowBubble != null) miShowBubble.IsChecked = currentSnap.ShowBubble;

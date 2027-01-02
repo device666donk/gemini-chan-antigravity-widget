@@ -148,9 +148,15 @@ namespace GeminiChanWidget
         private static readonly SolidColorBrush BrushSteady = BrushFromHex("#FF8AB4F8");
         private static readonly SolidColorBrush BrushOk = BrushFromHex("#FFA8C7FA");
 
+        private static readonly SolidColorBrush BrushCritLight = BrushFromHex("#FFE11D48");
+        private static readonly SolidColorBrush BrushLowLight = BrushFromHex("#FFD97706");
+        private static readonly SolidColorBrush BrushSteadyLight = BrushFromHex("#FF3B6EF6");
+        private static readonly SolidColorBrush BrushOkLight = BrushFromHex("#FF4F46E5");
+
         public static readonly MediaLinearGradientBrush GeminiSpectrumBrush = CreateTriBrush("#FF4285F4", "#FF9B72CB", "#FFD96570", 0, 0.5, 1, 0.5);
         public static readonly MediaLinearGradientBrush GeminiTextBrush = CreateTriBrush("#FFA8C7FA", "#FFC5A5FF", "#FFF28B82", 0, 0.5, 1, 0.5);
-        public static readonly MediaLinearGradientBrush GeminiBorderBrush = CreateTriBrush("#B860A5FA", "#B8A78BFA", "#99F472B6", 0, 0, 1, 1);
+        public static readonly MediaLinearGradientBrush GeminiBrandLightBrush = CreateTriBrush("#FF3B6EF6", "#FF7C3AED", "#FFDB2777", 0, 0.5, 1, 0.5);
+        public static readonly MediaLinearGradientBrush GeminiBorderBrush = CreateTriBrush("#E0639BFF", "#E69B7DFF", "#DCF082C8", 0, 0, 1, 1);
         public static readonly MediaLinearGradientBrush GeminiDividerBrush = CreateTriBrush("#004285F4", "#66A8C7FA", "#00D96570", 0, 0.5, 1, 0.5);
 
         /// <summary>
@@ -160,9 +166,30 @@ namespace GeminiChanWidget
         /// </summary>
         public class StarryThemePalette
         {
+            public bool IsDarkSurface;
             public DrawingBrush CapsuleSky;
             public DrawingBrush BubbleSky;
             public MediaLinearGradientBrush Border;
+            public MediaLinearGradientBrush BubbleBorder;
+            public MediaLinearGradientBrush BubbleInnerRim;
+            public MediaLinearGradientBrush BubbleAccentStar;
+            public MediaLinearGradientBrush CapsuleTitleBrush;
+            public MediaLinearGradientBrush CapsuleDivider;
+            public SolidColorBrush BubbleText;
+            public SolidColorBrush CapsuleSubText;
+            public SolidColorBrush CapsuleTrackBg;
+            public SolidColorBrush QuickBtnBg;
+            public SolidColorBrush QuickBtnBorder;
+            public SolidColorBrush QuickBtnHoverBg;
+            public SolidColorBrush QuickBtnHoverBorder;
+            public SolidColorBrush BubblePersonaBg;
+            public SolidColorBrush BubblePersonaBorder;
+            public SolidColorBrush BubblePersonaFg;
+            public SolidColorBrush BubbleMoodBg;
+            public SolidColorBrush BubbleMoodBorder;
+            public SolidColorBrush BubbleMoodFg;
+            public SolidColorBrush BubbleActionFg;
+            public SolidColorBrush BubbleActionHoverFg;
             public MediaLinearGradientBrush Dot;
             public SolidColorBrush TileBg;
             public SolidColorBrush TileBorder;
@@ -180,45 +207,119 @@ namespace GeminiChanWidget
             StarryThemePalette cached;
             if (ThemeCache.TryGetValue(key, out cached)) return cached;
 
-            string s0, s1, s2, s3, n1, n2, n3, n4, b0, b1, b2, d0, d1, d2, tileBg, tileBd;
+            string d0, d1, d2, tileBg, tileBd;
+            string bs0, bs1, bs2, bn1, bn2, bn3, bb0, bb1, bb2;
+            string bText, subText, trackBg, qBg, qBd, qHoverBg, qHoverBd;
+            string pBg, pBd, pFg, mBg, mBd, mFg, aFg, aHover, star0, star1, star2;
+            MediaLinearGradientBrush titleBrush, dividerBrush;
+            bool darkSurface = false;
+
             if (key == "sakura_nebula")
             {
-                s0 = "#F41B0A22"; s1 = "#F532123A"; s2 = "#F5461844"; s3 = "#F4180B26";
-                n1 = "#58F472B6"; n2 = "#58C084FC"; n3 = "#34FB7185"; n4 = "#34FDE68A";
-                b0 = "#C0F472B6"; b1 = "#B8C084FC"; b2 = "#A8FDE68A";
-                d0 = "#F4250E2D"; d1 = "#F53A1644"; d2 = "#F44A1A48";
-                tileBg = "#92261031"; tileBd = "#38F472B6";
+                d0 = "#F4FFF0F7"; d1 = "#F5FFE8F4"; d2 = "#F4F5ECFF";
+                // Unified Frosted Sakura-Cream Nebula Glass
+                bs0 = "#F2FFF4F9"; bs1 = "#F4FFECF6"; bs2 = "#F2F5EEFF";
+                bn1 = "#48F9A8D4"; bn2 = "#40D8B4FE"; bn3 = "#3EFDE68A";
+                bb0 = "#E0F472B6"; bb1 = "#E0C084FC"; bb2 = "#D8FBBF24";
+                tileBg = "#A8FFFFFF"; tileBd = "#7AFAD0E6";
+                bText = "#FF491E42"; subText = "#FF8E5B84";
+                trackBg = "#24DB2777";
+                qBg = "#A4FFFFFF"; qBd = "#70F472B6"; qHoverBg = "#2EEB4899"; qHoverBd = "#AAEC4899";
+                pBg = "#20EC4899"; pBd = "#52F472B6"; pFg = "#FFBE185D";
+                mBg = "#20A855F7"; mBd = "#52C084FC"; mFg = "#FF7E22CE";
+                aFg = "#FFA36A96"; aHover = "#FFBE185D";
+                star0 = "#FFF472B6"; star1 = "#FFC084FC"; star2 = "#FFFBBF24";
+                titleBrush = CreateTriBrush("#FFDB2777", "#FF9333EA", "#FFD97706", 0, 0.5, 1, 0.5);
+                dividerBrush = CreateTriBrush("#00F472B6", "#66EC4899", "#00C084FC", 0, 0.5, 1, 0.5);
             }
             else if (key == "aurora_emerald")
             {
-                s0 = "#F4061722"; s1 = "#F50C2836"; s2 = "#F5123845"; s3 = "#F4071A26";
-                n1 = "#5410B981"; n2 = "#5438BDF8"; n3 = "#382DD4BF"; n4 = "#2E818CF8";
-                b0 = "#B834D399"; b1 = "#B838BDF8"; b2 = "#99A78BFA";
-                d0 = "#F4091E2C"; d1 = "#F510303E"; d2 = "#F4153D4B";
-                tileBg = "#920B212E"; tileBd = "#3834D399";
+                d0 = "#F4ECFCF6"; d1 = "#F5EBF8FF"; d2 = "#F4F0F2FF";
+                // Unified Frosted Aurora Mint-Glacier Glass
+                bs0 = "#F2ECFDF7"; bs1 = "#F4EBF8FF"; bs2 = "#F2F0F2FF";
+                bn1 = "#4434D399"; bn2 = "#4438BDF8"; bn3 = "#3AA78BFA";
+                bb0 = "#DC10B981"; bb1 = "#E038BDF8"; bb2 = "#D88B5CF6";
+                tileBg = "#A8FFFFFF"; tileBd = "#76B6EAE0";
+                bText = "#FF133A42"; subText = "#FF4D7B84";
+                trackBg = "#220D9488";
+                qBg = "#A4FFFFFF"; qBd = "#6834D399"; qHoverBg = "#2610B981"; qHoverBd = "#AA10B981";
+                pBg = "#1F10B981"; pBd = "#5234D399"; pFg = "#FF047857";
+                mBg = "#1F0EA5E9"; mBd = "#5238BDF8"; mFg = "#FF0369A1";
+                aFg = "#FF5C8D96"; aHover = "#FF047857";
+                star0 = "#FF10B981"; star1 = "#FF38BDF8"; star2 = "#FF8B5CF6";
+                titleBrush = CreateTriBrush("#FF059669", "#FF0284C7", "#FF7C3AED", 0, 0.5, 1, 0.5);
+                dividerBrush = CreateTriBrush("#0010B981", "#6638BDF8", "#008B5CF6", 0, 0.5, 1, 0.5);
             }
             else if (key == "obsidian_void")
             {
-                s0 = "#F4090B11"; s1 = "#F5121521"; s2 = "#F51A1E30"; s3 = "#F40B0D16";
-                n1 = "#4264748B"; n2 = "#446366F1"; n3 = "#2894A3B8"; n4 = "#2438BDF8";
-                b0 = "#A894A3B8"; b1 = "#A8818CF8"; b2 = "#90CBD5E1";
                 d0 = "#F410131E"; d1 = "#F5171B2A"; d2 = "#F41D2234";
-                tileBg = "#92121522"; tileBd = "#3894A3B8";
+                // Unified Smoked Starlight Obsidian Dark Glass
+                darkSurface = true;
+                bs0 = "#EA111522"; bs1 = "#EC1A2036"; bs2 = "#EA232944";
+                bn1 = "#426366F1"; bn2 = "#3838BDF8"; bn3 = "#3294A3B8";
+                bb0 = "#CC94A3B8"; bb1 = "#D8818CF8"; bb2 = "#CCE2E8F0";
+                tileBg = "#8C121626"; tileBd = "#4294A3B8";
+                bText = "#FFF2F5FF"; subText = "#FFB0BCD9";
+                trackBg = "#99242E5C";
+                qBg = "#8E161C30"; qBd = "#4694A3B8"; qHoverBg = "#446366F1"; qHoverBd = "#99A5B4FC";
+                pBg = "#306366F1"; pBd = "#58A5B4FC"; pFg = "#FFE0E7FF";
+                mBg = "#2894A3B8"; mBd = "#4DCBD5E1"; mFg = "#FFFDE68A";
+                aFg = "#FF9CA9CC"; aHover = "#FFFFFFFF";
+                star0 = "#FFA5B4FC"; star1 = "#FF38BDF8"; star2 = "#FFE2E8F0";
+                titleBrush = GeminiTextBrush;
+                dividerBrush = GeminiDividerBrush;
             }
             else
             {
-                s0 = "#F4080D24"; s1 = "#F5121B46"; s2 = "#F5241B58"; s3 = "#F40C1232";
-                n1 = "#583B82F6"; n2 = "#5C8B5CF6"; n3 = "#3238BDF8"; n4 = "#34D96570";
-                b0 = "#B860A5FA"; b1 = "#B8A78BFA"; b2 = "#99F472B6";
-                d0 = "#F40E173B"; d1 = "#F51A2254"; d2 = "#F4281E5E";
-                tileBg = "#92101738"; tileBd = "#33A8C7FA";
+                d0 = "#F4EDF4FF"; d1 = "#F5F3EEFF"; d2 = "#F4FDEFFF";
+                // Flagship: Unified Frosted Starlight Periwinkle-Lavender Pearl Glass
+                bs0 = "#F2EDF4FF"; bs1 = "#F4F3EEFF"; bs2 = "#F2FDEFFF";
+                bn1 = "#4C6FA4FF"; bn2 = "#46AC8BFF"; bn3 = "#42F596D8";
+                bb0 = "#E0639BFF"; bb1 = "#E69B7DFF"; bb2 = "#DCF082C8";
+                tileBg = "#A8FFFFFF"; tileBd = "#7CCFD9FF";
+                bText = "#FF2C2356"; subText = "#FF6C6398";
+                trackBg = "#246374CC";
+                qBg = "#A4FFFFFF"; qBd = "#708DA4FF"; qHoverBg = "#28638CFF"; qHoverBd = "#AA8B7BFF";
+                pBg = "#204F86F7"; pBd = "#546D9BFF"; pFg = "#FF3558B8";
+                mBg = "#22A855F7"; mBd = "#54C084FC"; mFg = "#FF7C3AED";
+                aFg = "#FF7E75AD"; aHover = "#FF4C35B5";
+                star0 = "#FF639BFF"; star1 = "#FFA78BFA"; star2 = "#FFF472B6";
+                titleBrush = GeminiBrandLightBrush;
+                dividerBrush = CreateTriBrush("#00639BFF", "#669B7DFF", "#00F082C8", 0, 0.5, 1, 0.5);
             }
+
+            var innerRim = darkSurface
+                ? CreateTriBrush("#42FFFFFF", "#12FFFFFF", "#04FFFFFF", 0.5, 0, 0.5, 1)
+                : CreateTriBrush("#CCFFFFFF", "#48FFFFFF", "#14FFFFFF", 0.5, 0, 0.5, 1);
+
+            var borderGrad = CreateTriBrush(bb0, bb1, bb2, 0, 0, 1, 1);
 
             var palette = new StarryThemePalette
             {
-                CapsuleSky = BuildThemedSkyBrush(s0, s1, s2, s3, n1, n2, n3, n4),
-                BubbleSky = BuildThemedBubbleBrush(s0, s1, s2, s3, n1, n2, n3, n4),
-                Border = CreateTriBrush(b0, b1, b2, 0, 0, 1, 1),
+                IsDarkSurface = darkSurface,
+                CapsuleSky = BuildThemedCapsuleGlassBrush(bs0, bs1, bs2, bn1, bn2, bn3, darkSurface),
+                BubbleSky = BuildThemedBubbleBrush(bs0, bs1, bs2, bn1, bn2, bn3, darkSurface),
+                Border = borderGrad,
+                BubbleBorder = borderGrad,
+                BubbleInnerRim = innerRim,
+                BubbleAccentStar = CreateTriBrush(star0, star1, star2, 0, 0, 1, 1),
+                CapsuleTitleBrush = titleBrush,
+                CapsuleDivider = dividerBrush,
+                BubbleText = BrushFromHex(bText),
+                CapsuleSubText = BrushFromHex(subText),
+                CapsuleTrackBg = BrushFromHex(trackBg),
+                QuickBtnBg = BrushFromHex(qBg),
+                QuickBtnBorder = BrushFromHex(qBd),
+                QuickBtnHoverBg = BrushFromHex(qHoverBg),
+                QuickBtnHoverBorder = BrushFromHex(qHoverBd),
+                BubblePersonaBg = BrushFromHex(pBg),
+                BubblePersonaBorder = BrushFromHex(pBd),
+                BubblePersonaFg = BrushFromHex(pFg),
+                BubbleMoodBg = BrushFromHex(mBg),
+                BubbleMoodBorder = BrushFromHex(mBd),
+                BubbleMoodFg = BrushFromHex(mFg),
+                BubbleActionFg = BrushFromHex(aFg),
+                BubbleActionHoverFg = BrushFromHex(aHover),
                 Dot = CreateTriBrush(d0, d1, d2, 0, 0, 1, 1),
                 TileBg = BrushFromHex(tileBg),
                 TileBorder = BrushFromHex(tileBd)
@@ -230,6 +331,112 @@ namespace GeminiChanWidget
         public static DrawingBrush CreateStarrySkyBrush()
         {
             return GetThemePalette("starry_blue").CapsuleSky;
+        }
+
+        /// <summary>
+        /// Builds a matching liquid-glass frosted aurora brush for the quota capsule,
+        /// seamlessly matching the speech bubble's luminous pastel-aurora glass aesthetic.
+        /// </summary>
+        private static DrawingBrush BuildThemedCapsuleGlassBrush(string s0, string s1, string s2, string n1, string n2, string n3, bool isDark)
+        {
+            var group = new DrawingGroup();
+            var rect = new Rect(0, 0, 248, 340);
+
+            // 1) Silky frosted glass base gradient
+            var baseStops = new GradientStopCollection
+            {
+                new GradientStop(ColorFromHex(s0), 0.0),
+                new GradientStop(ColorFromHex(s1), 0.48),
+                new GradientStop(ColorFromHex(s2), 1.0)
+            };
+            var baseGrad = new MediaLinearGradientBrush(baseStops, new MediaPoint(0.05, 0), new MediaPoint(0.95, 1));
+            group.Children.Add(new GeometryDrawing(baseGrad, null, new RectangleGeometry(rect)));
+
+            // 2) Layered pastel / cosmic aurora blooms
+            MediaColor nc1 = ColorFromHex(n1);
+            var neb1 = new RadialGradientBrush(nc1, MediaColor.FromArgb(0, nc1.R, nc1.G, nc1.B))
+            {
+                Center = new MediaPoint(0.14, 0.12), GradientOrigin = new MediaPoint(0.14, 0.12),
+                RadiusX = 0.62, RadiusY = 0.40
+            };
+            group.Children.Add(new GeometryDrawing(neb1, null, new RectangleGeometry(rect)));
+
+            MediaColor nc2 = ColorFromHex(n2);
+            var neb2 = new RadialGradientBrush(nc2, MediaColor.FromArgb(0, nc2.R, nc2.G, nc2.B))
+            {
+                Center = new MediaPoint(0.86, 0.36), GradientOrigin = new MediaPoint(0.86, 0.36),
+                RadiusX = 0.58, RadiusY = 0.38
+            };
+            group.Children.Add(new GeometryDrawing(neb2, null, new RectangleGeometry(rect)));
+
+            MediaColor nc3 = ColorFromHex(n3);
+            var neb3 = new RadialGradientBrush(nc3, MediaColor.FromArgb(0, nc3.R, nc3.G, nc3.B))
+            {
+                Center = new MediaPoint(0.82, 0.72), GradientOrigin = new MediaPoint(0.82, 0.72),
+                RadiusX = 0.54, RadiusY = 0.36
+            };
+            group.Children.Add(new GeometryDrawing(neb3, null, new RectangleGeometry(rect)));
+
+            var neb4 = new RadialGradientBrush(
+                MediaColor.FromArgb((byte)(nc1.A * 0.75), nc1.R, nc1.G, nc1.B),
+                MediaColor.FromArgb(0, nc1.R, nc1.G, nc1.B))
+            {
+                Center = new MediaPoint(0.16, 0.88), GradientOrigin = new MediaPoint(0.16, 0.88),
+                RadiusX = 0.52, RadiusY = 0.32
+            };
+            group.Children.Add(new GeometryDrawing(neb4, null, new RectangleGeometry(rect)));
+
+            // 3) Glossy frosted-glass upper specular sheen
+            var sheenGrad = new MediaLinearGradientBrush(
+                ColorFromHex(isDark ? "#20FFFFFF" : "#7CFFFFFF"),
+                ColorFromHex("#00FFFFFF"),
+                new MediaPoint(0.5, 0.0), new MediaPoint(0.5, 0.30));
+            group.Children.Add(new GeometryDrawing(sheenGrad, null, new RectangleGeometry(rect)));
+
+            // 4) Delicate perimeter micro-stars & 4-point Gemini sparkles
+            MediaColor[] starColors = isDark
+                ? new[] { ColorFromHex("#FFFFFFFF"), ColorFromHex("#FFA8C7FA"), ColorFromHex("#FFD8B4FE"), ColorFromHex("#FFFDE68A") }
+                : new[] { ColorFromHex("#FF7C8CFF"), ColorFromHex("#FFB58BFF"), ColorFromHex("#FFF472B6"), ColorFromHex("#FFF59E0B") };
+
+            double[,] dots = new double[,]
+            {
+                { 16, 12, 0.9, 0.45, 0 }, { 142, 13, 0.85, 0.40, 1 }, { 236, 14, 0.95, 0.48, 2 },
+                { 10, 84, 0.85, 0.40, 1 }, { 238, 126, 0.95, 0.46, 2 }, { 14, 152, 0.85, 0.42, 0 },
+                { 234, 206, 0.90, 0.44, 1 }, { 18, 268, 0.90, 0.42, 2 }, { 232, 314, 0.95, 0.46, 3 }
+            };
+            for (int i = 0; i < dots.GetLength(0); i++)
+            {
+                MediaColor c = starColors[(int)dots[i, 4]];
+                byte alpha = (byte)Math.Round(255 * dots[i, 3]);
+                group.Children.Add(new GeometryDrawing(
+                    new SolidColorBrush(MediaColor.FromArgb(alpha, c.R, c.G, c.B)), null,
+                    new EllipseGeometry(new MediaPoint(dots[i, 0], dots[i, 1]), dots[i, 2], dots[i, 2])));
+            }
+
+            double[,] sparkles = new double[,]
+            {
+                { 236, 120, 3.8, isDark ? 0.78 : 0.48, 2 },
+                { 14, 148, 3.4, isDark ? 0.72 : 0.44, 0 },
+                { 230, 296, 3.6, isDark ? 0.74 : 0.44, 1 }
+            };
+            for (int i = 0; i < sparkles.GetLength(0); i++)
+            {
+                MediaColor col = starColors[(int)sparkles[i, 4]];
+                byte alpha = (byte)Math.Round(255 * sparkles[i, 3]);
+                group.Children.Add(new GeometryDrawing(
+                    new SolidColorBrush(MediaColor.FromArgb(alpha, col.R, col.G, col.B)), null,
+                    CreateFourPointStarGeometry(sparkles[i, 0], sparkles[i, 1], sparkles[i, 2])));
+            }
+
+            group.Freeze();
+            var db = new DrawingBrush(group)
+            {
+                Stretch = Stretch.UniformToFill,
+                AlignmentX = AlignmentX.Center,
+                AlignmentY = AlignmentY.Top
+            };
+            db.Freeze();
+            return db;
         }
 
         private static DrawingBrush BuildThemedSkyBrush(string s0, string s1, string s2, string s3, string n1, string n2, string n3, string n4)
@@ -374,126 +581,179 @@ namespace GeminiChanWidget
         }
 
         /// <summary>
-        /// Builds a matching blue-purple starry sky brush tailored for the floating cloud speech bubble:
-        /// deep cosmic indigo-violet sky, dreamy nebula clouds, and delicate edge-framed stars so text stays crisp.
+        /// Builds a luminous frosted-glass starlight aurora brush for the speech bubble:
+        /// silky pearl-glass translucency, watercolor aurora blooms, glossy glass specular sheen,
+        /// and delicate perimeter constellation sparkles that never compete with central speech text.
         /// </summary>
         public static DrawingBrush CreateStarryBubbleBrush()
         {
             return GetThemePalette("starry_blue").BubbleSky;
         }
 
-        private static DrawingBrush BuildThemedBubbleBrush(string s0, string s1, string s2, string s3, string n1, string n2, string n3, string n4)
+        private static DrawingBrush BuildThemedBubbleBrush(string s0, string s1, string s2, string n1, string n2, string n3, bool isDark)
         {
             var group = new DrawingGroup();
-            var rect = new Rect(0, 0, 274, 136);
+            var rect = new Rect(0, 0, 248, 120);
 
-            var skyStops = new GradientStopCollection
+            // 1) Silky frosted glass base gradient
+            var baseStops = new GradientStopCollection
             {
                 new GradientStop(ColorFromHex(s0), 0.0),
-                new GradientStop(ColorFromHex(s1), 0.38),
-                new GradientStop(ColorFromHex(s2), 0.74),
-                new GradientStop(ColorFromHex(s3), 1.0)
+                new GradientStop(ColorFromHex(s1), 0.50),
+                new GradientStop(ColorFromHex(s2), 1.0)
             };
-            var skyGrad = new MediaLinearGradientBrush(skyStops, new MediaPoint(0.06, 0), new MediaPoint(0.94, 1));
-            group.Children.Add(new GeometryDrawing(skyGrad, null, new RectangleGeometry(rect)));
+            var baseGrad = new MediaLinearGradientBrush(baseStops, new MediaPoint(0.05, 0), new MediaPoint(0.95, 1));
+            group.Children.Add(new GeometryDrawing(baseGrad, null, new RectangleGeometry(rect)));
 
+            // 2) Soft pastel / cosmic aurora blooms near edges
             MediaColor nc1 = ColorFromHex(n1);
             var neb1 = new RadialGradientBrush(nc1, MediaColor.FromArgb(0, nc1.R, nc1.G, nc1.B))
             {
-                Center = new MediaPoint(0.22, 0.24), GradientOrigin = new MediaPoint(0.22, 0.24),
-                RadiusX = 0.54, RadiusY = 0.62
+                Center = new MediaPoint(0.14, 0.16), GradientOrigin = new MediaPoint(0.14, 0.16),
+                RadiusX = 0.58, RadiusY = 0.68
             };
             group.Children.Add(new GeometryDrawing(neb1, null, new RectangleGeometry(rect)));
 
             MediaColor nc2 = ColorFromHex(n2);
             var neb2 = new RadialGradientBrush(nc2, MediaColor.FromArgb(0, nc2.R, nc2.G, nc2.B))
             {
-                Center = new MediaPoint(0.80, 0.62), GradientOrigin = new MediaPoint(0.80, 0.62),
-                RadiusX = 0.52, RadiusY = 0.58
+                Center = new MediaPoint(0.86, 0.24), GradientOrigin = new MediaPoint(0.86, 0.24),
+                RadiusX = 0.54, RadiusY = 0.64
             };
             group.Children.Add(new GeometryDrawing(neb2, null, new RectangleGeometry(rect)));
-
-            MediaColor nc4 = ColorFromHex(n4);
-            var neb4 = new RadialGradientBrush(nc4, MediaColor.FromArgb(0, nc4.R, nc4.G, nc4.B))
-            {
-                Center = new MediaPoint(0.86, 0.26), GradientOrigin = new MediaPoint(0.86, 0.26),
-                RadiusX = 0.36, RadiusY = 0.44
-            };
-            group.Children.Add(new GeometryDrawing(neb4, null, new RectangleGeometry(rect)));
 
             MediaColor nc3 = ColorFromHex(n3);
             var neb3 = new RadialGradientBrush(nc3, MediaColor.FromArgb(0, nc3.R, nc3.G, nc3.B))
             {
-                Center = new MediaPoint(0.16, 0.80), GradientOrigin = new MediaPoint(0.16, 0.80),
-                RadiusX = 0.40, RadiusY = 0.44
+                Center = new MediaPoint(0.82, 0.88), GradientOrigin = new MediaPoint(0.82, 0.88),
+                RadiusX = 0.52, RadiusY = 0.58
             };
             group.Children.Add(new GeometryDrawing(neb3, null, new RectangleGeometry(rect)));
 
-            // Perimeter-framed stars so the cloud puffs sparkle without competing with central speech text
-            double[,] stars = new double[,]
+            // 3) Liquid-glass glossy upper sheen
+            var sheenGrad = new MediaLinearGradientBrush(
+                ColorFromHex(isDark ? "#22FFFFFF" : "#78FFFFFF"),
+                ColorFromHex("#00FFFFFF"),
+                new MediaPoint(0.5, 0.0), new MediaPoint(0.5, 0.48));
+            group.Children.Add(new GeometryDrawing(sheenGrad, null, new RectangleGeometry(rect)));
+
+            // 4) Delicate perimeter sparkles (corner stars & subtle micro-dots clear of central text)
+            MediaColor[] starColors = isDark
+                ? new[] { ColorFromHex("#FFFFFFFF"), ColorFromHex("#FFA8C7FA"), ColorFromHex("#FFD8B4FE"), ColorFromHex("#FFFDE68A") }
+                : new[] { ColorFromHex("#FF7C8CFF"), ColorFromHex("#FFB58BFF"), ColorFromHex("#FFF472B6"), ColorFromHex("#FFF59E0B") };
+
+            double[,] dots = new double[,]
             {
-                { 28, 42, 0.95, 0.82, 0 }, { 56, 18, 0.8, 0.68, 1 }, { 112, 12, 1.05, 0.85, 2 },
-                { 166, 14, 0.85, 0.72, 0 }, { 216, 22, 1.0, 0.82, 3 }, { 248, 44, 0.9, 0.78, 1 },
-                { 22, 74, 0.85, 0.70, 2 }, { 252, 78, 1.05, 0.85, 0 }, { 38, 108, 0.95, 0.78, 1 },
-                { 88, 118, 0.8, 0.62, 0 }, { 154, 120, 0.85, 0.68, 2 }, { 214, 114, 0.95, 0.78, 3 },
-                { 244, 102, 0.8, 0.66, 1 }, { 78, 26, 0.65, 0.45, 0 }, { 194, 28, 0.7, 0.50, 2 }
+                { 16, 16, 0.9, 0.42, 0 }, { 232, 18, 1.0, 0.48, 2 },
+                { 236, 92, 0.9, 0.42, 1 }, { 14, 96, 0.85, 0.38, 1 },
+                { 214, 14, 0.7, 0.34, 3 }, { 28, 102, 0.75, 0.32, 2 }
             };
-            MediaColor[] starColors =
+            for (int i = 0; i < dots.GetLength(0); i++)
             {
-                ColorFromHex("#FFFFFFFF"),
-                ColorFromHex("#FFA8C7FA"),
-                ColorFromHex("#FFD8B4FE"),
-                ColorFromHex("#FFFDE68A")
-            };
-            for (int i = 0; i < stars.GetLength(0); i++)
-            {
-                double sx = stars[i, 0], sy = stars[i, 1], r = stars[i, 2], a = stars[i, 3];
-                MediaColor c = starColors[(int)stars[i, 4]];
-                byte alpha = (byte)Math.Round(255 * a);
-                if (r >= 0.98)
-                {
-                    var halo = new RadialGradientBrush(
-                        MediaColor.FromArgb((byte)(alpha * 0.45), c.R, c.G, c.B),
-                        MediaColor.FromArgb(0, c.R, c.G, c.B));
-                    group.Children.Add(new GeometryDrawing(halo, null,
-                        new EllipseGeometry(new MediaPoint(sx, sy), r * 3.6, r * 3.6)));
-                }
+                MediaColor c = starColors[(int)dots[i, 4]];
+                byte alpha = (byte)Math.Round(255 * dots[i, 3]);
                 group.Children.Add(new GeometryDrawing(
                     new SolidColorBrush(MediaColor.FromArgb(alpha, c.R, c.G, c.B)), null,
-                    new EllipseGeometry(new MediaPoint(sx, sy), r, r)));
+                    new EllipseGeometry(new MediaPoint(dots[i, 0], dots[i, 1]), dots[i, 2], dots[i, 2])));
             }
 
-            // Two delicate 4-point sparkles in the upper-center & right cloud puffs
             double[,] sparkles = new double[,]
             {
-                { 112, 12, 3.6, 0.84, 1 },
-                { 252, 78, 3.4, 0.82, 3 }
+                { 231, 86, 3.8, isDark ? 0.72 : 0.46, 1 },
+                { 18, 92, 3.2, isDark ? 0.65 : 0.40, 2 }
             };
             for (int i = 0; i < sparkles.GetLength(0); i++)
             {
-                double cx = sparkles[i, 0], cy = sparkles[i, 1], sz = sparkles[i, 2], a = sparkles[i, 3];
                 MediaColor col = starColors[(int)sparkles[i, 4]];
-                byte alpha = (byte)Math.Round(255 * a);
-                var g = new PathGeometry();
-                var fig = new PathFigure { StartPoint = new MediaPoint(cx, cy - sz), IsClosed = true };
-                fig.Segments.Add(new QuadraticBezierSegment(new MediaPoint(cx, cy), new MediaPoint(cx + sz, cy), true));
-                fig.Segments.Add(new QuadraticBezierSegment(new MediaPoint(cx, cy), new MediaPoint(cx, cy + sz), true));
-                fig.Segments.Add(new QuadraticBezierSegment(new MediaPoint(cx, cy), new MediaPoint(cx - sz, cy), true));
-                fig.Segments.Add(new QuadraticBezierSegment(new MediaPoint(cx, cy), new MediaPoint(cx, cy - sz), true));
-                g.Figures.Add(fig);
+                byte alpha = (byte)Math.Round(255 * sparkles[i, 3]);
                 group.Children.Add(new GeometryDrawing(
-                    new SolidColorBrush(MediaColor.FromArgb(alpha, col.R, col.G, col.B)), null, g));
+                    new SolidColorBrush(MediaColor.FromArgb(alpha, col.R, col.G, col.B)), null,
+                    CreateFourPointStarGeometry(sparkles[i, 0], sparkles[i, 1], sparkles[i, 2])));
             }
 
             group.Freeze();
             var db = new DrawingBrush(group)
             {
-                Stretch = Stretch.UniformToFill,
+                Stretch = Stretch.Fill,
                 AlignmentX = AlignmentX.Center,
                 AlignmentY = AlignmentY.Center
             };
             db.Freeze();
             return db;
+        }
+
+        public static Geometry CreateFourPointStarGeometry(double cx, double cy, double sz)
+        {
+            var g = new PathGeometry();
+            var fig = new PathFigure { StartPoint = new MediaPoint(cx, cy - sz), IsClosed = true };
+            fig.Segments.Add(new QuadraticBezierSegment(new MediaPoint(cx, cy), new MediaPoint(cx + sz, cy), true));
+            fig.Segments.Add(new QuadraticBezierSegment(new MediaPoint(cx, cy), new MediaPoint(cx, cy + sz), true));
+            fig.Segments.Add(new QuadraticBezierSegment(new MediaPoint(cx, cy), new MediaPoint(cx - sz, cy), true));
+            fig.Segments.Add(new QuadraticBezierSegment(new MediaPoint(cx, cy), new MediaPoint(cx, cy - sz), true));
+            g.Figures.Add(fig);
+            g.Freeze();
+            return g;
+        }
+
+        /// <summary>
+        /// Builds a sleek modern liquid-glass rounded-squircle speech bubble with a seamless,
+        /// organic curved teardrop/comma tail pointing toward Gemini-chan's head.
+        /// </summary>
+        public static Geometry CreateSpeechBubbleGeometry(double width, double height, double tailHeight)
+        {
+            double w = Math.Max(140.0, width);
+            double h = Math.Max(56.0, height);
+            double th = Math.Max(6.0, tailHeight);
+            double pad = 0.8;
+            double r = Math.Min(19.0, Math.Min((w - pad * 2) * 0.25, (h - pad * 2) * 0.44));
+            double tx = w * 0.50;
+
+            var g = new PathGeometry();
+            var fig = new PathFigure { StartPoint = new MediaPoint(pad + r, pad), IsClosed = true };
+
+            // Top edge -> top-right arc -> right edge -> bottom-right arc
+            fig.Segments.Add(new LineSegment(new MediaPoint(w - pad - r, pad), true));
+            fig.Segments.Add(new ArcSegment(new MediaPoint(w - pad, pad + r), new System.Windows.Size(r, r), 0, false, SweepDirection.Clockwise, true));
+            fig.Segments.Add(new LineSegment(new MediaPoint(w - pad, h - r), true));
+            fig.Segments.Add(new ArcSegment(new MediaPoint(w - pad - r, h), new System.Windows.Size(r, r), 0, false, SweepDirection.Clockwise, true));
+
+            // Bottom edge right of tail -> smooth organic curved comma-tail
+            fig.Segments.Add(new LineSegment(new MediaPoint(tx + 11.5, h), true));
+            fig.Segments.Add(new BezierSegment(
+                new MediaPoint(tx + 5.5, h),
+                new MediaPoint(tx + 3.2, h + th * 0.68),
+                new MediaPoint(tx - 0.6, h + th * 0.94),
+                true));
+            fig.Segments.Add(new QuadraticBezierSegment(
+                new MediaPoint(tx - 2.6, h + th * 1.08),
+                new MediaPoint(tx - 3.6, h + th * 0.82),
+                true));
+            fig.Segments.Add(new BezierSegment(
+                new MediaPoint(tx - 4.4, h + th * 0.50),
+                new MediaPoint(tx - 4.8, h),
+                new MediaPoint(tx - 10.5, h),
+                true));
+
+            // Bottom edge left of tail -> bottom-left arc -> left edge -> top-left arc
+            fig.Segments.Add(new LineSegment(new MediaPoint(pad + r, h), true));
+            fig.Segments.Add(new ArcSegment(new MediaPoint(pad, h - r), new System.Windows.Size(r, r), 0, false, SweepDirection.Clockwise, true));
+            fig.Segments.Add(new LineSegment(new MediaPoint(pad, pad + r), true));
+            fig.Segments.Add(new ArcSegment(new MediaPoint(pad + r, pad), new System.Windows.Size(r, r), 0, false, SweepDirection.Clockwise, true));
+
+            g.Figures.Add(fig);
+            g.Freeze();
+            return g;
+        }
+
+        public static Geometry CreateSpeechBubbleInnerRimGeometry(double width, double height)
+        {
+            double w = Math.Max(140.0, width);
+            double h = Math.Max(56.0, height);
+            double inset = 2.2;
+            double r = Math.Max(8.0, Math.Min(19.0, Math.Min((w - 1.6) * 0.25, (h - 1.6) * 0.44)) - 1.4);
+            var g = new RectangleGeometry(new Rect(inset, inset, Math.Max(10.0, w - inset * 2), Math.Max(10.0, h - inset * 2)), r, r);
+            g.Freeze();
+            return g;
         }
 
         public static readonly MediaLinearGradientBrush StarryDotBrush = CreateTriBrush("#F40E173B", "#F51A2254", "#F4281E5E", 0, 0, 1, 1);
@@ -518,10 +778,22 @@ namespace GeminiChanWidget
 
         public static SolidColorBrush QuotaBrush(double pct)
         {
-            if (pct <= 14) return BrushCrit;
-            if (pct < 40) return BrushLow;
-            if (pct < 75) return BrushSteady;
-            return BrushOk;
+            return QuotaBrush(pct, true);
+        }
+
+        public static SolidColorBrush QuotaBrush(double pct, bool darkSurface)
+        {
+            if (darkSurface)
+            {
+                if (pct <= 14) return BrushCrit;
+                if (pct < 40) return BrushLow;
+                if (pct < 75) return BrushSteady;
+                return BrushOk;
+            }
+            if (pct <= 14) return BrushCritLight;
+            if (pct < 40) return BrushLowLight;
+            if (pct < 75) return BrushSteadyLight;
+            return BrushOkLight;
         }
 
         public static MediaColor QuotaColor(double pct)

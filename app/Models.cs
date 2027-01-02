@@ -64,6 +64,7 @@ namespace GeminiChanWidget
 
         public bool Topmost = true;
         public bool Compact = false;
+        public bool? HideQuota = null;
         public bool ShowBubble = true;
         public bool AutoHideFullscreen = false;
         public double Scale = 1.0;
@@ -211,6 +212,16 @@ namespace GeminiChanWidget
                 try { return Convert.ToBoolean(v); } catch { }
             }
             return fallback;
+        }
+
+        private static bool? GetNullableBool(Dictionary<string, object> d, string key)
+        {
+            object v;
+            if (d != null && d.TryGetValue(key, out v) && v != null)
+            {
+                try { return Convert.ToBoolean(v); } catch { }
+            }
+            return null;
         }
 
         private static double GetDouble(Dictionary<string, object> d, string key, double fallback)
@@ -406,6 +417,7 @@ namespace GeminiChanWidget
                         snap.Topmost = GetBool(s, "topmost", true);
                         snap.Use25DRig = GetBool(s, "use25DRig", true);
                         snap.Compact = GetBool(s, "compact", false);
+                        snap.HideQuota = GetNullableBool(s, "hideQuota");
                         snap.ShowBubble = GetBool(s, "showBubble", true);
                         snap.AutoHideFullscreen = GetBool(s, "autoHideFullscreen", false);
                         snap.OnlyInAntigravity = GetBool(s, "onlyInAntigravity", true);

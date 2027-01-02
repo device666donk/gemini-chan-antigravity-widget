@@ -146,5 +146,33 @@ try {
   if (!(Read-FieldValue $win 'bubbleVisible')) { throw 'Pet interaction should pop bubble' }
   foreach ($i in 1..3) {$win.TriggerPetInteraction(); Wait-UiFrames 160}
   if ((Read-FieldValue $rig 'id') -ne 'dizzy') { throw '4 pet failed' }
-  Write-Host 'WPF live window, animation, auto-hiding bubble, fallback, remote sync, pat and 4x poke passed'
+  # Hide quota button -> capsule collapses & Gemini cartoon kitten appears; click kitten -> capsule returns & kitten disappears
+  $capHost = Read-FieldValue $win 'capsuleHost'
+  $catBtn = Read-FieldValue $win 'quotaRestoreCatButton'
+  if ($capHost.Visibility -ne [Windows.Visibility]::Visible -or $catBtn.Visibility -ne [Windows.Visibility]::Collapsed) {
+    throw 'Initial quota capsule / cartoon cat visibility mismatch'
+  }
+  $win.SetQuotaHidden($true, $true)
+  Wait-UiFrames 300
+  if ($capHost.Visibility -ne [Windows.Visibility]::Collapsed -or $catBtn.Visibility -ne [Windows.Visibility]::Visible) {
+    throw 'Hide quota did not collapse capsule and show Gemini cartoon cat'
+  }
+  $snapHidden = [GeminiChanWidget.HubClient]::FetchState($base, $false)
+  if ($snapHidden.HideQuota -ne $true) { throw 'HideQuota did not persist to Hub' }
+  # Stale Sidecar (null HideQuota in snapshot) must NEVER revert local hidden state!
+  $staleSnap = [GeminiChanWidget.HubClient]::FetchState($base, $false)
+  $staleSnap.HideQuota = $null
+  $applyMethod.Invoke($win, [object[]]@($staleSnap.PSObject.BaseObject))
+  Wait-UiFrames 200
+  if ($capHost.Visibility -ne [Windows.Visibility]::Collapsed -or $catBtn.Visibility -ne [Windows.Visibility]::Visible) {
+    throw 'Stale server snapshot without hideQuota reverted local hidden state'
+  }
+  $win.SetQuotaHidden($false, $true)
+  Wait-UiFrames 300
+  if ($capHost.Visibility -ne [Windows.Visibility]::Visible -or $catBtn.Visibility -ne [Windows.Visibility]::Collapsed) {
+    throw 'Clicking cartoon cat head did not restore capsule and hide cat head'
+  }
+  $snapShown = [GeminiChanWidget.HubClient]::FetchState($base, $false)
+  if ($snapShown.HideQuota -ne $false) { throw 'Restored HideQuota=false did not persist to Hub' }
+  Write-Host 'WPF live window, animation, auto-hiding bubble, fallback, remote sync, pat, 4x poke and hide-quota kitten toggle passed'
 } finally { $win.Close() }
